@@ -6,6 +6,21 @@
 (function () {
   "use strict";
 
+  if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+      if (w < 0) { x += w; w = -w; }
+      if (h < 0) { y += h; h = -h; }
+      r = Math.min(r || 0, w / 2, h / 2);
+      this.moveTo(x + r, y);
+      this.arcTo(x + w, y, x + w, y + h, r);
+      this.arcTo(x + w, y + h, x, y + h, r);
+      this.arcTo(x, y + h, x, y, r);
+      this.arcTo(x, y, x + w, y, r);
+      this.closePath();
+      return this;
+    };
+  }
+
   var THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js";
 
   var JOURNEY_RATES = {
@@ -207,16 +222,88 @@
     return left * 100;
   }
 
-  function chargesOrTanks(row) {
-    var n = row.used / row.capacity;
+  function usedAmount(row, frac) {
+    return row.used * frac;
+  }
+
+  function levelColor(pct) {
+    if (pct > 55) return "#3dce9a";
+    if (pct > 25) return "#f0b35a";
+    return "#e05a4f";
+  }
+
+  function levelTone(pct) {
+    if (pct > 55) return "green";
+    if (pct > 25) return "amber";
+    return "red";
+  }
+
+  function chargesOrTanks(row, frac) {
+    var used = usedAmount(row, frac == null ? 1 : frac);
+    var n = used / row.capacity;
     if (row.unit === "kWh") {
       return n <= 1
-        ? round2(row.used) + " kWh of a " + round2(row.capacity) + " kWh pack"
-        : n.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " full charges";
+        ? round2(used) + " kWh used of a " + round2(row.capacity) + " kWh pack"
+        : n.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " full charges used";
     }
     return n <= 1
-      ? round2(row.used) + " L of a " + row.capacity + " L tank"
-      : n.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " tanks";
+      ? round2(used) + " L used of a " + row.capacity + " L tank"
+      : n.toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " tanks used";
+  }
+
+  function boltGlyph() {
+    return (
+      '<svg class="hud-glyph-svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
+      '<path fill="currentColor" d="M9.2 1.2 3.1 8.6h4.4L6.3 14.8l6.6-8.2H8.6l.6-5.4z"/>' +
+      "</svg>"
+    );
+  }
+
+  function pumpGlyph() {
+    return (
+      '<svg class="hud-glyph-svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
+      '<path fill="currentColor" d="M3.2 2.2h6.2v1.6H8.2V4.2h2.2v8.4c0 .8-.7 1.4-1.5 1.4H4.7c-.8 0-1.5-.6-1.5-1.4V2.2zm1.6 1.5v9.9h3.4V3.7H4.8zm7.1 2.2c.7 0 1.3.6 1.3 1.3v3.1c0 .9.7 1.6 1.6 1.6v1.3c-1.6 0-2.9-1.3-2.9-2.9V7.2c0-.1-.1-.2-.2-.2h-.8V5.9h1z"/>' +
+      "</svg>"
+    );
+  }
+
+  function batterySvg() {
+    var cells = "";
+    var i;
+    for (i = 0; i < 5; i++) {
+      cells +=
+        '<rect class="hud-battery-cell" data-cell="' +
+        i +
+        '" x="' +
+        (7 + i * 13.6) +
+        '" y="9.5" width="11.4" height="17" rx="1.8"/>';
+    }
+    return (
+      '<svg class="hud-battery" viewBox="0 0 88 36" aria-hidden="true" focusable="false">' +
+      '<rect class="hud-battery-body" x="1.5" y="5" width="76" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>' +
+      '<rect class="hud-battery-nub" x="77.5" y="12" width="8" height="12" rx="2" fill="currentColor"/>' +
+      cells +
+      "</svg>"
+    );
+  }
+
+  function dialSvg() {
+    return (
+      '<svg class="hud-dial" viewBox="0 0 120 78" aria-hidden="true" focusable="false">' +
+      '<path class="hud-dial-track" d="M18 62 A 42 42 0 0 1 102 62" fill="none" stroke="#0c1c22" stroke-width="9" stroke-linecap="round"/>' +
+      '<path class="hud-dial-arc" d="M18 62 A 42 42 0 0 1 102 62" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="0"/>' +
+      '<text class="hud-dial-mark hud-dial-e" x="12" y="76">E</text>' +
+      '<text class="hud-dial-mark hud-dial-f" x="100" y="76">F</text>' +
+      '<g class="hud-needle" transform="rotate(80 60 62)">' +
+      '<line x1="60" y1="62" x2="60" y2="24" stroke="#f6f3ee" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="62" r="3.6" fill="#f6f3ee"/>' +
+      "</g>" +
+      "</svg>"
+    );
+  }
+
+  function needleAngle(leftPct) {
+    return ((leftPct - 50) / 50) * 80;
   }
 
   function winnerId(state) {
@@ -359,43 +446,157 @@
     }
   }
 
-  function renderHud(section, state, frac, finished) {
-    var hud = qs(section, "[data-journey='hud']");
-    if (!hud) return;
-    hud.classList.toggle("is-five", state.raceIds.length === 5);
+  function cardAnnouncement(lane, row, frac, finished, isWinner) {
+    var left = remainingPct(row, frac);
+    var cost = formatGBP(row.cost * frac);
+    var label = lane.name;
+    if (finished && isWinner) label += ", cheapest";
+    if (lane.kind === "ev") {
+      return (
+        label +
+        ": " +
+        cost +
+        ", battery " +
+        Math.round(left) +
+        " percent remaining, " +
+        chargesOrTanks(row, frac) +
+        (finished ? ", " + formatPence(row.ppm) + " per mile" : "")
+      );
+    }
+    return (
+      label +
+      ": " +
+      cost +
+      ", fuel gauge " +
+      Math.round(left) +
+      " percent remaining, " +
+      chargesOrTanks(row, frac) +
+      (finished ? ", " + formatPence(row.ppm) + " per mile" : "")
+    );
+  }
+
+  function ensureHudLive(section, hud) {
+    var live = qs(section, "[data-journey='hud-live']");
+    if (live) return live;
+    live = document.createElement("p");
+    live.className = "visually-hidden";
+    live.setAttribute("data-journey", "hud-live");
+    live.setAttribute("aria-live", "polite");
+    live.setAttribute("aria-atomic", "true");
+    hud.insertAdjacentElement("afterend", live);
+    return live;
+  }
+
+  function maybeAnnounceLevels(section, state, frac, finished) {
+    var live = qs(section, "[data-journey='hud-live']");
+    if (!live) return;
+    var bucket = finished ? 4 : Math.floor(frac * 4);
+    if (live.getAttribute("data-bucket") === String(bucket)) return;
+    live.setAttribute("data-bucket", String(bucket));
+    if (finished || bucket === 0) return;
+    var w = winnerId(state);
+    var parts = [];
+    var miles = Math.round(state.miles * frac);
+    parts.push("After " + miles.toLocaleString("en-GB") + " miles");
+    for (var i = 0; i < state.raceIds.length; i++) {
+      var id = state.raceIds[i];
+      parts.push(cardAnnouncement(LANE[id], state.results[id], frac, false, id === w));
+    }
+    live.textContent = parts.join(". ") + ".";
+  }
+
+  function buildHudShell(state) {
     var w = winnerId(state);
     var html = "";
     for (var i = 0; i < state.raceIds.length; i++) {
       var id = state.raceIds[i];
       var lane = LANE[id];
-      var row = state.results[id];
-      var cost = row.cost * frac;
-      var left = remainingPct(row, frac);
-      var sub = finished
-        ? formatPence(row.ppm) + "/mile · " + chargesOrTanks(row)
-        : Math.round(left) + "% " + (lane.kind === "ev" ? "charge" : "fuel") + " left";
+      var isEv = lane.kind === "ev";
       html +=
-        '<article class="hud-card' +
-        (finished && id === w ? " is-leader" : "") +
+        '<article class="hud-card hud-card--' +
+        (isEv ? "ev" : "fuel") +
+        '" data-hud-id="' +
+        id +
         '" style="--hud-accent:' +
         lane.accent +
         '">' +
         '<p class="hud-name">' +
+        '<span class="hud-glyph" aria-hidden="true">' +
+        (isEv ? boltGlyph() : pumpGlyph()) +
+        "</span>" +
+        '<span class="hud-name-text">' +
         lane.name +
-        (finished && id === w ? " · cheapest" : "") +
-        "</p>" +
-        '<p class="hud-cost">' +
-        formatGBP(cost) +
-        "</p>" +
-        '<span class="hud-gauge" aria-hidden="true"><span style="width:' +
-        left +
-        '%"></span></span>' +
-        '<p class="hud-sub">' +
-        sub +
-        "</p>" +
+        '</span><span class="hud-flag"></span></p>' +
+        '<p class="hud-cost">£0.00</p>' +
+        '<div class="hud-meter" aria-hidden="true">' +
+        (isEv ? batterySvg() : dialSvg()) +
+        '<span class="hud-level">100%</span>' +
+        "</div>" +
+        '<p class="hud-sub"></p>' +
         "</article>";
     }
-    hud.innerHTML = html;
+    return html;
+  }
+
+  function updateHudCards(hud, state, frac, finished) {
+    var w = winnerId(state);
+    for (var i = 0; i < state.raceIds.length; i++) {
+      var id = state.raceIds[i];
+      var lane = LANE[id];
+      var row = state.results[id];
+      var card = hud.querySelector('[data-hud-id="' + id + '"]');
+      if (!card) continue;
+      var left = remainingPct(row, frac);
+      var tone = levelTone(left);
+      var color = levelColor(left);
+      card.classList.toggle("is-leader", finished && id === w);
+      card.classList.remove("is-green", "is-amber", "is-red");
+      card.classList.add("is-" + tone);
+      card.style.setProperty("--level-color", color);
+      card.setAttribute("aria-label", cardAnnouncement(lane, row, frac, finished, id === w));
+      var flag = card.querySelector(".hud-flag");
+      if (flag) flag.textContent = finished && id === w ? " · cheapest" : "";
+      var costEl = card.querySelector(".hud-cost");
+      if (costEl) costEl.textContent = formatGBP(row.cost * frac);
+      var levelEl = card.querySelector(".hud-level");
+      if (levelEl) levelEl.textContent = Math.round(left) + "%";
+      var sub = card.querySelector(".hud-sub");
+      if (sub) {
+        sub.textContent = finished
+          ? formatPence(row.ppm) + "/mile · " + chargesOrTanks(row, frac)
+          : chargesOrTanks(row, frac);
+      }
+      if (lane.kind === "ev") {
+        var cells = card.querySelectorAll(".hud-battery-cell");
+        for (var c = 0; c < cells.length; c++) {
+          var on = left > c * 20;
+          cells[c].classList.toggle("is-on", on);
+        }
+      } else {
+        var needle = card.querySelector(".hud-needle");
+        if (needle) needle.setAttribute("transform", "rotate(" + needleAngle(left).toFixed(1) + " 60 62)");
+        var arc = card.querySelector(".hud-dial-arc");
+        if (arc) arc.setAttribute("stroke-dashoffset", String(100 - Math.max(0, Math.min(100, left))));
+      }
+    }
+  }
+
+  function renderHud(section, state, frac, finished) {
+    var hud = qs(section, "[data-journey='hud']");
+    if (!hud) return;
+    hud.classList.toggle("is-five", state.raceIds.length === 5);
+    var key = state.raceIds.join(",");
+    if (hud.getAttribute("data-ids") !== key) {
+      hud.setAttribute("data-ids", key);
+      hud.innerHTML = buildHudShell(state);
+    }
+    ensureHudLive(section, hud);
+    updateHudCards(hud, state, frac, finished);
+    if (frac === 0) {
+      var live = qs(section, "[data-journey='hud-live']");
+      if (live) live.setAttribute("data-bucket", "0");
+    }
+    maybeAnnounceLevels(section, state, frac, finished);
   }
 
   function setStatus(section, text) {
@@ -462,9 +663,53 @@
     for (var i = 0; i < n; i++) {
       var id = state.raceIds[i];
       var lane = LANE[id];
+      var row = state.results[id];
+      var left = remainingPct(row, 1);
       var y = roadTop + laneH * i + laneH * 0.5;
-      var x = 620;
+      var x = 640;
       var fill = "#" + lane.color.toString(16).padStart(6, "0");
+      var color = levelColor(left);
+      var icon = "";
+      if (lane.kind === "ev") {
+        var cells = "";
+        var c;
+        for (c = 0; c < 5; c++) {
+          cells +=
+            '<rect x="' +
+            (3 + c * 7.2) +
+            '" y="5" width="6" height="10" rx="1" fill="' +
+            (left > c * 20 ? color : "#1a242b") +
+            '"/>';
+        }
+        icon =
+          '<g transform="translate(548,' +
+          (y - 11) +
+          ')">' +
+          '<rect x="0" y="1" width="40" height="18" rx="3" fill="none" stroke="#d7e3e8" stroke-width="1.4"/>' +
+          '<rect x="40" y="5.5" width="4" height="9" rx="1" fill="#d7e3e8"/>' +
+          cells +
+          '<text x="52" y="14" fill="#f6f3ee" font-size="11" font-family="Segoe UI, sans-serif">' +
+          Math.round(left) +
+          "%</text></g>";
+      } else {
+        var ang = needleAngle(left);
+        icon =
+          '<g transform="translate(556,' +
+          (y - 18) +
+          ')">' +
+          '<path d="M4 28 A 16 16 0 0 1 36 28" fill="none" stroke="#0c1c22" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M4 28 A 16 16 0 0 1 36 28" fill="none" stroke="' +
+          color +
+          '" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="' +
+          (100 - left).toFixed(1) +
+          '"/>' +
+          '<text x="1" y="36" fill="#d7e3e8" font-size="8" font-family="Segoe UI, sans-serif">E</text>' +
+          '<text x="32" y="36" fill="#d7e3e8" font-size="8" font-family="Segoe UI, sans-serif">F</text>' +
+          '<g transform="rotate(' +
+          ang.toFixed(1) +
+          ' 20 28)"><line x1="20" y1="28" x2="20" y2="14" stroke="#f6f3ee" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="28" r="2" fill="#f6f3ee"/></g>' +
+          "</g>";
+      }
       cars +=
         '<g transform="translate(' +
         x +
@@ -476,16 +721,17 @@
         '"/>' +
         '<rect x="-10" y="-18" width="28" height="10" rx="3" fill="#1a2a32"/>' +
         '<circle cx="-16" cy="8" r="5" fill="#222"/><circle cx="16" cy="8" r="5" fill="#222"/>' +
-        "</g>";
+        "</g>" +
+        icon;
       labels +=
         '<text x="24" y="' +
         (y + 4) +
         '" fill="#f6f3ee" font-size="13" font-family="Segoe UI, sans-serif">' +
         lane.name +
         " · " +
-        formatGBP(state.results[id].cost) +
+        formatGBP(row.cost) +
         " · " +
-        formatPence(state.results[id].ppm) +
+        formatPence(row.ppm) +
         "/mile</text>";
     }
     return (
@@ -539,6 +785,121 @@
     g.add(body, shoulder, cabin, nose, lightL, lightR, wheel(-0.58, 0.72), wheel(0.58, 0.72), wheel(-0.58, -0.72), wheel(0.58, -0.72));
     g.scale.set(1.18, 1.18, 1.18);
     return g;
+  }
+
+  function makeLevelSprite(THREE, kind) {
+    var canvas = document.createElement("canvas");
+    canvas.width = 128;
+    canvas.height = 160;
+    var tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false });
+    var sprite = new THREE.Sprite(mat);
+    sprite.scale.set(1.05, 1.3, 1);
+    sprite.position.set(0, 2.05, 0);
+    sprite.center.set(0.5, 0);
+    return { sprite: sprite, canvas: canvas, tex: tex, mat: mat, kind: kind };
+  }
+
+  function updateLevelSprite(info, leftPct) {
+    if (!info) return;
+    var ctx = info.canvas.getContext("2d");
+    var w = info.canvas.width;
+    var h = info.canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    var color = levelColor(leftPct);
+    if (info.kind === "ev") {
+      var x = 34;
+      var y = 18;
+      var bw = 60;
+      var bh = 108;
+      ctx.fillStyle = "rgba(12, 24, 30, 0.55)";
+      ctx.beginPath();
+      ctx.roundRect(x - 8, y - 16, bw + 16, bh + 44, 12);
+      ctx.fill();
+      ctx.fillStyle = "#d7e3e8";
+      ctx.beginPath();
+      ctx.roundRect(x + 18, y - 10, 24, 12, 3);
+      ctx.fill();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "#d7e3e8";
+      ctx.fillStyle = "#0c1c22";
+      ctx.beginPath();
+      ctx.roundRect(x, y, bw, bh, 10);
+      ctx.fill();
+      ctx.stroke();
+      var cells = 5;
+      var gap = 4;
+      var innerPad = 8;
+      var cellH = (bh - innerPad * 2 - gap * (cells - 1)) / cells;
+      var i;
+      for (i = 0; i < cells; i++) {
+        var fromBottom = i;
+        var on = leftPct > fromBottom * 20;
+        var cy = y + bh - innerPad - (fromBottom + 1) * cellH - fromBottom * gap;
+        ctx.fillStyle = on ? color : "#1a242b";
+        ctx.beginPath();
+        ctx.roundRect(x + 8, cy, bw - 16, cellH, 3);
+        ctx.fill();
+      }
+    } else {
+      var cx = 64;
+      var canY = 28;
+      ctx.fillStyle = "rgba(12, 24, 30, 0.55)";
+      ctx.beginPath();
+      ctx.roundRect(16, 12, 96, 140, 12);
+      ctx.fill();
+      ctx.fillStyle = "#1a242b";
+      ctx.strokeStyle = "#d7e3e8";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(34, 52);
+      ctx.lineTo(40, 36);
+      ctx.lineTo(58, 36);
+      ctx.lineTo(64, 52);
+      ctx.lineTo(88, 52);
+      ctx.lineTo(92, 140);
+      ctx.lineTo(36, 140);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(88, 58);
+      ctx.quadraticCurveTo(108, 58, 108, 78);
+      ctx.lineTo(108, 96);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(108, 100, 6, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(38, 56);
+      ctx.lineTo(42, 40);
+      ctx.lineTo(56, 40);
+      ctx.lineTo(62, 56);
+      ctx.lineTo(86, 56);
+      ctx.lineTo(90, 136);
+      ctx.lineTo(38, 136);
+      ctx.closePath();
+      ctx.clip();
+      var fillTop = 136 - ((136 - 44) * Math.max(0, Math.min(100, leftPct))) / 100;
+      ctx.fillStyle = color;
+      ctx.fillRect(30, fillTop, 70, 140);
+      ctx.restore();
+      ctx.strokeStyle = "#d7e3e8";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(34, 52);
+      ctx.lineTo(40, 36);
+      ctx.lineTo(58, 36);
+      ctx.lineTo(64, 52);
+      ctx.lineTo(88, 52);
+      ctx.lineTo(92, 140);
+      ctx.lineTo(36, 140);
+      ctx.closePath();
+      ctx.stroke();
+    }
+    info.tex.needsUpdate = true;
   }
 
   function makeRoadTexture(THREE) {
@@ -680,14 +1041,20 @@
     function layoutCars(nextState) {
       cars.forEach(function (c) {
         world.scene.remove(c.group);
+        if (c.level) {
+          c.level.tex.dispose();
+          c.level.mat.dispose();
+        }
       });
       cars = [];
       for (var i = 0; i < nextState.raceIds.length; i++) {
         var id = nextState.raceIds[i];
         var group = makeCar(THREE, LANE[id].color);
+        var level = makeLevelSprite(THREE, LANE[id].kind);
+        group.add(level.sprite);
         group.position.set(laneX(i, nextState.raceIds.length), 0, world.startZ);
         world.scene.add(group);
-        cars.push({ id: id, group: group });
+        cars.push({ id: id, group: group, level: level });
       }
     }
 
@@ -707,6 +1074,7 @@
         cars[i].group.position.z = z;
         cars[i].group.position.y = Math.sin((z + i) * 0.35) * 0.01;
         cars[i].group.rotation.y = 0;
+        if (st) updateLevelSprite(cars[i].level, remainingPct(st.results[cars[i].id], progress));
       }
       var midX = 0;
       world.camera.position.set(-3.2, 5.6, z - 12.5);
@@ -774,6 +1142,12 @@
       dispose: function () {
         cancelAnimationFrame(raf);
         ro.disconnect();
+        cars.forEach(function (c) {
+          if (c.level) {
+            c.level.tex.dispose();
+            c.level.mat.dispose();
+          }
+        });
         renderer.dispose();
         if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
       },
