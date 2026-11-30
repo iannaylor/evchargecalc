@@ -900,3 +900,102 @@ caption {
     color: #000;
   }
 }
+
+
+/* ---------- Blog / AEO helpers ---------- */
+
+.breadcrumbs {
+  font-size: 0.85rem;
+  margin: 0 0 0.85rem;
+  color: var(--ink-soft);
+}
+
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: "›";
+  margin: 0 0.45rem;
+  color: var(--line-strong);
+}
+
+.last-updated {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin: -0.35rem 0 1.15rem;
+}
+
+.direct-answer {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.direct-answer p {
+  margin: 0;
+}
+
+.sources {
+  font-size: 0.9rem;
+}
+
+.sources h2 {
+  margin: 1.7rem 0 0.55rem;
+  font-size: 1.25rem;
+}
+
+.blog-index {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.1rem 0 1.6rem;
+}
+
+.blog-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem 1.05rem;
+  box-shadow: var(--shadow);
+}
+
+.blog-card h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.blog-card p {
+  margin: 0 0 0.35rem;
+}
+
+.blog-card .meta {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+
+.permalink {
+  color: var(--line-strong);
+  text-decoration: none;
+  font-weight: 400;
+  margin-left: 0.15rem;
+}
+.permalink:hover,
+.permalink:focus-visible {
+  color: var(--brand-2);
+}

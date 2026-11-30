@@ -3,26 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rates and Methodology (Q4 2026) | EV Charge Calc</title>
+  <title>Rates and Methodology, Q4 2026 | EV Charge Calc</title>
   <meta name="description" content="Exact formulas, dated Q4 2026 Ofgem and Zapmap sources, and rounding rules used by the UK EV charging cost calculator.">
   <link rel="canonical" href="https://evchargecalc.co.uk/rates-and-methodology.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="Rates and Methodology (Q4 2026)">
+  <meta property="og:site_name" content="EV Charge Calc">
+  <meta property="og:title" content="Rates and Methodology, Q4 2026">
   <meta property="og:description" content="Exact formulas, dated Q4 2026 Ofgem and Zapmap sources, and rounding rules used by the UK EV charging cost calculator.">
   <meta property="og:url" content="https://evchargecalc.co.uk/rates-and-methodology.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Rates and Methodology, Q4 2026">
+  <meta name="twitter:description" content="Exact formulas, dated Q4 2026 Ofgem and Zapmap sources, and rounding rules used by the UK EV charging cost calculator.">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Rates and Methodology (Q4 2026)",
-    "url": "https://evchargecalc.co.uk/rates-and-methodology.html",
-    "inLanguage": "en-GB",
-    "dateModified": "2026-11-30",
-    "isPartOf": { "@type": "WebSite", "name": "EV Charge Calc", "url": "https://evchargecalc.co.uk/" }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Rates and Methodology, Q4 2026",
+        "description": "Exact formulas, dated Q4 2026 Ofgem and Zapmap sources, and rounding rules used by the UK EV charging cost calculator.",
+        "url": "https://evchargecalc.co.uk/rates-and-methodology.html",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "id": "https://evchargecalc.co.uk/rates-and-methodology.html"
+        },
+        "inLanguage": "en-GB",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30",
+        "author": {
+          "@type": "Organization",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://evchargecalc.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Rates and methodology"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What rates does this calculator use in Q4 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Home standard variable is 26.32p/kWh, the Ofgem cap average for 1 October to 31 December 2026. Home off-peak is 7p/kWh, an illustrative editable preset. Public slow/fast is 54p/kWh and public rapid is 82p/kWh, Zapmap UK averages for October 2026, unit rates only. Petrol defaults are 135p/litre and 45 mpg."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What formulas does the calculator use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Battery energy added = usable kWh × (target% − start%) ÷ 100. Grid energy = battery energy ÷ (1 − loss), with a 10% default loss. Cost = grid energy × rate in p/kWh ÷ 100. Cost per mile = (1 ÷ mi/kWh) ÷ (1 − loss) × rate. Petrol pence per mile = (price in p/litre × 4.546) ÷ mpg."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is money rounded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Money is rounded to the nearest penny and pence per mile to two decimal places, using normal half-up rounding. Annual costs are calculated from the exact unrounded pence-per-mile value, then rounded. That is why 8.36p per mile at 10,000 miles is shown as £835.56, not £836.00."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is left out of the figures?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standing charges, off-peak window lengths, public session or connection fees, parking, congestion charges, vehicle excise duty, insurance, servicing and tyre wear. The aim is a clear electricity-versus-fuel comparison, not a full cost-of-ownership model."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <script src="https://saastoolkit.ai/saas-analytics-loader.js" data-tracking-id="bee1c9c260fea658fc0f1424d5efa121"></script>
@@ -52,18 +132,28 @@
             <li><a href="charging-losses-explained.html">Charging losses</a></li>
             <li><a href="uk-ev-off-peak-tariffs.html">Off-peak tariffs</a></li>
             <li><a href="rates-and-methodology.html" aria-current="page">Rates &amp; method</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
           </ul>
         </div>
       </nav>
     </div>
   </header>
   <main id="content" class="page-section">
-    
     <article class="wrap-article article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+        <li><a href="https://evchargecalc.co.uk/">Home</a></li>
+        <li><span aria-current="page">Rates and methodology</span></li>
+        </ol>
+      </nav>
       <h1>Rates and methodology</h1>
+      <p class="last-updated">Last updated 30 November 2026 (Europe/London).</p>
       <p class="lede">Every preset rate on this site is dated. This page sets out the exact formulas, the Q4 2026 sources, and what is intentionally left out.</p>
-      <p>This is an independent personal UK utility. It is not affiliated with Ofgem, Zapmap, GOV.UK or any energy supplier, and it does not sell tariffs, cars or charging hardware.</p>
-      <h2>Preset rates in use (Q4 2026)</h2>
+      <h2>What preset rates are in use in Q4 2026?</h2>
+      <div class="direct-answer">
+        <p>The home standard variable preset is 26.32p/kWh, the Ofgem energy price cap average unit rate from 1 October to 31 December 2026. The off-peak preset is 7p/kWh, which is illustrative and editable. Public slow/fast charging is 54p/kWh and public rapid/ultra-rapid is 82p/kWh, Zapmap UK averages for October 2026, unit rates only.</p>
+      </div>
+      <p>Every preset rate on this site is dated. Replace any of them with your own unit rate. This is an independent personal UK utility. It is not affiliated with Ofgem, Zapmap, GOV.UK or any energy supplier, and it does not sell tariffs, cars or charging hardware.</p>
       <div class="table-wrap">
         <table class="table-text">
           <caption>Rates used as calculator presets from 30 November 2026. Replace any of them with your own unit rate.</caption>
@@ -103,44 +193,75 @@
           </tbody>
         </table>
       </div>
-      <h2>Formulas</h2>
-      <p>Battery energy added (kWh) = usable battery (kWh) × (target% − start%) ÷ 100.</p>
-      <p>Grid energy drawn (kWh) = battery energy ÷ (1 − loss). The default loss is 10%.</p>
-      <p>Cost of this charge (£) = grid energy × rate in p/kWh ÷ 100.</p>
-      <p>Full 0–100% charge cost (£) = (usable battery ÷ (1 − loss)) × rate in p/kWh ÷ 100.</p>
-      <p>Range added (miles) = battery energy × miles per kWh.</p>
-      <p>Cost per mile (p) = (1 ÷ miles per kWh) ÷ (1 − loss) × rate in p/kWh.</p>
-      <p>Petrol cost per mile (p) = (price in p/litre × 4.546) ÷ mpg.</p>
-      <p>Annual cost (£) = annual miles × cost per mile in pence ÷ 100.</p>
+      <h2>What formulas does the calculator use?</h2>
+      <div class="direct-answer">
+        <p>Battery energy added = usable kWh × (target% − start%) ÷ 100. Grid energy = battery energy ÷ (1 − loss), default 10%. Cost in pounds = grid energy × rate in p/kWh ÷ 100. Cost per mile = (1 ÷ mi/kWh) ÷ (1 − loss) × rate. Petrol pence per mile = (price in p/litre × 4.546) ÷ mpg.</p>
+      </div>
+      <p>Full 0–100% charge cost (£) = (usable battery ÷ (1 − loss)) × rate in p/kWh ÷ 100. Range added (miles) = battery energy × miles per kWh. Annual cost (£) = annual miles × cost per mile in pence ÷ 100.</p>
       <p>Where a charging mix is switched on, the annual EV cost uses a blended rate: (% off-peak × 7p + % standard × 26.32p + % public rapid × 82p) ÷ 100. The cost of this charge and the headline pence-per-mile figure still use the tariff selected at the top of the calculator.</p>
-      <h2>Worked check</h2>
-      <p>On a 60 kWh usable pack, a 20% to 80% charge adds 36 kWh to the battery. At 10% loss, the grid supplies 40.00 kWh.</p>
-      <p>At 26.32p/kWh that charge costs £10.53, and a full 0–100% charge costs £17.55. At 3.5 mi/kWh the cost per mile is 8.36p.</p>
-      <p>The same charge at the 7p/kWh off-peak preset costs £2.80, or 2.22p per mile.</p>
-      <h2>Car presets and the seasonal toggle</h2>
-      <p>The car list fills a typical usable battery size and a typical real-world UK miles-per-kWh figure. These are working averages, not official WLTP figures, and you can edit both.</p>
-      <p>Summer multiplies typical efficiency by 1.15. Winter multiplies it by 0.80. Typical leaves it unchanged. That is a simple national average, not a measurement of your car.</p>
-      <h2>Rounding</h2>
-      <p>Money is rounded to the nearest penny and pence-per-mile to two decimal places, using normal half-up rounding. Annual costs are calculated from the exact (unrounded) pence-per-mile value, then rounded.</p>
-      <p>That is why 8.36p per mile at 10,000 miles is shown as £835.56, not £836.00.</p>
-      <h2>What is not included</h2>
-      <p>Standing charges, off-peak window lengths, public charging session or connection fees, parking, congestion charges, vehicle excise duty, insurance, servicing, and tyre wear are all excluded.</p>
-      <p>The aim is a clear electricity-versus-fuel comparison, not a full cost-of-ownership model.</p>
-      <h2>How this will be updated</h2>
-      <p>The Ofgem cap typically changes each quarter. When the next cap is published, the 26.32p preset and the date labels on this page should be updated together.</p>
-      <p>Zapmap publishes regular public charging averages. The 54p and 82p presets should be updated when a new monthly or quarterly average is used, and the source date on this page should change at the same time.</p>
-      <nav class="related" aria-label="Related pages">
-        <h2>Related pages</h2>
+      <h2>What is a worked check of those formulas?</h2>
+      <div class="direct-answer">
+        <p>On a 60 kWh usable pack, a 20% to 80% charge adds 36 kWh to the battery. At 10% loss, the grid supplies 40.00 kWh. At 26.32p/kWh that charge costs £10.53, and a full 0–100% charge costs £17.55. At 3.5 mi/kWh the cost per mile is 8.36p. The same charge at 7p costs £2.80.</p>
+      </div>
+      <h2>How do the car presets and the seasonal toggle work?</h2>
+      <div class="direct-answer">
+        <p>The car list fills a typical usable battery size and a typical real-world UK miles-per-kWh figure. These are working averages, not official WLTP figures, and you can edit both. Summer multiplies typical efficiency by 1.15. Winter multiplies it by 0.80. Typical leaves it unchanged. That is a simple national average, not a measurement of your car.</p>
+      </div>
+      <h2>How is money rounded?</h2>
+      <div class="direct-answer">
+        <p>Money is rounded to the nearest penny and pence-per-mile to two decimal places, using normal half-up rounding. Annual costs are calculated from the exact (unrounded) pence-per-mile value, then rounded. That is why 8.36p per mile at 10,000 miles is shown as £835.56, not £836.00.</p>
+      </div>
+      <h2>What is not included in the figures?</h2>
+      <div class="direct-answer">
+        <p>Standing charges, off-peak window lengths, public charging session or connection fees, parking, congestion charges, vehicle excise duty, insurance, servicing and tyre wear are all excluded from these figures. The aim is a clear electricity-versus-fuel comparison, not a full cost-of-ownership model.</p>
+      </div>
+      <h2>How will these rates be updated?</h2>
+      <div class="direct-answer">
+        <p>The Ofgem cap typically changes each quarter. When the next cap is published, the 26.32p preset and the date labels on this page should be updated together. Zapmap publishes regular public charging averages; the 54p and 82p presets should be updated when a new average is used, and the source date should change at the same time.</p>
+      </div>
+      <div class="callout">
+        <p>The <a href="blog/how-to-calculate-ev-charging-cost.html">step-by-step charging-cost guide</a> walks through these formulas with the same 20–80% example. To run your own numbers, use the <a href="index.html">calculator</a>.</p>
+      </div>
+
+      <section class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Common questions</h2>
+        <details>
+          <summary>What rates does this calculator use in Q4 2026?</summary>
+          <p>Home standard variable is 26.32p/kWh, the Ofgem cap average for 1 October to 31 December 2026. Home off-peak is 7p/kWh, an illustrative editable preset. Public slow/fast is 54p/kWh and public rapid is 82p/kWh, Zapmap UK averages for October 2026, unit rates only. Petrol defaults are 135p/litre and 45 mpg.</p>
+        </details>
+        <details>
+          <summary>What formulas does the calculator use?</summary>
+          <p>Battery energy added = usable kWh × (target% − start%) ÷ 100. Grid energy = battery energy ÷ (1 − loss), with a 10% default loss. Cost = grid energy × rate in p/kWh ÷ 100. Cost per mile = (1 ÷ mi/kWh) ÷ (1 − loss) × rate. Petrol pence per mile = (price in p/litre × 4.546) ÷ mpg.</p>
+        </details>
+        <details>
+          <summary>How is money rounded?</summary>
+          <p>Money is rounded to the nearest penny and pence per mile to two decimal places, using normal half-up rounding. Annual costs are calculated from the exact unrounded pence-per-mile value, then rounded. That is why 8.36p per mile at 10,000 miles is shown as £835.56, not £836.00.</p>
+        </details>
+        <details>
+          <summary>What is left out of the figures?</summary>
+          <p>Standing charges, off-peak window lengths, public session or connection fees, parking, congestion charges, vehicle excise duty, insurance, servicing and tyre wear. The aim is a clear electricity-versus-fuel comparison, not a full cost-of-ownership model.</p>
+        </details>
+      </section>
+
+      <section class="sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources</h2>
+        <ol>
+        <li><a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-october-and-31-december-2026">Ofgem, changes to the energy price cap, 1 October to 31 December 2026</a>. Ofgem notes that VAT was removed from electricity bills from 1 October 2026 to 31 March 2027.</li>
+        <li><a href="https://www.zapmap.com/ev-stats/charging-price-index">Zapmap UK EV Charging Price Index</a> (October 2026 averages, updated 25 November 2026).</li>
+        <li>The 7p/kWh off-peak rate is an illustrative, editable preset. Petrol defaults are illustrative. Car presets are typical real-world UK figures, not official WLTP.</li>
+        </ol>
+      </section>
+
+      <nav class="related" aria-label="Related guides">
+        <h2>Related guides</h2>
         <ul>
-          <li><a href="index.html">UK EV charging cost calculator</a></li>
-          <li><a href="cost-per-mile-table.html">UK EV cost per mile table</a></li>
-          <li><a href="ev-vs-petrol-cost.html">EV home charging vs petrol cost guide</a></li>
-          <li><a href="charging-losses-explained.html">EV charging losses explained</a></li>
-          <li><a href="uk-ev-off-peak-tariffs.html">UK off-peak EV tariffs explained</a></li>
+        <li><a href="blog/how-to-calculate-ev-charging-cost.html">How to calculate EV charging cost</a></li>
+        <li><a href="cost-per-mile-table.html">UK EV Pence-per-Mile Index</a></li>
+        <li><a href="blog/cost-to-charge-popular-uk-evs.html">Cost to charge popular UK EVs</a></li>
+        <li><a href="index.html">UK EV charging cost calculator</a></li>
         </ul>
       </nav>
     </article>
-
   </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
@@ -158,11 +279,12 @@
           <li><a href="charging-losses-explained.html">Charging losses</a></li>
           <li><a href="uk-ev-off-peak-tariffs.html">Off-peak tariffs</a></li>
           <li><a href="rates-and-methodology.html">Rates &amp; methodology</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
         </ul>
       </div>
     </div>
     <div class="wrap fineprint">
-      <p>No cookies, no adverts, no third-party scripts. Updated 30 November 2026.</p>
+      <p>No adverts. A lightweight analytics script is used to count visits. Updated 30 November 2026.</p>
     </div>
   </footer>
 </body>

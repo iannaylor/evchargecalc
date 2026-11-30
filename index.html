@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UK EV Home Charging Cost &amp; Pence-Per-Mile Calculator | EV Charge Calc</title>
-  <meta name="description" content="Work out the cost of charging an electric car at home or in public, and the pence-per-mile figure, using dated Q4 2026 UK rates. Independent calculator, no ads.">
+  <title>UK EV Charging Cost Calculator | EV Charge Calc</title>
+  <meta name="description" content="Work out UK EV charging costs and pence per mile at home or in public, using dated Q4 2026 rates. Independent calculator, no adverts.">
   <link rel="canonical" href="https://evchargecalc.co.uk/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="EV Charge Calc">
   <meta property="og:title" content="UK EV Home Charging Cost &amp; Pence-Per-Mile Calculator">
   <meta property="og:description" content="A free, independent UK calculator for home and public EV charging costs, pence per mile, and petrol comparison. Rates dated Q4 2026.">
   <meta property="og:url" content="https://evchargecalc.co.uk/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="UK EV Charging Cost Calculator">
+  <meta name="twitter:description" content="A free, independent UK calculator for home and public EV charging costs, pence per mile, and petrol comparison. Rates dated Q4 2026.">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -80,10 +83,10 @@
           },
           {
             "@type": "Question",
-            "name": "Does this site use cookies or show adverts?",
+            "name": "Does this site show adverts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The calculator runs entirely in your browser. There are no cookies, no adverts and no third-party scripts."
+              "text": "No. The calculator runs in your browser and does not show adverts. A lightweight analytics script is used to count visits."
             }
           }
         ]
@@ -118,6 +121,7 @@
             <li><a href="charging-losses-explained.html">Charging losses</a></li>
             <li><a href="uk-ev-off-peak-tariffs.html">Off-peak tariffs</a></li>
             <li><a href="rates-and-methodology.html">Rates &amp; method</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
           </ul>
         </div>
       </nav>
@@ -131,7 +135,7 @@
       <ul class="meta-pills">
         <li>Ofgem cap average 26.32p/kWh (1 Oct–31 Dec 2026)</li>
         <li>Zapmap public averages, Oct 2026</li>
-        <li>Independent · no adverts · no cookies</li>
+        <li>Independent · no adverts</li>
       </ul>
     </div>
 
@@ -353,6 +357,7 @@
     <section class="wrap page-section faq" aria-labelledby="faq-heading" style="padding-top:0;">
       <div class="wrap-article" style="width:100%;max-width:44rem;margin:0;">
         <h2 id="faq-heading">Common questions</h2>
+        <p class="last-updated">Last updated 30 November 2026 (Europe/London).</p>
         <details>
           <summary>How is cost per mile calculated?</summary>
           <p>Grid energy per mile is (1 ÷ miles per kWh) ÷ (1 − charging loss). That figure is multiplied by your electricity rate in pence per kWh. With 3.5 mi/kWh, 10% loss and 26.32p/kWh, the result is 8.36p per mile.</p>
@@ -374,17 +379,18 @@
           <p>No. The 54p/kWh slow/fast and 82p/kWh rapid/ultra-rapid figures are Zapmap UK averages for October 2026 and are unit rates only. Some networks also add a connection or session fee, which this calculator does not include.</p>
         </details>
         <details>
-          <summary>Does this site use cookies or show adverts?</summary>
-          <p>No. The calculator runs entirely in your browser. There are no cookies, no adverts and no third-party scripts.</p>
+          <summary>Does this site show adverts?</summary>
+          <p>No. The calculator runs in your browser and does not show adverts. A lightweight analytics script is used to count visits.</p>
         </details>
-        <nav class="related" aria-label="Related pages">
-          <h2>More detail</h2>
+        <nav class="related" aria-label="Related guides">
+          <h2>Related guides</h2>
           <ul>
-            <li><a href="cost-per-mile-table.html">UK EV cost per mile table (Q4 2026)</a></li>
-            <li><a href="ev-vs-petrol-cost.html">EV home charging vs petrol cost guide</a></li>
-            <li><a href="charging-losses-explained.html">EV charging losses explained</a></li>
-            <li><a href="uk-ev-off-peak-tariffs.html">UK off-peak EV tariffs explained</a></li>
-            <li><a href="rates-and-methodology.html">Rates and methodology log</a></li>
+            <li><a href="cost-per-mile-table.html">UK EV Pence-per-Mile Index (Q4 2026)</a></li>
+            <li><a href="blog/how-to-calculate-ev-charging-cost.html">How to calculate EV charging cost</a></li>
+            <li><a href="blog/how-much-does-home-ev-charging-cost-per-month.html">How much home charging costs per month</a></li>
+            <li><a href="blog/cost-to-charge-popular-uk-evs.html">Cost to charge popular UK EVs at home</a></li>
+            <li><a href="blog/home-vs-public-ev-charging-cost.html">Home versus public charging cost</a></li>
+            <li><a href="rates-and-methodology.html">Rates and methodology</a></li>
           </ul>
         </nav>
       </div>
@@ -407,11 +413,12 @@
           <li><a href="charging-losses-explained.html">Charging losses</a></li>
           <li><a href="uk-ev-off-peak-tariffs.html">Off-peak tariffs</a></li>
           <li><a href="rates-and-methodology.html">Rates &amp; methodology</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
         </ul>
       </div>
     </div>
     <div class="wrap fineprint">
-      <p>No cookies, no adverts, no third-party scripts. Updated 30 November 2026.</p>
+      <p>No adverts. A lightweight analytics script is used to count visits. Updated 30 November 2026.</p>
     </div>
   </footer>
   <script src="calculator.js"></script>

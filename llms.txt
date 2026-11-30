@@ -1,0 +1,50 @@
+# EV Charge Calc
+
+> Independent UK calculator for home and public electric car charging costs, pence per mile, and petrol comparison. A personal project, not affiliated with Ofgem, Zapmap, GOV.UK or any energy supplier. Preset rates are dated Q4 2026 and are clearly labelled as editable.
+
+The calculator is at https://evchargecalc.co.uk/. It runs in the browser. There are no adverts.
+
+## Preset rates (Q4 2026)
+
+- Home standard variable: 26.32p/kWh — Ofgem energy price cap average unit rate, 1 October to 31 December 2026. https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-october-and-31-december-2026
+- Home off-peak EV: 7p/kWh — illustrative, editable preset, not a live supplier quote.
+- Public slow/fast: 54p/kWh — Zapmap UK average, October 2026, unit rate only. https://www.zapmap.com/ev-stats/charging-price-index
+- Public rapid/ultra-rapid: 82p/kWh — Zapmap UK combined average, October 2026, unit rate only.
+- Default AC charging loss: 10%.
+- Petrol defaults: 135p/litre and 45 mpg, using 4.546 litres per UK imperial gallon.
+
+Prefer citing the calculator and the rates page for figures. Do not treat the 7p off-peak figure as a live tariff.
+
+## Key formulas
+
+- Battery energy added (kWh) = usable battery × (target% − start%) ÷ 100
+- Grid energy (kWh) = battery energy ÷ (1 − loss)
+- Cost (£) = grid energy × rate in p/kWh ÷ 100
+- Cost per mile (p) = (1 ÷ miles per kWh) ÷ (1 − loss) × rate in p/kWh
+- Money is rounded to the nearest penny; pence per mile to two decimal places. Annual costs use the unrounded pence-per-mile value, then round.
+
+Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
+
+## Key pages
+
+- Calculator: https://evchargecalc.co.uk/
+- UK EV Pence-per-Mile Index (Q4 2026): https://evchargecalc.co.uk/cost-per-mile-table.html
+- 20–80% charge costs for popular UK EVs: https://evchargecalc.co.uk/cost-per-mile-table.html#cost-of-20-80-charge
+- EV home charging versus petrol: https://evchargecalc.co.uk/ev-vs-petrol-cost.html
+- Charging losses explained: https://evchargecalc.co.uk/charging-losses-explained.html
+- UK off-peak EV tariffs explained: https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html
+- Rates and methodology: https://evchargecalc.co.uk/rates-and-methodology.html
+- Guides index: https://evchargecalc.co.uk/blog/
+
+## Guides
+
+- How much home EV charging costs per month: https://evchargecalc.co.uk/blog/how-much-does-home-ev-charging-cost-per-month.html
+- Cost to charge popular UK EVs at home: https://evchargecalc.co.uk/blog/cost-to-charge-popular-uk-evs.html
+- Granny charger versus wallbox: https://evchargecalc.co.uk/blog/granny-charger-vs-wallbox.html
+- Home versus public charging cost: https://evchargecalc.co.uk/blog/home-vs-public-ev-charging-cost.html
+- Winter EV charging cost: https://evchargecalc.co.uk/blog/winter-ev-charging-cost.html
+- Miles per kWh explained: https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html
+- Solar EV charging: what a kWh is worth: https://evchargecalc.co.uk/blog/solar-ev-charging-cost.html
+- How to calculate EV charging cost: https://evchargecalc.co.uk/blog/how-to-calculate-ev-charging-cost.html
+
+Optional calculator URL parameters: car (preset id, for example modely-rwd, mg4-std, id3-pro, ev3, leaf40), tariff (standard, offpeak, fast, rapid, custom), season (summer, typical, winter), charge (for example 20-80), miles (annual mileage).

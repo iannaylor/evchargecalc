@@ -3,26 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EV Charging Losses Explained (UK Home Charging) | EV Charge Calc</title>
-  <meta name="description" content="Why your electricity meter shows more kWh than your EV battery gains, how a typical 10% AC loss is applied, and what changes in winter.">
+  <title>EV Charging Losses Explained (UK) | EV Charge Calc</title>
+  <meta name="description" content="Why a UK home electricity meter shows more kWh than the EV battery gains, how a 10% AC loss is applied, and what changes in winter.">
   <link rel="canonical" href="https://evchargecalc.co.uk/charging-losses-explained.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="EV Charging Losses Explained">
-  <meta property="og:description" content="Why your electricity meter shows more kWh than your EV battery gains, how a typical 10% AC loss is applied, and what changes in winter.">
+  <meta property="og:site_name" content="EV Charge Calc">
+  <meta property="og:title" content="EV Charging Losses Explained (UK)">
+  <meta property="og:description" content="Why a UK home electricity meter shows more kWh than the EV battery gains, how a 10% AC loss is applied, and what changes in winter.">
   <meta property="og:url" content="https://evchargecalc.co.uk/charging-losses-explained.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="EV Charging Losses Explained (UK)">
+  <meta name="twitter:description" content="Why a UK home electricity meter shows more kWh than the EV battery gains, how a 10% AC loss is applied, and what changes in winter.">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "EV Charging Losses Explained",
-    "url": "https://evchargecalc.co.uk/charging-losses-explained.html",
-    "inLanguage": "en-GB",
-    "dateModified": "2026-11-30",
-    "isPartOf": { "@type": "WebSite", "name": "EV Charge Calc", "url": "https://evchargecalc.co.uk/" }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "EV Charging Losses Explained (UK)",
+        "description": "Why a UK home electricity meter shows more kWh than the EV battery gains, how a 10% AC loss is applied, and what changes in winter.",
+        "url": "https://evchargecalc.co.uk/charging-losses-explained.html",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "id": "https://evchargecalc.co.uk/charging-losses-explained.html"
+        },
+        "inLanguage": "en-GB",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30",
+        "author": {
+          "@type": "Organization",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://evchargecalc.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "EV charging losses explained"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is grid energy higher than battery energy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Home charging on AC loses energy as heat in the cable, onboard charger and battery. A typical UK figure is around 10%, which this calculator uses as the default. A 36 kWh top-up therefore draws 40 kWh from the meter, and you pay for 40 kWh."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the charging-loss formula?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Grid energy = battery energy ÷ (1 − loss). At 10% loss, divide by 0.90. On a 36 kWh battery top-up, 5% loss draws 37.89 kWh, 10% draws 40.00 kWh, and 15% draws 42.35 kWh, costing £9.97, £10.53 and £11.15 at 26.32p/kWh."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does winter make charging dearer because of losses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Winter mainly cuts miles per kWh. This site’s winter toggle applies a 20% reduction to typical efficiency, taking 3.5 mi/kWh to 2.8 and the cap cost from 8.36p to 10.44p per mile. You can raise the loss slider separately if you want a colder-session figure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should public DC charging use the same 10% loss?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not necessarily. Rapid chargers supply DC, so conversion loss in the car is lower, but you still pay for the kWh the network bills. This calculator applies the same loss to every tariff unless you change it. Set the loss to 0% if you want to treat a billed public kWh as already delivered."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <script src="https://saastoolkit.ai/saas-analytics-loader.js" data-tracking-id="bee1c9c260fea658fc0f1424d5efa121"></script>
@@ -52,47 +132,88 @@
             <li><a href="charging-losses-explained.html" aria-current="page">Charging losses</a></li>
             <li><a href="uk-ev-off-peak-tariffs.html">Off-peak tariffs</a></li>
             <li><a href="rates-and-methodology.html">Rates &amp; method</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
           </ul>
         </div>
       </nav>
     </div>
   </header>
   <main id="content" class="page-section">
-    
     <article class="wrap-article article">
-      <h1>EV charging losses explained</h1>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+        <li><a href="https://evchargecalc.co.uk/">Home</a></li>
+        <li><span aria-current="page">EV charging losses explained</span></li>
+        </ol>
+      </nav>
+      <h1>Why is grid energy higher than battery energy?</h1>
+      <p class="last-updated">Last updated 30 November 2026 (Europe/London).</p>
       <p class="lede">The kWh on your home electricity meter is usually higher than the kWh that ends up in the battery. That gap is charging loss, and it belongs in a fair cost-per-mile figure.</p>
-      <h2>Why the meter reads higher</h2>
-      <p>When you charge at home on AC, electricity passes through the charge cable, the car’s onboard charger, and into the battery. Each step wastes a little energy as heat.</p>
-      <p>A typical UK home-charging loss is around 10%. This calculator uses 10% as the default and lets you set any figure from 0% to 20%.</p>
-      <div class="callout">
-        <p>A 36 kWh top-up (20% to 80% on a 60 kWh usable pack) draws 36 ÷ 0.90 = 40 kWh from the grid. You pay for 40 kWh, not 36 kWh.</p>
+      <h2>Why does the electricity meter read higher than the battery?</h2>
+      <div class="direct-answer">
+        <p>When you charge at home on AC, electricity passes through the cable, the car’s onboard charger and into the battery, wasting some energy as heat. A typical UK loss is around 10%, this calculator’s default. A 36 kWh top-up (20% to 80% on a 60 kWh pack) therefore draws 40 kWh from the grid, and you pay for 40 kWh.</p>
       </div>
-      <h2>The formula</h2>
-      <p>Grid energy = battery energy ÷ (1 − loss). At 10% loss, divide by 0.90. At 15% loss, divide by 0.85.</p>
-      <p>On the same 36 kWh battery top-up, 5% loss draws 37.89 kWh, 10% draws 40.00 kWh, and 15% draws 42.35 kWh.</p>
-      <p>At the Q4 2026 Ofgem cap average of 26.32p/kWh, those three examples cost £9.97, £10.53 and £11.15.</p>
-      <h2>AC at home versus DC in public</h2>
-      <p>Home charging is almost always AC. The car converts AC to DC itself, which is where a large part of the loss appears.</p>
-      <p>Public rapid and ultra-rapid chargers supply DC directly to the battery, so the conversion loss in the car is lower. You still pay for the kWh the network bills, which may be measured at the charger rather than at the battery.</p>
+      <h2>What is the charging-loss formula?</h2>
+      <div class="direct-answer">
+        <p>Grid energy = battery energy ÷ (1 − loss). At 10% loss, divide by 0.90; at 15%, divide by 0.85. On the same 36 kWh battery top-up, 5% loss draws 37.89 kWh, 10% draws 40.00 kWh, and 15% draws 42.35 kWh. At the Q4 2026 Ofgem cap average of 26.32p/kWh those examples cost £9.97, £10.53 and £11.15.</p>
+      </div>
+      <p>You can set the loss anywhere between 0% and 20% in the calculator. The default is a typical figure, not a measurement of your lead or your car.</p>
+      <h2>Is the loss different for AC at home and DC in public?</h2>
+      <div class="direct-answer">
+        <p>Home charging is almost always AC, and the car converts it to DC, which is where a large part of the loss appears. Public rapid chargers supply DC directly, so conversion loss in the car is lower, but you still pay for the kWh the network bills, which may be measured at the charger rather than at the battery.</p>
+      </div>
       <p>For simplicity, this calculator applies the same loss figure to every tariff, including public rates. If you want to treat a billed public kWh as energy already delivered, set the loss to 0% when you select a public tariff, or enter a lower figure.</p>
-      <h2>Winter makes it worse</h2>
-      <p>Cold weather cuts real-world miles per kWh, because the battery is less efficient and the cabin heater draws power. It can also increase charging loss, especially on a cold battery at the start of a session.</p>
-      <p>The seasonal toggle on the calculator changes efficiency, not the loss slider. In winter it applies a 20% reduction to your typical miles per kWh. You can raise the loss figure separately if you want to model a colder session.</p>
-      <p>A car that averages 3.5 mi/kWh in typical weather is treated as 2.8 mi/kWh in winter under that toggle. At 26.32p/kWh and 10% loss, cost per mile moves from 8.36p to 10.44p.</p>
-      <h2>What this does not include</h2>
-      <p>The loss figure covers energy lost between the meter and the battery during charging. It does not include standing charges, preheating the cabin from a wallbox, or the small amount of energy some cars use to keep the battery conditioned after you unplug.</p>
-      <p>Those extras are real, but they vary too much by household and car to bake into a single default. You can raise the loss slider a little if you want a more cautious number.</p>
-      <nav class="related" aria-label="Related pages">
-        <h2>Related pages</h2>
+      <h2>Does winter make charging losses worse?</h2>
+      <div class="direct-answer">
+        <p>Cold weather cuts real-world miles per kWh, because the battery is less efficient and the cabin heater draws power. It can also increase charging loss, especially on a cold battery at the start of a session. This site’s seasonal toggle changes efficiency, not the loss slider: winter applies a 20% reduction to typical miles per kWh.</p>
+      </div>
+      <p>A car that averages 3.5 mi/kWh in typical weather is treated as 2.8 mi/kWh in winter under that toggle. At 26.32p/kWh and 10% loss, cost per mile moves from 8.36p to 10.44p. The <a href="blog/winter-ev-charging-cost.html">winter charging cost guide</a> also shows what happens if you raise the loss to 15% as well.</p>
+      <h2>What does this figure not include?</h2>
+      <div class="direct-answer">
+        <p>The loss figure covers energy lost between the meter and the battery during charging. It does not include standing charges, preheating the cabin from a wallbox, or the small amount of energy some cars use to keep the battery conditioned after you unplug. Those extras vary too much by household and car to bake into a single default.</p>
+      </div>
+      <div class="callout">
+        <p>Open the <a href="index.html">calculator</a> and move the charging-loss slider between 0% and 20%. The worked-maths box will show grid energy and cost for your session.</p>
+      </div>
+
+      <section class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Common questions</h2>
+        <details>
+          <summary>Why is grid energy higher than battery energy?</summary>
+          <p>Home charging on AC loses energy as heat in the cable, onboard charger and battery. A typical UK figure is around 10%, which this calculator uses as the default. A 36 kWh top-up therefore draws 40 kWh from the meter, and you pay for 40 kWh.</p>
+        </details>
+        <details>
+          <summary>What is the charging-loss formula?</summary>
+          <p>Grid energy = battery energy ÷ (1 − loss). At 10% loss, divide by 0.90. On a 36 kWh battery top-up, 5% loss draws 37.89 kWh, 10% draws 40.00 kWh, and 15% draws 42.35 kWh, costing £9.97, £10.53 and £11.15 at 26.32p/kWh.</p>
+        </details>
+        <details>
+          <summary>Does winter make charging dearer because of losses?</summary>
+          <p>Winter mainly cuts miles per kWh. This site’s winter toggle applies a 20% reduction to typical efficiency, taking 3.5 mi/kWh to 2.8 and the cap cost from 8.36p to 10.44p per mile. You can raise the loss slider separately if you want a colder-session figure.</p>
+        </details>
+        <details>
+          <summary>Should public DC charging use the same 10% loss?</summary>
+          <p>Not necessarily. Rapid chargers supply DC, so conversion loss in the car is lower, but you still pay for the kWh the network bills. This calculator applies the same loss to every tariff unless you change it. Set the loss to 0% if you want to treat a billed public kWh as already delivered.</p>
+        </details>
+      </section>
+
+      <section class="sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources</h2>
+        <ol>
+        <li><a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-october-and-31-december-2026">Ofgem, changes to the energy price cap, 1 October to 31 December 2026</a>.</li>
+        <li>Formulas, the 10% default loss and rounding are on the <a href="rates-and-methodology.html">rates and methodology</a> page.</li>
+        </ol>
+      </section>
+
+      <nav class="related" aria-label="Related guides">
+        <h2>Related guides</h2>
         <ul>
-          <li><a href="index.html">UK EV charging cost calculator</a></li>
-          <li><a href="cost-per-mile-table.html">UK EV cost per mile table</a></li>
-          <li><a href="rates-and-methodology.html">Rates and methodology</a></li>
+        <li><a href="blog/how-to-calculate-ev-charging-cost.html">How to calculate EV charging cost</a></li>
+        <li><a href="blog/winter-ev-charging-cost.html">Winter EV charging cost</a></li>
+        <li><a href="rates-and-methodology.html">Rates and methodology</a></li>
+        <li><a href="index.html">UK EV charging cost calculator</a></li>
         </ul>
       </nav>
     </article>
-
   </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
@@ -110,11 +231,12 @@
           <li><a href="charging-losses-explained.html">Charging losses</a></li>
           <li><a href="uk-ev-off-peak-tariffs.html">Off-peak tariffs</a></li>
           <li><a href="rates-and-methodology.html">Rates &amp; methodology</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
         </ul>
       </div>
     </div>
     <div class="wrap fineprint">
-      <p>No cookies, no adverts, no third-party scripts. Updated 30 November 2026.</p>
+      <p>No adverts. A lightweight analytics script is used to count visits. Updated 30 November 2026.</p>
     </div>
   </footer>
 </body>

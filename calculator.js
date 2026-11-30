@@ -655,6 +655,46 @@
     update();
   }
 
+
+  function applyUrlParams() {
+    if (typeof location === "undefined" || !location.search) return;
+    var params = new URLSearchParams(location.search);
+    var carId = params.get("car");
+    var car = qs("car-preset");
+    var knownCar = false;
+    if (carId) {
+      for (var i = 0; i < PRESETS.length; i++) {
+        if (PRESETS[i].id === carId) knownCar = true;
+      }
+    }
+    if (knownCar && car) {
+      car.value = carId;
+      applyCarPreset();
+    }
+    var tariffId = params.get("tariff");
+    var tariff = qs("tariff");
+    var allowedTariff = { standard: 1, offpeak: 1, fast: 1, rapid: 1, custom: 1 };
+    if (tariffId && tariff && allowedTariff[tariffId]) {
+      tariff.value = tariffId;
+    }
+    var season = params.get("season");
+    if (season === "summer" || season === "typical" || season === "winter") {
+      var seasonEl = document.querySelector('input[name="season"][value="' + season + '"]');
+      if (seasonEl) seasonEl.checked = true;
+    }
+    var charge = params.get("charge");
+    if (charge && /^\d{1,3}-\d{1,3}$/.test(charge)) {
+      var parts = charge.split("-");
+      setChargePreset(Number(parts[0]), Number(parts[1]));
+    }
+    var miles = params.get("miles");
+    var milesEl = qs("annual-miles");
+    if (miles && milesEl) {
+      var n = Number(miles);
+      if (isFinite(n) && n >= 1 && n <= 100000) milesEl.value = String(n);
+    }
+  }
+
   function init() {
     if (typeof document === "undefined") return;
     if (!qs("calculator")) return;
@@ -724,6 +764,7 @@
       if (el) el.addEventListener("input", update);
     });
 
+    applyUrlParams();
     onTariffChange();
     onMixToggle();
     update();
