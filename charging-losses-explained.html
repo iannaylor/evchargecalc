@@ -13,7 +13,14 @@
   <meta property="og:url" content="https://evchargecalc.co.uk/charging-losses-explained.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://evchargecalc.co.uk/images/ev-charging-losses-cable-uk-og.jpg">
+  <meta property="og:image:alt" content="Close-up of a charging cable plugged into an electric car on a UK driveway at twilight.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:image" content="https://evchargecalc.co.uk/images/ev-charging-losses-cable-uk-og.jpg">
+  <meta name="twitter:image:alt" content="Close-up of a charging cable plugged into an electric car on a UK driveway at twilight.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="EV Charging Losses Explained (UK)">
   <meta name="twitter:description" content="Why a UK home electricity meter shows more kWh than the EV battery gains, how a 10% AC loss is applied, and what changes in winter.">
   <link rel="stylesheet" href="styles.css">
@@ -33,6 +40,13 @@
         "inLanguage": "en-GB",
         "datePublished": "2026-11-30",
         "dateModified": "2026-11-30",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://evchargecalc.co.uk/images/ev-charging-losses-cable-uk.webp",
+          "width": 1400,
+          "height": 933,
+          "caption": "Close-up of a charging cable plugged into an electric car on a UK driveway at twilight."
+        },
         "author": {
           "@type": "Organization",
           "name": "EV Charge Calc",
@@ -127,6 +141,7 @@
         <div class="nav-panel">
           <ul>
             <li><a href="index.html">Calculator</a></li>
+            <li><a href="journey-cost-comparison.html">Journey</a></li>
             <li><a href="cost-per-mile-table.html">Cost per mile</a></li>
             <li><a href="ev-vs-petrol-cost.html">EV vs petrol</a></li>
             <li><a href="charging-losses-explained.html" aria-current="page">Charging losses</a></li>
@@ -149,6 +164,9 @@
       <h1>Why is grid energy higher than battery energy?</h1>
       <p class="last-updated">Last updated 30 November 2026 (Europe/London).</p>
       <p class="lede">The kWh on your home electricity meter is usually higher than the kWh that ends up in the battery. That gap is charging loss, and it belongs in a fair cost-per-mile figure.</p>
+      <figure class="article-hero">
+        <img src="images/ev-charging-losses-cable-uk.webp" width="1400" height="933" alt="Close-up of a charging cable plugged into an electric car on a UK driveway at twilight." loading="eager" fetchpriority="high">
+      </figure>
       <h2>Why does the electricity meter read higher than the battery?</h2>
       <div class="direct-answer">
         <p>When you charge at home on AC, electricity passes through the cable, the car’s onboard charger and into the battery, wasting some energy as heat. A typical UK loss is around 10%, this calculator’s default. A 36 kWh top-up (20% to 80% on a 60 kWh pack) therefore draws 40 kWh from the grid, and you pay for 40 kWh.</p>
@@ -204,14 +222,54 @@
         </ol>
       </section>
 
-      <nav class="related" aria-label="Related guides">
+            <nav class="related" aria-label="Related guides">
         <h2>Related guides</h2>
-        <ul>
-        <li><a href="blog/how-to-calculate-ev-charging-cost.html">How to calculate EV charging cost</a></li>
-        <li><a href="blog/winter-ev-charging-cost.html">Winter EV charging cost</a></li>
-        <li><a href="rates-and-methodology.html">Rates and methodology</a></li>
-        <li><a href="index.html">UK EV charging cost calculator</a></li>
-        </ul>
+        <div class="related-grid">
+        <article class="guide-card">
+          <a href="blog/how-to-calculate-ev-charging-cost.html">
+            <figure class="card-media">
+              <img src="images/calculating-ev-charging-cost-uk.webp" width="1400" height="933" alt="A kitchen table in a UK home with a notebook and tea, and an electric car charging on the driveway beyond the patio doors." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">How to calculate EV charging cost</h3>
+              <p>The formulae, a worked 20–80% example, rounding rules, and the mistakes that usually understate the bill.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="blog/winter-ev-charging-cost.html">
+            <figure class="card-media">
+              <img src="images/winter-ev-charging-frost-uk.webp" width="1400" height="933" alt="A frost-covered electric car charging from a wallbox on a British driveway on a cold winter morning." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Winter EV charging cost</h3>
+              <p>What this calculator’s −20% winter toggle does to pence per mile and to a 2,500-mile winter quarter.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="rates-and-methodology.html">
+            <figure class="card-media">
+              <img src="images/ev-charging-rates-methodology-uk.webp" width="1400" height="933" alt="A tidy UK home-office desk by a window, with an electric car charging on the driveway outside." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Rates and methodology</h3>
+              <p>The rates, formulae, rounding rules and sources behind every figure on this site.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="index.html">
+            <figure class="card-media">
+              <img src="images/uk-home-ev-charging-driveway.webp" width="1400" height="933" alt="A compact electric car charging from a wallbox on the driveway of a red-brick UK house at dusk." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">UK EV charging cost calculator</h3>
+              <p>Work out UK EV charging costs and pence per mile at home or in public, using dated Q4 2026 rates.</p>
+            </div>
+          </a>
+        </article>
+        </div>
       </nav>
     </article>
   </main>
@@ -226,6 +284,7 @@
         <h2>Pages</h2>
         <ul>
           <li><a href="index.html">Calculator</a></li>
+          <li><a href="journey-cost-comparison.html">Journey cost comparison</a></li>
           <li><a href="cost-per-mile-table.html">Cost per mile table</a></li>
           <li><a href="ev-vs-petrol-cost.html">EV vs petrol</a></li>
           <li><a href="charging-losses-explained.html">Charging losses</a></li>

@@ -13,7 +13,14 @@
   <meta property="og:url" content="https://evchargecalc.co.uk/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://evchargecalc.co.uk/images/uk-home-ev-charging-driveway-og.jpg">
+  <meta property="og:image:alt" content="A compact electric car charging from a wallbox on the driveway of a red-brick UK house at dusk.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:image" content="https://evchargecalc.co.uk/images/uk-home-ev-charging-driveway-og.jpg">
+  <meta name="twitter:image:alt" content="A compact electric car charging from a wallbox on the driveway of a red-brick UK house at dusk.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="UK EV Charging Cost Calculator">
   <meta name="twitter:description" content="A free, independent UK calculator for home and public EV charging costs, pence per mile, and petrol comparison. Rates dated Q4 2026.">
   <link rel="stylesheet" href="styles.css">
@@ -36,7 +43,14 @@
           "price": "0",
           "priceCurrency": "GBP"
         },
-        "countryOfOrigin": "GB"
+        "countryOfOrigin": "GB",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://evchargecalc.co.uk/images/uk-home-ev-charging-driveway.webp",
+          "width": 1400,
+          "height": 933,
+          "caption": "A compact electric car charging from a wallbox on the driveway of a red-brick UK house at dusk."
+        }
       },
       {
         "@type": "FAQPage",
@@ -116,6 +130,7 @@
         <div class="nav-panel">
           <ul>
             <li><a href="index.html" aria-current="page">Calculator</a></li>
+            <li><a href="journey-cost-comparison.html">Journey</a></li>
             <li><a href="cost-per-mile-table.html">Cost per mile</a></li>
             <li><a href="ev-vs-petrol-cost.html">EV vs petrol</a></li>
             <li><a href="charging-losses-explained.html">Charging losses</a></li>
@@ -130,6 +145,7 @@
 
   <main>
     <div class="wrap hero-intro">
+      <div class="hero-copy">
       <h1>UK EV home charging cost calculator</h1>
       <p>Work out what a charge costs at home or at a public charger, and what that means in pence per mile. Every input is editable. The presets use dated Q4 2026 UK rates.</p>
       <ul class="meta-pills">
@@ -137,6 +153,10 @@
         <li>Zapmap public averages, Oct 2026</li>
         <li>Independent · no adverts</li>
       </ul>
+      </div>
+      <figure class="hero-figure">
+        <img src="images/uk-home-ev-charging-driveway.webp" width="1400" height="933" alt="A compact electric car charging from a wallbox on the driveway of a red-brick UK house at dusk." loading="eager" fetchpriority="high">
+      </figure>
     </div>
 
     <section id="calculator" aria-labelledby="calc-heading">
@@ -354,6 +374,151 @@
       </div>
     </section>
 
+    <section id="journey-comparison" class="journey-section" aria-labelledby="journey-heading">
+      <div class="wrap">
+        <h2 id="journey-heading">How much does a journey actually cost?</h2>
+        <p class="journey-lead">Set the trip length and the car, then watch four vehicles cover the same road: an EV charged overnight at home, an EV charged on a public rapid, a petrol car and a diesel. Each has a charge or fuel gauge and a live cost counter. The question this answers is a simple one: how much difference does it make?</p>
+        <div class="journey-panel">
+          <form class="journey-controls" id="journey-form" onsubmit="return false;">
+            <div class="field-span">
+              <label for="journey-miles">Trip distance <span data-journey="miles-label">100 miles</span></label>
+              <div class="journey-miles-row">
+                <input data-journey="miles" id="journey-miles" type="range" min="10" max="500" step="5" value="100" aria-valuemin="10" aria-valuemax="500" aria-valuenow="100">
+                <input data-journey="miles-number" type="number" min="10" max="500" step="5" value="100" aria-label="Trip distance in miles">
+              </div>
+            </div>
+            <div>
+              <label for="journey-car">Electric car</label>
+              <select data-journey="car" id="journey-car"></select>
+            </div>
+            <div class="journey-actions">
+              <label class="journey-check"><input type="checkbox" data-journey="include-cap"> Also race an EV at the 26.32p cap rate</label>
+              <button type="button" class="btn-replay" data-journey="replay">Replay journey</button>
+            </div>
+          </form>
+          <div class="journey-stage" data-journey="stage">
+            <div class="journey-canvas-host" data-journey="canvas-host">
+              <div class="journey-static" data-journey="static" hidden></div>
+            </div>
+            <div class="journey-hud" data-journey="hud"></div>
+          </div>
+          <p class="journey-status" data-journey="status" aria-live="polite"></p>
+          <details class="assumptions">
+            <summary>Efficiency and fuel economy assumptions</summary>
+            <div class="field-grid field-grid-3">
+              <div>
+                <label for="journey-mi-kwh">EV efficiency (mi/kWh)</label>
+                <input data-journey="mi-kwh" id="journey-mi-kwh" type="number" step="0.1" min="0.5" max="8" value="3.5">
+              </div>
+              <div>
+                <label for="journey-usable">Usable pack (kWh)</label>
+                <input data-journey="usable-kwh" id="journey-usable" type="number" step="0.1" min="1" max="200" value="60">
+              </div>
+              <div>
+                <label for="journey-petrol-mpg">Petrol (mpg)</label>
+                <input data-journey="petrol-mpg" id="journey-petrol-mpg" type="number" step="1" min="10" max="120" value="45">
+              </div>
+              <div>
+                <label for="journey-diesel-mpg">Diesel (mpg)</label>
+                <input data-journey="diesel-mpg" id="journey-diesel-mpg" type="number" step="1" min="10" max="120" value="55">
+              </div>
+            </div>
+            <p>EV costs include a 10% AC charging loss, matching the <a href="rates-and-methodology.html">methodology</a>. Changing the car preset updates efficiency and pack size. Public session fees are not included.</p>
+          </details>
+          <div class="table-wrap journey-table-wrap">
+            <table>
+              <caption data-journey="caption">Cost of a 100-mile trip at this site’s default efficiency, including a 10% charging loss on the EV figures.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">How the trip is powered</th>
+                  <th scope="col">Pence per mile</th>
+                  <th scope="col">Trip cost</th>
+                  <th scope="col">Versus off-peak</th>
+                </tr>
+              </thead>
+              <tbody data-journey="tbody"></tbody>
+            </table>
+          </div>
+          <p class="journey-sources">Petrol at 161.96p/litre and diesel at 193.29p/litre are the Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 23 November 2026, published 24 November 2026. Public charging rates are Zapmap UK averages for October 2026, unit rates only. The 7p/kWh off-peak figure is an illustrative preset, not a live supplier tariff.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guides-block" aria-labelledby="guides-heading">
+      <div class="wrap">
+        <h2 id="guides-heading">Guides</h2>
+        <p class="lede-lite">Short, sourced explainers that use the same Q4 2026 rates as the calculator.</p>
+        <div class="guides-grid">
+        <article class="guide-card">
+          <a href="journey-cost-comparison.html">
+            <figure class="card-media">
+              <img src="images/uk-ev-journey-cost-comparison.webp" width="1400" height="933" alt="Two cars travelling in neighbouring lanes on a British A-road through countryside at golden hour." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Journey cost comparison</h3>
+              <p>Watch the cost of a trip tick up for home off-peak, public rapid, petrol and diesel.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="cost-per-mile-table.html">
+            <figure class="card-media">
+              <img src="images/uk-ev-pence-per-mile-index.webp" width="1400" height="933" alt="Close-up of an electric car’s wheel on a wet British country road stretching into the distance." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">UK EV Pence-per-Mile Index (Q4 2026)</h3>
+              <p>The dated, citable UK EV pence-per-mile table at Q4 2026 rates.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="blog/how-much-does-home-ev-charging-cost-per-month.html">
+            <figure class="card-media">
+              <img src="images/home-ev-charging-monthly-cost-uk.webp" width="1400" height="933" alt="A home electricity meter in a UK utility room, with an electric car charging on the driveway outside." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">How much home charging costs per month</h3>
+              <p>Monthly and annual electricity-bill figures at 6,000, 10,000 and 15,000 miles, including the 10% charging loss and Q4 2026 rates.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="blog/home-vs-public-ev-charging-cost.html">
+            <figure class="card-media">
+              <img src="images/home-vs-public-ev-charging-uk.webp" width="1400" height="933" alt="An electric car using a public rapid charger at a UK motorway service area at dusk." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Home versus public charging cost</h3>
+              <p>A 250-mile journey and a mixed year, showing when rapid charging costs more than petrol at dated Zapmap averages.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="blog/cost-to-charge-popular-uk-evs.html">
+            <figure class="card-media">
+              <img src="images/popular-uk-electric-cars-home-charging.webp" width="1400" height="933" alt="Three unbranded electric cars of different sizes parked on a British residential driveway, one plugged into a wallbox." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Cost to charge popular UK EVs at home</h3>
+              <p>Model Y, MG4, ID.3, EV3, Leaf and other calculator presets, with 20–80% and annual costs worked from the same formulae.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="ev-vs-petrol-cost.html">
+            <figure class="card-media">
+              <img src="images/ev-vs-petrol-cost-uk.webp" width="1400" height="933" alt="A UK forecourt at dusk with petrol pumps on one side and an electric car at a public charger on the other." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">EV home charging versus petrol</h3>
+              <p>Worked annual costs for EV home charging versus petrol at 6,000, 10,000 and 15,000 miles.</p>
+            </div>
+          </a>
+        </article>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap page-section faq" aria-labelledby="faq-heading" style="padding-top:0;">
       <div class="wrap-article" style="width:100%;max-width:44rem;margin:0;">
         <h2 id="faq-heading">Common questions</h2>
@@ -382,17 +547,77 @@
           <summary>Does this site show adverts?</summary>
           <p>No. The calculator runs in your browser and does not show adverts. A lightweight analytics script is used to count visits.</p>
         </details>
-        <nav class="related" aria-label="Related guides">
-          <h2>Related guides</h2>
-          <ul>
-            <li><a href="cost-per-mile-table.html">UK EV Pence-per-Mile Index (Q4 2026)</a></li>
-            <li><a href="blog/how-to-calculate-ev-charging-cost.html">How to calculate EV charging cost</a></li>
-            <li><a href="blog/how-much-does-home-ev-charging-cost-per-month.html">How much home charging costs per month</a></li>
-            <li><a href="blog/cost-to-charge-popular-uk-evs.html">Cost to charge popular UK EVs at home</a></li>
-            <li><a href="blog/home-vs-public-ev-charging-cost.html">Home versus public charging cost</a></li>
-            <li><a href="rates-and-methodology.html">Rates and methodology</a></li>
-          </ul>
-        </nav>
+              <nav class="related" aria-label="Related guides">
+        <h2>Related guides</h2>
+        <div class="related-grid">
+        <article class="guide-card">
+          <a href="cost-per-mile-table.html">
+            <figure class="card-media">
+              <img src="images/uk-ev-pence-per-mile-index.webp" width="1400" height="933" alt="Close-up of an electric car’s wheel on a wet British country road stretching into the distance." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">UK EV Pence-per-Mile Index (Q4 2026)</h3>
+              <p>The dated, citable UK EV pence-per-mile table at Q4 2026 rates.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="blog/how-to-calculate-ev-charging-cost.html">
+            <figure class="card-media">
+              <img src="images/calculating-ev-charging-cost-uk.webp" width="1400" height="933" alt="A kitchen table in a UK home with a notebook and tea, and an electric car charging on the driveway beyond the patio doors." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">How to calculate EV charging cost</h3>
+              <p>The formulae, a worked 20–80% example, rounding rules, and the mistakes that usually understate the bill.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="blog/how-much-does-home-ev-charging-cost-per-month.html">
+            <figure class="card-media">
+              <img src="images/home-ev-charging-monthly-cost-uk.webp" width="1400" height="933" alt="A home electricity meter in a UK utility room, with an electric car charging on the driveway outside." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">How much home charging costs per month</h3>
+              <p>Monthly and annual electricity-bill figures at 6,000, 10,000 and 15,000 miles, including the 10% charging loss and Q4 2026 rates.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="blog/cost-to-charge-popular-uk-evs.html">
+            <figure class="card-media">
+              <img src="images/popular-uk-electric-cars-home-charging.webp" width="1400" height="933" alt="Three unbranded electric cars of different sizes parked on a British residential driveway, one plugged into a wallbox." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Cost to charge popular UK EVs at home</h3>
+              <p>Model Y, MG4, ID.3, EV3, Leaf and other calculator presets, with 20–80% and annual costs worked from the same formulae.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="blog/home-vs-public-ev-charging-cost.html">
+            <figure class="card-media">
+              <img src="images/home-vs-public-ev-charging-uk.webp" width="1400" height="933" alt="An electric car using a public rapid charger at a UK motorway service area at dusk." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Home versus public charging cost</h3>
+              <p>A 250-mile journey and a mixed year, showing when rapid charging costs more than petrol at dated Zapmap averages.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="rates-and-methodology.html">
+            <figure class="card-media">
+              <img src="images/ev-charging-rates-methodology-uk.webp" width="1400" height="933" alt="A tidy UK home-office desk by a window, with an electric car charging on the driveway outside." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Rates and methodology</h3>
+              <p>The rates, formulae, rounding rules and sources behind every figure on this site.</p>
+            </div>
+          </a>
+        </article>
+        </div>
+      </nav>
       </div>
     </section>
   </main>
@@ -408,6 +633,7 @@
         <h2>Pages</h2>
         <ul>
           <li><a href="index.html">Calculator</a></li>
+          <li><a href="journey-cost-comparison.html">Journey cost comparison</a></li>
           <li><a href="cost-per-mile-table.html">Cost per mile table</a></li>
           <li><a href="ev-vs-petrol-cost.html">EV vs petrol</a></li>
           <li><a href="charging-losses-explained.html">Charging losses</a></li>
@@ -422,5 +648,6 @@
     </div>
   </footer>
   <script src="calculator.js"></script>
+  <script type="module" src="js/journey-race.js"></script>
 </body>
 </html>

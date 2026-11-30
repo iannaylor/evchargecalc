@@ -30,6 +30,7 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 - Calculator: https://evchargecalc.co.uk/
 - UK EV Pence-per-Mile Index (Q4 2026): https://evchargecalc.co.uk/cost-per-mile-table.html
 - 20–80% charge costs for popular UK EVs: https://evchargecalc.co.uk/cost-per-mile-table.html#cost-of-20-80-charge
+- Journey cost comparison: https://evchargecalc.co.uk/journey-cost-comparison.html
 - EV home charging versus petrol: https://evchargecalc.co.uk/ev-vs-petrol-cost.html
 - Charging losses explained: https://evchargecalc.co.uk/charging-losses-explained.html
 - UK off-peak EV tariffs explained: https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html
@@ -48,3 +49,4 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 - How to calculate EV charging cost: https://evchargecalc.co.uk/blog/how-to-calculate-ev-charging-cost.html
 
 Optional calculator URL parameters: car (preset id, for example modely-rwd, mg4-std, id3-pro, ev3, leaf40), tariff (standard, offpeak, fast, rapid, custom), season (summer, typical, winter), charge (for example 20-80), miles (annual mileage).
+The journey comparison at /journey-cost-comparison.html accepts miles (trip length, 10–500) and car. On the homepage the trip length uses the trip parameter so it does not overwrite annual mileage. Petrol and diesel prices on that tool are DESNZ weekly UK average pump prices for the week commencing 23 November 2026 (161.96p and 193.29p a litre), not the calculator’s dated 135p/litre petrol preset.

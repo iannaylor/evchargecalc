@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EV Journey Cost Comparison (UK) | EV Charge Calc</title>
+  <meta name="description" content="Compare the cost of a UK road trip for an EV charged at home or in public against petrol and diesel, with a 3D journey and a full figures table.">
+  <link rel="canonical" href="https://evchargecalc.co.uk/journey-cost-comparison.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="EV Charge Calc">
+  <meta property="og:title" content="EV Journey Cost Comparison (UK)">
+  <meta property="og:description" content="Compare the cost of a UK road trip for an EV charged at home or in public against petrol and diesel, with a 3D journey and a full figures table.">
+  <meta property="og:url" content="https://evchargecalc.co.uk/journey-cost-comparison.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://evchargecalc.co.uk/images/uk-ev-journey-cost-comparison-og.jpg">
+  <meta property="og:image:alt" content="Two cars travelling in neighbouring lanes on a British A-road through countryside at golden hour.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EV Journey Cost Comparison (UK)">
+  <meta name="twitter:description" content="Compare the cost of a UK road trip for an EV charged at home or in public against petrol and diesel, with a 3D journey and a full figures table.">
+  <meta name="twitter:image" content="https://evchargecalc.co.uk/images/uk-ev-journey-cost-comparison-og.jpg">
+  <meta name="twitter:image:alt" content="Two cars travelling in neighbouring lanes on a British A-road through countryside at golden hour.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "EV Journey Cost Comparison (UK)",
+        "description": "Compare the cost of a UK road trip for an EV charged at home or in public against petrol and diesel, with a 3D journey and a full figures table.",
+        "url": "https://evchargecalc.co.uk/journey-cost-comparison.html",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "id": "https://evchargecalc.co.uk/journey-cost-comparison.html"
+        },
+        "inLanguage": "en-GB",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://evchargecalc.co.uk/images/uk-ev-journey-cost-comparison.webp",
+          "width": 1400,
+          "height": 933,
+          "caption": "Two cars travelling in neighbouring lanes on a British A-road through countryside at golden hour."
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://evchargecalc.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Journey cost comparison"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does a 100-mile journey cost in an EV compared with petrol?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At 3.5 mi/kWh with a 10% charging loss, a 100-mile trip costs £2.22 at the 7p/kWh off-peak preset (2.22p per mile) and £8.36 at the Q4 2026 Ofgem cap average of 26.32p/kWh (8.36p per mile). Public rapid charging at the October 2026 Zapmap average of 82p/kWh costs £26.03. A 45 mpg petrol car costs £16.36 and a 55 mpg diesel costs £15.98, using DESNZ UK average pump prices for the week commencing 23 November 2026 (161.96p and 193.29p a litre)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the journey cost calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For the EV, pence per mile is (1 ÷ miles per kWh) ÷ (1 − charging loss) × the unit rate, with a 10% default loss. Trip cost is that figure times miles, then rounded to the nearest penny. For petrol and diesel, pence per mile is (price in pence per litre × 4.546) ÷ mpg. The formulae match the rates and methodology page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can public rapid charging cost more than petrol?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the October 2026 Zapmap rapid average of 82p/kWh, a 3.5 mi/kWh car with a 10% loss costs 26.03p per mile. A 45 mpg petrol car at 161.96p/litre costs 16.36p per mile. Home charging is the other way round: even at the 26.32p cap it is 8.36p per mile, and 2.22p off-peak."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What pump prices does this page use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 23 November 2026, published 24 November 2026: 161.96p/litre for unleaded petrol (ULSP) and 193.29p/litre for diesel (ULSD). The main calculator still uses a dated 135p/litre petrol preset, which you can edit. This journey tool uses the latest official weekly averages and cites them in the table."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the two EVs use the same amount of battery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The energy taken from the pack depends on miles and miles per kWh, not on the electricity tariff. The off-peak and rapid EVs therefore show the same charge-gauge drain. What changes is the cost of the grid energy, which includes a 10% AC charging loss."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the 7p/kWh off-peak figure a live supplier tariff?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is an illustrative preset used across this site so the sums stay consistent. Enter a different efficiency if you like, and use the unit rate from your own tariff when you open the main calculator."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="https://saastoolkit.ai/saas-analytics-loader.js" data-tracking-id="bee1c9c260fea658fc0f1424d5efa121"></script>
+</head>
+<body>
+  <a class="skip-link" href="#journey-comparison">Skip to journey comparison</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="#1A5566"/>
+          <path d="M36 8 16 36h15l-5 20 22-30H34l2-18z" fill="#7DDFB0"/>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-name">EV Charge Calc</span>
+          <span class="logo-tag">UK charging cost &amp; pence per mile</span>
+        </span>
+      </a>
+      <nav class="site-nav nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-checkbox">
+        <label for="nav-toggle" class="nav-toggle">Menu</label>
+        <div class="nav-panel">
+          <ul>
+            <li><a href="index.html">Calculator</a></li>
+            <li><a href="journey-cost-comparison.html" aria-current="page">Journey</a></li>
+            <li><a href="cost-per-mile-table.html">Cost per mile</a></li>
+            <li><a href="ev-vs-petrol-cost.html">EV vs petrol</a></li>
+            <li><a href="charging-losses-explained.html">Charging losses</a></li>
+            <li><a href="uk-ev-off-peak-tariffs.html">Off-peak tariffs</a></li>
+            <li><a href="rates-and-methodology.html">Rates &amp; method</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <article class="wrap-article article page-section" style="padding-bottom:0;">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+        <li><a href="https://evchargecalc.co.uk/">Home</a></li>
+        <li><span aria-current="page">Journey cost comparison</span></li>
+        </ol>
+      </nav>
+      <h1>How much does an EV journey cost compared with petrol?</h1>
+      <p class="last-updated">Last updated 30 November 2026 (Europe/London).</p>
+      <p class="lede">A visual, shareable comparison of one trip — home off-peak, home at the price cap, public charging, petrol and diesel — using the same formulae as the calculator and the latest official UK pump prices.</p>
+      <figure class="article-hero">
+        <img src="images/uk-ev-journey-cost-comparison.webp" width="1400" height="933" alt="Two cars travelling in neighbouring lanes on a British A-road through countryside at golden hour." loading="eager" fetchpriority="high">
+      </figure>
+      <h2>How much does a 100-mile journey cost in an EV compared with petrol?</h2>
+      <div class="direct-answer">
+        <p>At 3.5 mi/kWh with a 10% charging loss, 100 miles costs £2.22 at the 7p/kWh off-peak preset (2.22p per mile) and £8.36 at the Q4 2026 Ofgem cap average of 26.32p/kWh (8.36p per mile). Public rapid charging at 82p/kWh costs £26.03. A 45 mpg petrol car costs £16.36 and a 55 mpg diesel costs £15.98, using DESNZ pump prices for the week commencing 23 November 2026.</p>
+      </div>
+    </article>
+    <section id="journey-comparison" class="journey-section" aria-labelledby="journey-heading">
+      <div class="wrap">
+        <h2 id="journey-heading">How much does a journey actually cost?</h2>
+        <p class="journey-lead">Set the trip length and the car, then watch four vehicles cover the same road: an EV charged overnight at home, an EV charged on a public rapid, a petrol car and a diesel. Each has a charge or fuel gauge and a live cost counter. The question this answers is a simple one: how much difference does it make?</p>
+        <div class="journey-panel">
+          <form class="journey-controls" id="journey-form" onsubmit="return false;">
+            <div class="field-span">
+              <label for="journey-miles">Trip distance <span data-journey="miles-label">100 miles</span></label>
+              <div class="journey-miles-row">
+                <input data-journey="miles" id="journey-miles" type="range" min="10" max="500" step="5" value="100" aria-valuemin="10" aria-valuemax="500" aria-valuenow="100">
+                <input data-journey="miles-number" type="number" min="10" max="500" step="5" value="100" aria-label="Trip distance in miles">
+              </div>
+            </div>
+            <div>
+              <label for="journey-car">Electric car</label>
+              <select data-journey="car" id="journey-car"></select>
+            </div>
+            <div class="journey-actions">
+              <label class="journey-check"><input type="checkbox" data-journey="include-cap"> Also race an EV at the 26.32p cap rate</label>
+              <button type="button" class="btn-replay" data-journey="replay">Replay journey</button>
+            </div>
+          </form>
+          <div class="journey-stage" data-journey="stage">
+            <div class="journey-canvas-host" data-journey="canvas-host">
+              <div class="journey-static" data-journey="static" hidden></div>
+            </div>
+            <div class="journey-hud" data-journey="hud"></div>
+          </div>
+          <p class="journey-status" data-journey="status" aria-live="polite"></p>
+          <details class="assumptions">
+            <summary>Efficiency and fuel economy assumptions</summary>
+            <div class="field-grid field-grid-3">
+              <div>
+                <label for="journey-mi-kwh">EV efficiency (mi/kWh)</label>
+                <input data-journey="mi-kwh" id="journey-mi-kwh" type="number" step="0.1" min="0.5" max="8" value="3.5">
+              </div>
+              <div>
+                <label for="journey-usable">Usable pack (kWh)</label>
+                <input data-journey="usable-kwh" id="journey-usable" type="number" step="0.1" min="1" max="200" value="60">
+              </div>
+              <div>
+                <label for="journey-petrol-mpg">Petrol (mpg)</label>
+                <input data-journey="petrol-mpg" id="journey-petrol-mpg" type="number" step="1" min="10" max="120" value="45">
+              </div>
+              <div>
+                <label for="journey-diesel-mpg">Diesel (mpg)</label>
+                <input data-journey="diesel-mpg" id="journey-diesel-mpg" type="number" step="1" min="10" max="120" value="55">
+              </div>
+            </div>
+            <p>EV costs include a 10% AC charging loss, matching the <a href="rates-and-methodology.html">methodology</a>. Changing the car preset updates efficiency and pack size. Public session fees are not included.</p>
+          </details>
+          <div class="table-wrap journey-table-wrap">
+            <table>
+              <caption data-journey="caption">Cost of a 100-mile trip at this site’s default efficiency, including a 10% charging loss on the EV figures.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">How the trip is powered</th>
+                  <th scope="col">Pence per mile</th>
+                  <th scope="col">Trip cost</th>
+                  <th scope="col">Versus off-peak</th>
+                </tr>
+              </thead>
+              <tbody data-journey="tbody"></tbody>
+            </table>
+          </div>
+          <p class="journey-sources">Petrol at 161.96p/litre and diesel at 193.29p/litre are the Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 23 November 2026, published 24 November 2026. Public charging rates are Zapmap UK averages for October 2026, unit rates only. The 7p/kWh off-peak figure is an illustrative preset, not a live supplier tariff.</p>
+        </div>
+      </div>
+    </section>
+
+    <article class="wrap-article article page-section" style="padding-top:0.4rem;">
+      <h2>How is the journey cost calculated?</h2>
+      <div class="direct-answer">
+        <p>For the EV, pence per mile is (1 ÷ miles per kWh) ÷ (1 − 0.10) × the unit rate. Trip cost is that figure times miles, then rounded to the nearest penny. For petrol and diesel, pence per mile is (price in pence per litre × 4.546) ÷ mpg. Those are the same formulae as the <a href="rates-and-methodology.html">rates and methodology</a> page.</p>
+      </div>
+      <p>The 3D scene is only a visual. The cars travel together so the story is the cost, not the speed. If WebGL is unavailable, or you prefer reduced motion, the same finish figures appear on a static illustration and in the table underneath, which is the accessible version of the result.</p>
+      <p>Share a setup with <code>?miles=100&amp;car=modely-rwd</code> on this page. On the homepage the trip length uses <code>?trip=</code> so it does not overwrite the calculator’s annual mileage.</p>
+      <section class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Common questions</h2>
+        <details>
+          <summary>Why can public rapid charging cost more than petrol?</summary>
+          <p>At the October 2026 Zapmap rapid average of 82p/kWh, a 3.5 mi/kWh car with a 10% loss costs 26.03p per mile. A 45 mpg petrol car at 161.96p/litre costs 16.36p per mile. Home charging is the other way round: 8.36p at the cap and 2.22p off-peak.</p>
+        </details>
+        <details>
+          <summary>What pump prices does this page use?</summary>
+          <p>The Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 23 November 2026, published 24 November 2026: 161.96p/litre for unleaded petrol and 193.29p/litre for diesel. The main calculator still uses a dated 135p/litre petrol preset, which you can edit there.</p>
+        </details>
+        <details>
+          <summary>Do the two EVs use the same amount of battery?</summary>
+          <p>Yes. The energy taken from the pack depends on miles and miles per kWh, not on the electricity tariff. The gauges therefore drain together. What changes is the cost of the grid energy, which includes a 10% AC charging loss.</p>
+        </details>
+        <details>
+          <summary>Is the 7p/kWh off-peak figure a live supplier tariff?</summary>
+          <p>No. It is an illustrative preset used across this site so the sums stay consistent. Use the unit rate from your own tariff in the <a href="index.html?tariff=offpeak">main calculator</a> when you want a personal figure.</p>
+        </details>
+        <details>
+          <summary>Are public charging connection fees included?</summary>
+          <p>No. The 54p and 82p Zapmap figures are unit rates only. Some networks also add a session or connection fee, which would raise the public-charging totals.</p>
+        </details>
+      </section>
+      <section class="sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources</h2>
+        <ol>
+        <li><a href="https://www.gov.uk/government/statistics/weekly-road-fuel-prices">DESNZ, Weekly road fuel prices</a>, week commencing 23 November 2026, published 24 November 2026. Petrol (ULSP) 161.96p/litre, diesel (ULSD) 193.29p/litre.</li>
+        <li><a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-october-and-31-december-2026">Ofgem, changes to the energy price cap, 1 October to 31 December 2026</a>. The 26.32p/kWh figure is the average unit rate for a typical Direct Debit standard variable tariff.</li>
+        <li><a href="https://www.zapmap.com/ev-stats/charging-price-index">Zapmap UK EV Charging Price Index</a> (October 2026 averages, updated 25 November 2026).</li>
+        <li>Formulas, the 10% default loss and rounding are on the <a href="rates-and-methodology.html">rates and methodology</a> page.</li>
+        </ol>
+      </section>
+      <nav class="related" aria-label="Related guides">
+        <h2>Related guides</h2>
+        <div class="related-grid">
+        <article class="guide-card">
+          <a href="index.html">
+            <figure class="card-media">
+              <img src="images/uk-home-ev-charging-driveway.webp" width="1400" height="933" alt="A compact electric car charging from a wallbox on the driveway of a red-brick UK house at dusk." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">UK EV charging cost calculator</h3>
+              <p>Work out UK EV charging costs and pence per mile at home or in public, using dated Q4 2026 rates.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="ev-vs-petrol-cost.html">
+            <figure class="card-media">
+              <img src="images/ev-vs-petrol-cost-uk.webp" width="1400" height="933" alt="A UK forecourt at dusk with petrol pumps on one side and an electric car at a public charger on the other." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">EV home charging versus petrol</h3>
+              <p>Worked annual costs for EV home charging versus petrol at 6,000, 10,000 and 15,000 miles.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="blog/home-vs-public-ev-charging-cost.html">
+            <figure class="card-media">
+              <img src="images/home-vs-public-ev-charging-uk.webp" width="1400" height="933" alt="An electric car using a public rapid charger at a UK motorway service area at dusk." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Home versus public charging cost</h3>
+              <p>A 250-mile journey and a mixed year, showing when rapid charging costs more than petrol at dated Zapmap averages.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="cost-per-mile-table.html">
+            <figure class="card-media">
+              <img src="images/uk-ev-pence-per-mile-index.webp" width="1400" height="933" alt="Close-up of an electric car’s wheel on a wet British country road stretching into the distance." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">UK EV Pence-per-Mile Index</h3>
+              <p>The dated, citable UK EV pence-per-mile table at Q4 2026 rates.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="blog/how-to-calculate-ev-charging-cost.html">
+            <figure class="card-media">
+              <img src="images/calculating-ev-charging-cost-uk.webp" width="1400" height="933" alt="A kitchen table in a UK home with a notebook and tea, and an electric car charging on the driveway beyond the patio doors." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">How to calculate EV charging cost</h3>
+              <p>The formulae, a worked 20–80% example, rounding rules, and the mistakes that usually understate the bill.</p>
+            </div>
+          </a>
+        </article>
+        <article class="guide-card">
+          <a href="rates-and-methodology.html">
+            <figure class="card-media">
+              <img src="images/ev-charging-rates-methodology-uk.webp" width="1400" height="933" alt="A tidy UK home-office desk by a window, with an electric car charging on the driveway outside." loading="lazy">
+            </figure>
+            <div class="card-body">
+              <h3 class="card-title">Rates and methodology</h3>
+              <p>The rates, formulae, rounding rules and sources behind every figure on this site.</p>
+            </div>
+          </a>
+        </article>
+        </div>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>EV Charge Calc</h2>
+        <p>An independent UK calculator for home and public EV charging costs. It is a personal project, not a government, supplier or motoring-body site, and it is not affiliated with Ofgem, Zapmap, GOV.UK or any energy company.</p>
+        <p>Preset rates are dated Q4 2026 and are clearly labelled. Enter your own unit rate wherever you can.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Calculator</a></li>
+          <li><a href="journey-cost-comparison.html">Journey cost comparison</a></li>
+          <li><a href="cost-per-mile-table.html">Cost per mile table</a></li>
+          <li><a href="ev-vs-petrol-cost.html">EV vs petrol</a></li>
+          <li><a href="charging-losses-explained.html">Charging losses</a></li>
+          <li><a href="uk-ev-off-peak-tariffs.html">Off-peak tariffs</a></li>
+          <li><a href="rates-and-methodology.html">Rates &amp; methodology</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap fineprint">
+      <p>No adverts. A lightweight analytics script is used to count visits. Updated 30 November 2026.</p>
+    </div>
+  </footer>
+  <script src="calculator.js"></script>
+  <script type="module" src="js/journey-race.js"></script>
+</body>
+</html>
