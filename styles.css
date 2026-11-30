@@ -1383,10 +1383,11 @@ caption {
   background: #17323c;
   border: 1px solid #2a4a55;
   border-radius: 12px;
-  padding: 0.55rem 0.65rem 0.65rem;
+  padding: 0.55rem 0.65rem 0.7rem;
   color: #f6f3ee;
   min-width: 0;
   border-top: 3px solid var(--hud-accent, #7ddfb0);
+  --level-color: #3dce9a;
 }
 
 .hud-card.is-leader {
@@ -1402,32 +1403,98 @@ caption {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hud-name-text,
+.hud-flag {
+  min-width: 0;
+}
+
+.hud-flag {
+  color: #7ddfb0;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.hud-glyph {
+  flex: none;
+  display: inline-flex;
+  color: var(--hud-accent, #7ddfb0);
+}
+
+.hud-glyph-svg {
+  width: 0.95rem;
+  height: 0.95rem;
 }
 
 .hud-cost {
-  margin: 0.15rem 0 0.35rem;
-  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  margin: 0.2rem 0 0.4rem;
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
 
-.hud-gauge {
-  display: block;
-  height: 0.45rem;
-  background: #0c1c22;
-  border-radius: 999px;
-  overflow: hidden;
+.hud-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.1rem;
 }
 
-.hud-gauge > span {
-  display: block;
-  height: 100%;
+.hud-card--fuel .hud-meter {
+  align-items: flex-end;
+  min-height: 4.1rem;
+}
+
+.hud-battery {
+  flex: 1;
+  height: 1.7rem;
   width: 100%;
-  background: var(--hud-accent, #7ddfb0);
-  border-radius: inherit;
-  transform-origin: left center;
+  color: #d7e3e8;
+  overflow: visible;
+}
+
+.hud-battery-cell {
+  fill: #0c1c22;
+}
+
+.hud-battery-cell.is-on {
+  fill: var(--level-color, #3dce9a);
+}
+
+.hud-dial {
+  flex: 1;
+  width: 100%;
+  height: 3.7rem;
+  color: var(--level-color, #3dce9a);
+  overflow: visible;
+}
+
+.hud-dial-mark {
+  fill: #d7e3e8;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.hud-level {
+  flex: none;
+  min-width: 2.5rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--level-color, #3dce9a);
+  letter-spacing: -0.02em;
+}
+
+.hud-card--fuel .hud-level {
+  padding-bottom: 0.35rem;
 }
 
 .hud-sub {
@@ -1435,6 +1502,15 @@ caption {
   font-size: 0.75rem;
   color: #b7c4ca;
   font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-needle,
+  .hud-dial-arc,
+  .hud-battery-cell {
+    transition: none;
+  }
 }
 
 .journey-status {
