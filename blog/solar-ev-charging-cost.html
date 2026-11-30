@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar EV Charging: What a kWh Is Worth | EV Charge Calc</title>
+  <meta name="description" content="When surplus solar is worth more in a UK EV than exported, using Q4 2026 cap and 7p off-peak maths. A sensitivity table, not a live SEG league table.">
+  <link rel="canonical" href="https://evchargecalc.co.uk/blog/solar-ev-charging-cost.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="EV Charge Calc">
+  <meta property="og:title" content="Solar EV Charging: What a kWh Is Worth">
+  <meta property="og:description" content="When surplus solar is worth more in a UK EV than exported, using Q4 2026 cap and 7p off-peak maths. A sensitivity table, not a live SEG league table.">
+  <meta property="og:url" content="https://evchargecalc.co.uk/blog/solar-ev-charging-cost.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Solar EV Charging: What a kWh Is Worth">
+  <meta name="twitter:description" content="When surplus solar is worth more in a UK EV than exported, using Q4 2026 cap and 7p off-peak maths. A sensitivity table, not a live SEG league table.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Solar EV Charging: What a kWh Is Worth",
+        "description": "When surplus solar is worth more in a UK EV than exported, using Q4 2026 cap and 7p off-peak maths. A sensitivity table, not a live SEG league table.",
+        "url": "https://evchargecalc.co.uk/blog/solar-ev-charging-cost.html",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "id": "https://evchargecalc.co.uk/blog/solar-ev-charging-cost.html"
+        },
+        "inLanguage": "en-GB",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30",
+        "author": {
+          "@type": "Organization",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "EV Charge Calc",
+          "url": "https://evchargecalc.co.uk/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://evchargecalc.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://evchargecalc.co.uk/blog/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Solar EV charging cost"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is it cheaper to charge an EV from solar panels than from the grid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It can be, but only when the car is plugged in during daylight and the alternative is buying electricity at a higher rate than you would get for exporting. If you already charge overnight at 7p/kWh and your export rate is higher than 7p, you are usually better off exporting the surplus and charging at night."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a surplus solar kilowatt-hour worth in the car?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One kilowatt-hour diverted into the charger avoids buying one kilowatt-hour at your charging rate, and forgoes the export payment you would otherwise have received. Against the 26.32p cap that is a net 22.32p if you would have exported at 4p, or 14.32p at a 12p export rate. Against a 7p off-peak rate the net is 3p or −5p in those two examples."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does charging loss change the solar decision?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Compare at the meter, and the 10% loss sits on both sides. Diverting 1 kWh from solar into the charger adds about 0.9 kWh to the battery. Buying 0.9 kWh of battery energy from the grid also draws 1 kWh at your unit rate. The like-for-like comparison is therefore 1 kWh of export versus 1 kWh of avoided import."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a special charger to use solar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "To divert surplus automatically you usually need a compatible solar-aware wallbox or a diverter, plus an inverter that can report export. You can also charge by hand when you see the house exporting, but you will catch less of the surplus. This is not a product recommendation."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="https://saastoolkit.ai/saas-analytics-loader.js" data-tracking-id="bee1c9c260fea658fc0f1424d5efa121"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="../index.html">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="#1A5566"/>
+          <path d="M36 8 16 36h15l-5 20 22-30H34l2-18z" fill="#7DDFB0"/>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-name">EV Charge Calc</span>
+          <span class="logo-tag">UK charging cost &amp; pence per mile</span>
+        </span>
+      </a>
+      <nav class="site-nav nav" aria-label="Primary">
+        <input type="checkbox" id="nav-toggle" class="nav-checkbox">
+        <label for="nav-toggle" class="nav-toggle">Menu</label>
+        <div class="nav-panel">
+          <ul>
+            <li><a href="../index.html">Calculator</a></li>
+            <li><a href="../cost-per-mile-table.html">Cost per mile</a></li>
+            <li><a href="../ev-vs-petrol-cost.html">EV vs petrol</a></li>
+            <li><a href="../charging-losses-explained.html">Charging losses</a></li>
+            <li><a href="../uk-ev-off-peak-tariffs.html">Off-peak tariffs</a></li>
+            <li><a href="../rates-and-methodology.html">Rates &amp; method</a></li>
+            <li><a href="index.html" aria-current="page">Blog</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="page-section">
+    <article class="wrap-article article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+        <li><a href="https://evchargecalc.co.uk/">Home</a></li>
+        <li><a href="https://evchargecalc.co.uk/blog/">Blog</a></li>
+        <li><span aria-current="page">Solar EV charging cost</span></li>
+        </ol>
+      </nav>
+      <h1>Is it worth charging an EV from home solar?</h1>
+      <p class="last-updated">Last updated 30 November 2026 (Europe/London).</p>
+      <p class="lede">A per-kilowatt-hour decision rule: divert surplus into the car when your export rate is lower than the rate you would pay to charge, and export when it is not.</p>
+      <h2>Is it worth charging an EV from home solar in the UK?</h2>
+      <div class="direct-answer">
+        <p>A surplus kilowatt-hour belongs in the car only when your export payment is lower than the rate you would otherwise pay to charge. If you charge at the 26.32p Ofgem cap, diverting almost always beats a typical export payment. If you already charge overnight at around 7p, a mid-teens export rate is usually better taken as cash.</p>
+      </div>
+      <p>This page does not quote live SEG tariffs. Those change by supplier and go stale quickly; Which? and MoneySavingExpert already cover that comparison. The useful question for this calculator is simpler: once you know your own export rate, is a surplus kilowatt-hour worth more in the battery or on the export meter?</p>
+      <h2>How do you value a surplus kilowatt-hour in the car?</h2>
+      <div class="direct-answer">
+        <p>Net value of diverting 1 kWh = the unit rate you would have paid to import that energy, minus the export payment you give up. Against the 26.32p cap and a 4p export rate, diverting is worth 22.32p. Against the 7p off-peak preset and a 12p export rate, diverting is worth −5p, so exporting and charging overnight is better.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Net value of diverting 1 kWh of surplus solar into the car instead of exporting it. A positive figure means diverting wins; a negative figure means export and charge later. The 7p rate is an illustrative off-peak preset.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Your export rate</th>
+              <th scope="col">Versus 26.32p cap import</th>
+              <th scope="col">Versus 7p off-peak import</th>
+              <th scope="col">Better option if you can charge overnight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">4p/kWh</th><td>22.32p</td><td>3.00p</td><td>Divert to the car</td></tr>
+            <tr><th scope="row">6p/kWh</th><td>20.32p</td><td>1.00p</td><td>Divert, but the overnight edge is thin</td></tr>
+            <tr><th scope="row">8p/kWh</th><td>18.32p</td><td>−1.00p</td><td>Export; charge at 7p overnight</td></tr>
+            <tr><th scope="row">12p/kWh</th><td>14.32p</td><td>−5.00p</td><td>Export; charge at 7p overnight</td></tr>
+            <tr><th scope="row">15p/kWh</th><td>11.32p</td><td>−8.00p</td><td>Export; charge at 7p overnight</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The 10% charging loss does not change that comparison if you are consistent. Diverting 1 kWh at the meter puts about 0.9 kWh in the battery. To add the same 0.9 kWh from the grid you would also draw 1 kWh, at 7p or 26.32p. Compare 1 kWh with 1 kWh, not battery energy with exported energy.</p>
+      <h2>When does this arithmetic fail in real life?</h2>
+      <div class="direct-answer">
+        <p>When the car is not plugged in while the panels are exporting, or when you would have to delay a journey to catch the sun. Surplus arrives in daylight, often on weekdays when the car is out. A kilowatt-hour that is not diverted and not exported in time is simply unused. Overnight off-peak charging does not have that timing problem.</p>
+      </div>
+      <p>There is also a daytime-rate catch on many EV tariffs. If your daytime unit rate is higher than the cap, any solar you use in the house at that time is valuable, but any shortfall you then import at the expensive day rate to finish a charge can wipe out the benefit. Run the numbers with your actual day rate, not only the 7p night rate, if your tariff works that way. The <a href="../uk-ev-off-peak-tariffs.html">off-peak tariffs page</a> covers the wider bill, including standing charges which this comparison leaves out.</p>
+      <p>Hardware matters only as a way to catch surplus automatically. A solar-aware wallbox or diverter can follow the export figure; a <a href="granny-charger-vs-wallbox.html">granny lead</a> usually cannot, except by you plugging in when you see generation. This site does not sell chargers or panels and does not estimate annual generation: those figures depend on array size, roof, location and weather.</p>
+      <p>A simple worked household example, without inventing a yield, is enough. Suppose you have 1,000 kWh of surplus in a year that could have gone into the car. If you would otherwise charge at 26.32p and your export rate is 8p, diverting that 1,000 kWh is worth £183.20 after forgone export. If you would otherwise charge at 7p, the same surplus is worth −£10 exported versus diverted — so keep the export and charge overnight.</p>
+      <div class="callout">
+        <p>Enter your overnight or cap unit rate in the <a href="../index.html?tariff=custom">calculator’s custom rate box</a>, then compare that rate with the export payment on your Smart Export Guarantee statement. The higher of the two is where a surplus kilowatt-hour belongs, if the car can actually take it.</p>
+      </div>
+
+      <section class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Common questions</h2>
+        <details>
+          <summary>Is it cheaper to charge an EV from solar panels than from the grid?</summary>
+          <p>It can be, but only when the car is plugged in during daylight and the alternative is buying electricity at a higher rate than you would get for exporting. If you already charge overnight at 7p/kWh and your export rate is higher than 7p, you are usually better off exporting the surplus and charging at night.</p>
+        </details>
+        <details>
+          <summary>What is a surplus solar kilowatt-hour worth in the car?</summary>
+          <p>One kilowatt-hour diverted into the charger avoids buying one kilowatt-hour at your charging rate, and forgoes the export payment you would otherwise have received. Against the 26.32p cap that is a net 22.32p if you would have exported at 4p, or 14.32p at a 12p export rate. Against a 7p off-peak rate the net is 3p or −5p in those two examples.</p>
+        </details>
+        <details>
+          <summary>Does charging loss change the solar decision?</summary>
+          <p>Compare at the meter, and the 10% loss sits on both sides. Diverting 1 kWh from solar into the charger adds about 0.9 kWh to the battery. Buying 0.9 kWh of battery energy from the grid also draws 1 kWh at your unit rate. The like-for-like comparison is therefore 1 kWh of export versus 1 kWh of avoided import.</p>
+        </details>
+        <details>
+          <summary>Do I need a special charger to use solar?</summary>
+          <p>To divert surplus automatically you usually need a compatible solar-aware wallbox or a diverter, plus an inverter that can report export. You can also charge by hand when you see the house exporting, but you will catch less of the surplus. This is not a product recommendation.</p>
+        </details>
+      </section>
+
+      <section class="sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources</h2>
+        <ol>
+        <li><a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-october-and-31-december-2026">Ofgem, changes to the energy price cap, 1 October to 31 December 2026</a>.</li>
+        <li>Smart Export Guarantee rates vary by supplier, contract and whether you also buy from that supplier. This page uses a sensitivity table rather than a live league table. For current deals, check your supplier or a dated comparison from a trusted consumer site.</li>
+        <li>Formulas, the 10% default loss and rounding are on the <a href="../rates-and-methodology.html">rates and methodology</a> page.</li>
+        </ol>
+      </section>
+
+      <nav class="related" aria-label="Related guides">
+        <h2>Related guides</h2>
+        <ul>
+        <li><a href="../uk-ev-off-peak-tariffs.html">UK off-peak EV tariffs explained</a></li>
+        <li><a href="granny-charger-vs-wallbox.html">Granny charger versus wallbox</a></li>
+        <li><a href="how-much-does-home-ev-charging-cost-per-month.html">How much home charging costs per month</a></li>
+        <li><a href="../index.html?tariff=custom">Calculator with a custom unit rate</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>EV Charge Calc</h2>
+        <p>An independent UK calculator for home and public EV charging costs. It is a personal project, not a government, supplier or motoring-body site, and it is not affiliated with Ofgem, Zapmap, GOV.UK or any energy company.</p>
+        <p>Preset rates are dated Q4 2026 and are clearly labelled. Enter your own unit rate wherever you can.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="../index.html">Calculator</a></li>
+          <li><a href="../cost-per-mile-table.html">Cost per mile table</a></li>
+          <li><a href="../ev-vs-petrol-cost.html">EV vs petrol</a></li>
+          <li><a href="../charging-losses-explained.html">Charging losses</a></li>
+          <li><a href="../uk-ev-off-peak-tariffs.html">Off-peak tariffs</a></li>
+          <li><a href="../rates-and-methodology.html">Rates &amp; methodology</a></li>
+          <li><a href="index.html">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap fineprint">
+      <p>No adverts. A lightweight analytics script is used to count visits. Updated 30 November 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>
