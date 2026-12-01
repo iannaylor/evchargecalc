@@ -34,6 +34,10 @@
     petrolMpg: 45,
     dieselMpg: 55,
     tankLitres: 55,
+    homeKw: 7,
+    standardKw: 7,
+    rapidKw: 55,
+    fillMin: 5,
     fuelWeekLabel: "week commencing 30 November 2026",
     fuelSource: "DESNZ weekly road fuel prices",
   };
@@ -57,9 +61,18 @@
       accent: "#7ec8db",
       defaultOn: false,
     },
+    standard: {
+      id: "standard",
+      name: "Public standard (7\u2060–\u206022kW)",
+      short: "Standard EV",
+      kind: "ev",
+      color: 0x6c5fa8,
+      accent: "#b3a8e6",
+      defaultOn: true,
+    },
     rapid: {
       id: "rapid",
-      name: "Public rapid",
+      name: "Public rapid (50kW+)",
       short: "Rapid EV",
       kind: "ev",
       color: 0xc9780a,
@@ -86,7 +99,7 @@
     },
   };
 
-  var TABLE_ROWS = ["offpeak", "cap", "fast", "rapid", "petrol", "diesel"];
+  var TABLE_ROWS = ["offpeak", "cap", "standard", "rapid", "petrol", "diesel"];
 
   function evCalc() {
     return typeof window !== "undefined" ? window.EVCalc : null;
@@ -141,6 +154,34 @@
     return (pPerLitre * litresPerGallon()) / mpg;
   }
 
+  function formatDuration(mins) {
+    if (!isFinite(mins)) return "n/a";
+    if (mins < 1) return "<1 min";
+    var m = Math.round(mins);
+    if (m < 60) return m + " min";
+    var h = Math.floor(m / 60);
+    var r = m - h * 60;
+    return h + " h" + (r ? " " + r + " min" : "");
+  }
+
+  function timeCard(id, row) {
+    var d = formatDuration(row.mins);
+    if (id === "offpeak" || id === "cap") return "≈" + d + " on " + row.kw + "kW, overnight";
+    if (id === "standard") return "≈" + d + " on " + row.kw + "kW";
+    if (id === "rapid") return "≈" + d + " at ~" + row.kw + "kW";
+    return "≈" + d + " to fill";
+  }
+
+  function pctVs(a, b) {
+    return b > 0 ? (a / b - 1) * 100 : 0;
+  }
+
+  function moreLess(pct) {
+    var n = Math.round(Math.abs(pct));
+    if (n === 0) return "about the same as";
+    return n + "% " + (pct > 0 ? "more than" : "less than");
+  }
+
   function findPreset(id) {
     var list = presets();
     for (var i = 0; i < list.length; i++) {
@@ -158,6 +199,9 @@
     var dieselMpgEl = section.querySelector("[data-journey='diesel-mpg']");
     var miEl = section.querySelector("[data-journey='mi-kwh']");
     var packEl = section.querySelector("[data-journey='usable-kwh']");
+    var homeKwEl = section.querySelector("[data-journey='kw-home']");
+    var stdKwEl = section.querySelector("[data-journey='kw-standard']");
+    var rapidKwEl = section.querySelector("[data-journey='kw-rapid']");
 
     var miles = clamp(Number(milesEl && milesEl.value), 10, 500);
     if (milesNum && document.activeElement === milesNum) {
@@ -177,10 +221,13 @@
     var petrolMpg = petrolMpgEl ? clamp(Number(petrolMpgEl.value) || JOURNEY_RATES.petrolMpg, 10, 120) : JOURNEY_RATES.petrolMpg;
     var dieselMpg = dieselMpgEl ? clamp(Number(dieselMpgEl.value) || JOURNEY_RATES.dieselMpg, 10, 120) : JOURNEY_RATES.dieselMpg;
     var includeCap = capEl ? capEl.checked : false;
+    var homeKw = homeKwEl && Number(homeKwEl.value) > 0 ? clamp(Number(homeKwEl.value), 1, 22) : JOURNEY_RATES.homeKw;
+    var standardKw = stdKwEl && Number(stdKwEl.value) > 0 ? clamp(Number(stdKwEl.value), 1, 22) : JOURNEY_RATES.standardKw;
+    var rapidKw = rapidKwEl && Number(rapidKwEl.value) > 0 ? clamp(Number(rapidKwEl.value), 20, 350) : JOURNEY_RATES.rapidKw;
 
     var evPpmOff = evPencePerMile(miPerKwh, JOURNEY_RATES.lossPct, JOURNEY_RATES.offPeakP);
     var evPpmCap = evPencePerMile(miPerKwh, JOURNEY_RATES.lossPct, JOURNEY_RATES.capP);
-    var evPpmFast = evPencePerMile(miPerKwh, JOURNEY_RATES.lossPct, JOURNEY_RATES.fastP);
+    var evPpmStd = evPencePerMile(miPerKwh, JOURNEY_RATES.lossPct, JOURNEY_RATES.fastP);
     var evPpmRapid = evPencePerMile(miPerKwh, JOURNEY_RATES.lossPct, JOURNEY_RATES.rapidP);
     var petrolPpm = fuelPencePerMile(JOURNEY_RATES.petrolPPerLitre, petrolMpg);
     var dieselPpm = fuelPencePerMile(JOURNEY_RATES.dieselPPerLitre, dieselMpg);
@@ -190,17 +237,20 @@
     var petrolLitres = (miles / petrolMpg) * litresPerGallon();
     var dieselLitres = (miles / dieselMpg) * litresPerGallon();
 
+    var fills = function (litres) {
+      return Math.max(1, Math.ceil(litres / JOURNEY_RATES.tankLitres));
+    };
     var results = {
-      offpeak: { ppm: evPpmOff, cost: (evPpmOff * miles) / 100, used: batteryKwh, capacity: usableKwh, unit: "kWh" },
-      cap: { ppm: evPpmCap, cost: (evPpmCap * miles) / 100, used: batteryKwh, capacity: usableKwh, unit: "kWh" },
-      fast: { ppm: evPpmFast, cost: (evPpmFast * miles) / 100, used: batteryKwh, capacity: usableKwh, unit: "kWh" },
-      rapid: { ppm: evPpmRapid, cost: (evPpmRapid * miles) / 100, used: batteryKwh, capacity: usableKwh, unit: "kWh" },
-      petrol: { ppm: petrolPpm, cost: (petrolPpm * miles) / 100, used: petrolLitres, capacity: JOURNEY_RATES.tankLitres, unit: "L" },
-      diesel: { ppm: dieselPpm, cost: (dieselPpm * miles) / 100, used: dieselLitres, capacity: JOURNEY_RATES.tankLitres, unit: "L" },
+      offpeak: { ppm: evPpmOff, cost: (evPpmOff * miles) / 100, used: batteryKwh, capacity: usableKwh, unit: "kWh", kw: homeKw, mins: (gridKwh / homeKw) * 60 },
+      cap: { ppm: evPpmCap, cost: (evPpmCap * miles) / 100, used: batteryKwh, capacity: usableKwh, unit: "kWh", kw: homeKw, mins: (gridKwh / homeKw) * 60 },
+      standard: { ppm: evPpmStd, cost: (evPpmStd * miles) / 100, used: batteryKwh, capacity: usableKwh, unit: "kWh", kw: standardKw, mins: (gridKwh / standardKw) * 60 },
+      rapid: { ppm: evPpmRapid, cost: (evPpmRapid * miles) / 100, used: batteryKwh, capacity: usableKwh, unit: "kWh", kw: rapidKw, mins: (gridKwh / rapidKw) * 60 },
+      petrol: { ppm: petrolPpm, cost: (petrolPpm * miles) / 100, used: petrolLitres, capacity: JOURNEY_RATES.tankLitres, unit: "L", mins: fills(petrolLitres) * JOURNEY_RATES.fillMin },
+      diesel: { ppm: dieselPpm, cost: (dieselPpm * miles) / 100, used: dieselLitres, capacity: JOURNEY_RATES.tankLitres, unit: "L", mins: fills(dieselLitres) * JOURNEY_RATES.fillMin },
     };
 
-    var raceIds = ["offpeak", "rapid", "petrol", "diesel"];
-    if (includeCap) raceIds = ["offpeak", "cap", "rapid", "petrol", "diesel"];
+    var raceIds = ["offpeak", "standard", "rapid", "petrol", "diesel"];
+    if (includeCap) raceIds = ["offpeak", "cap", "standard", "rapid", "petrol", "diesel"];
 
     return {
       miles: miles,
@@ -211,6 +261,9 @@
       dieselMpg: dieselMpg,
       includeCap: includeCap,
       gridKwh: gridKwh,
+      homeKw: homeKw,
+      standardKw: standardKw,
+      rapidKw: rapidKw,
       results: results,
       raceIds: raceIds,
     };
@@ -320,27 +373,38 @@
   }
 
   function finishSummary(state) {
+    var r = state.results;
     var w = winnerId(state);
-    var wr = state.results[w];
-    var rapid = state.results.rapid;
-    var petrol = state.results.petrol;
-    var off = state.results.offpeak;
+    var rapidVs = pctVs(r.rapid.cost, r.petrol.cost);
+    var stdVs = pctVs(r.standard.cost, r.petrol.cost);
     return (
       "On this " +
       state.miles.toLocaleString("en-GB") +
       "-mile trip, " +
       LANE[w].name.toLowerCase() +
       " is the cheapest at " +
-      formatGBP(wr.cost) +
-      " (" +
-      formatPence(wr.ppm) +
-      "/mile). Home off-peak comes to " +
-      formatGBP(off.cost) +
-      ". Public rapid is " +
-      formatGBP(rapid.cost) +
-      " and petrol is " +
-      formatGBP(petrol.cost) +
-      "."
+      formatGBP(r[w].cost) +
+      ", but home charging is an overnight job (≈" +
+      formatDuration(r.offpeak.mins) +
+      " on " +
+      state.homeKw +
+      "kW). Public standard costs " +
+      formatGBP(r.standard.cost) +
+      " and takes ≈" +
+      formatDuration(r.standard.mins) +
+      ", " +
+      moreLess(stdVs) +
+      " petrol. Public rapid costs " +
+      formatGBP(r.rapid.cost) +
+      ", " +
+      moreLess(rapidVs) +
+      " petrol (" +
+      formatGBP(r.petrol.cost) +
+      ", ≈" +
+      formatDuration(r.petrol.mins) +
+      " fill), but takes only ≈" +
+      formatDuration(r.rapid.mins) +
+      ". You pay extra for speed."
     );
   }
 
@@ -401,8 +465,8 @@
     var labels = {
       offpeak: "Home off-peak EV (7p/kWh preset)",
       cap: "Home standard variable (Ofgem cap 26.32p/kWh)",
-      fast: "Public slow / fast (Zapmap 54p/kWh)",
-      rapid: "Public rapid / ultra-rapid (Zapmap 82p/kWh)",
+      standard: "Public standard (7–22kW, Zapmap 54p/kWh)",
+      rapid: "Public rapid (50kW+, Zapmap 82p/kWh)",
       petrol: "Petrol, " + state.petrolMpg + " mpg at 157.47p/litre",
       diesel: "Diesel, " + state.dieselMpg + " mpg at 190.02p/litre",
     };
@@ -425,6 +489,9 @@
         formatGBP(row.cost) +
         "</td>" +
         "<td>" +
+        timeCard(id, row) +
+        "</td>" +
+        "<td>" +
         vsLabel +
         "</td>" +
         "</tr>";
@@ -434,14 +501,41 @@
     if (caption) {
       var carBit = state.car.id === "custom" ? "an EV" : "a " + state.car.name;
       caption.textContent =
-        "Cost of a " +
+        "Cost and time for a " +
         state.miles.toLocaleString("en-GB") +
         "-mile trip in " +
         carBit +
         " at " +
         state.miPerKwh +
-        " mi/kWh, including a 10% AC charging loss on the EV figures. Petrol and diesel use DESNZ UK average pump prices for the " +
+        " mi/kWh, including a 10% AC charging loss on the EV figures. Charging time is the energy bought divided by the average power (home " +
+        state.homeKw +
+        "kW, public standard " +
+        state.standardKw +
+        "kW, rapid " +
+        state.rapidKw +
+        "kW session average); petrol and diesel assume " +
+        JOURNEY_RATES.fillMin +
+        " minutes per fill. Petrol and diesel use DESNZ UK average pump prices for the " +
         JOURNEY_RATES.fuelWeekLabel +
+        ".";
+    }
+    var trade = qs(section, "[data-journey='tradeoff']");
+    if (trade) {
+      var r = state.results;
+      var t22 = (state.gridKwh / 22) * 60;
+      trade.textContent =
+        "The trade-off: public rapid costs " +
+        formatGBP(r.rapid.cost - r.standard.cost) +
+        " more than public standard on this trip (" +
+        moreLess(pctVs(r.rapid.cost, r.petrol.cost)) +
+        " petrol) but is far quicker, about " +
+        formatDuration(r.rapid.mins) +
+        " against " +
+        formatDuration(r.standard.mins) +
+        ". Public standard is cheaper but slow, and about " +
+        moreLess(pctVs(r.standard.cost, r.petrol.cost)) +
+        " petrol. Home is cheapest but is an overnight charge. On a 22kW post, if your car can accept it, public standard takes about " +
+        formatDuration(t22) +
         ".";
     }
   }
@@ -460,7 +554,9 @@
         Math.round(left) +
         " percent remaining, " +
         chargesOrTanks(row, frac) +
-        (finished ? ", " + formatPence(row.ppm) + " per mile" : "")
+        (finished ? ", " + formatPence(row.ppm) + " per mile" : "") +
+        ", " +
+        timeCard(lane.id, row)
       );
     }
     return (
@@ -471,7 +567,9 @@
       Math.round(left) +
       " percent remaining, " +
       chargesOrTanks(row, frac) +
-      (finished ? ", " + formatPence(row.ppm) + " per mile" : "")
+      (finished ? ", " + formatPence(row.ppm) + " per mile" : "") +
+      ", " +
+      timeCard(lane.id, row)
     );
   }
 
@@ -533,6 +631,7 @@
         '<span class="hud-level">100%</span>' +
         "</div>" +
         '<p class="hud-sub"></p>' +
+        '<p class="hud-time"></p>' +
         "</article>";
     }
     return html;
@@ -566,6 +665,8 @@
           ? formatPence(row.ppm) + "/mile · " + chargesOrTanks(row, frac)
           : chargesOrTanks(row, frac);
       }
+      var timeEl = card.querySelector(".hud-time");
+      if (timeEl) timeEl.textContent = "⏱ " + timeCard(id, row);
       if (lane.kind === "ev") {
         var cells = card.querySelectorAll(".hud-battery-cell");
         for (var c = 0; c < cells.length; c++) {
@@ -585,6 +686,7 @@
     var hud = qs(section, "[data-journey='hud']");
     if (!hud) return;
     hud.classList.toggle("is-five", state.raceIds.length === 5);
+    hud.classList.toggle("is-six", state.raceIds.length === 6);
     var key = state.raceIds.join(",");
     if (hud.getAttribute("data-ids") !== key) {
       hud.setAttribute("data-ids", key);
@@ -726,20 +828,22 @@
       labels +=
         '<text x="24" y="' +
         (y + 4) +
-        '" fill="#f6f3ee" font-size="13" font-family="Segoe UI, sans-serif">' +
+        '" fill="#f6f3ee" font-size="12" font-family="Segoe UI, sans-serif">' +
         lane.name +
         " · " +
         formatGBP(row.cost) +
         " · " +
         formatPence(row.ppm) +
-        "/mile</text>";
+        "/mile · " +
+        timeCard(id, row) +
+        "</text>";
     }
     return (
       '<svg viewBox="0 0 ' +
       w +
       " " +
       h +
-      '" role="img" aria-label="Four vehicles at the end of the same journey, with trip costs labelled.">' +
+      '" role="img" aria-label="Vehicles at the end of the same journey, with trip costs and charging times labelled.">' +
       '<rect width="' + w + '" height="' + h + '" fill="#15262c"/>' +
       '<rect y="40" width="' + w + '" height="24" fill="#2c5a36"/>' +
       '<rect y="' + roadTop + '" width="' + w + '" height="' + roadH + '" fill="#3a4046"/>' +
@@ -902,7 +1006,7 @@
     info.tex.needsUpdate = true;
   }
 
-  function makeRoadTexture(THREE) {
+  function makeRoadTexture(THREE, repeatY) {
     var c = document.createElement("canvas");
     c.width = 128;
     c.height = 512;
@@ -919,7 +1023,7 @@
     var tex = new THREE.CanvasTexture(c);
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(1, 28);
+    tex.repeat.set(1, repeatY || 28);
     tex.anisotropy = 8;
     tex.colorSpace = THREE.SRGBColorSpace;
     return tex;
@@ -947,29 +1051,30 @@
     scene.add(hemi, sun);
 
     var grass = new THREE.Mesh(
-      new THREE.PlaneGeometry(80, 260),
+      new THREE.PlaneGeometry(420, 760),
       new THREE.MeshStandardMaterial({ color: 0x5d7a4c, roughness: 0.95 })
     );
     grass.rotation.x = -Math.PI / 2;
+    grass.position.z = 150;
     grass.receiveShadow = true;
     scene.add(grass);
 
     var roadW = 9.4;
-    var roadLen = 200;
+    var roadLen = 420;
     var road = new THREE.Mesh(
       new THREE.PlaneGeometry(roadW, roadLen),
-      new THREE.MeshStandardMaterial({ map: makeRoadTexture(THREE), roughness: 0.85, metalness: 0 })
+      new THREE.MeshStandardMaterial({ map: makeRoadTexture(THREE, 59), roughness: 0.85, metalness: 0 })
     );
     road.rotation.x = -Math.PI / 2;
     road.position.y = 0.02;
-    road.position.z = 70;
+    road.position.z = 150;
     road.receiveShadow = true;
     scene.add(road);
 
     var vergeMat = new THREE.MeshStandardMaterial({ color: 0x3d5a32, roughness: 1 });
     function hedge(x) {
       var h = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.85, roadLen), vergeMat);
-      h.position.set(x, 0.4, 70);
+      h.position.set(x, 0.4, 150);
       h.castShadow = true;
       scene.add(h);
     }
@@ -980,15 +1085,31 @@
     var trunkGeom = new THREE.CylinderGeometry(0.12, 0.16, 0.7, 6);
     var treeMat = new THREE.MeshStandardMaterial({ color: 0x2f5a38, roughness: 0.9 });
     var trunkMat = new THREE.MeshStandardMaterial({ color: 0x5a3d28, roughness: 1 });
-    var trees = new THREE.InstancedMesh(treeGeom, treeMat, 70);
-    var trunks = new THREE.InstancedMesh(trunkGeom, trunkMat, 70);
+    var TREES = 150;
+    var BACK = 90;
+    var trees = new THREE.InstancedMesh(treeGeom, treeMat, TREES + BACK);
+    var trunks = new THREE.InstancedMesh(trunkGeom, trunkMat, TREES + BACK);
     var dummy = new THREE.Object3D();
-    for (var i = 0; i < 70; i++) {
+    for (var i = 0; i < TREES + BACK; i++) {
       var side = i % 2 === 0 ? -1 : 1;
-      var z = -20 + (i * 2.8) % 180;
-      var x = side * (7.4 + (i % 5) * 0.7);
-      dummy.position.set(x, 1.85, z);
-      dummy.scale.set(0.8 + (i % 4) * 0.12, 0.9 + (i % 3) * 0.15, 0.8);
+      var z;
+      var x;
+      var sx;
+      var sy;
+      if (i < TREES) {
+        z = -20 + ((i * 2.4) % 360);
+        x = side * (7.4 + (i % 5) * 0.7);
+        sx = 0.8 + (i % 4) * 0.12;
+        sy = 0.9 + (i % 3) * 0.15;
+      } else {
+        var k = i - TREES;
+        z = -30 + ((k * 4.1) % 380);
+        x = side * (13 + ((k * 7) % 9));
+        sx = 1.2 + (k % 4) * 0.15;
+        sy = 1.4 + (k % 3) * 0.25;
+      }
+      dummy.position.set(x, 0.35 + 1.5 * sy, z);
+      dummy.scale.set(sx, sy, sx);
       dummy.updateMatrix();
       trees.setMatrixAt(i, dummy.matrix);
       dummy.position.y = 0.35;
@@ -999,12 +1120,54 @@
     trees.castShadow = true;
     scene.add(trunks, trees);
 
-    var finish = new THREE.Mesh(
-      new THREE.BoxGeometry(roadW, 0.06, 0.5),
-      new THREE.MeshStandardMaterial({ color: 0xf3efe6, roughness: 0.6 })
+    // Finish: a chequered strip across the road, two posts and a banner.
+    var FINISH_Z = 138;
+    function checkTexture(w, h, cell, label) {
+      var c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      var g = c.getContext("2d");
+      for (var cy = 0; cy < h; cy += cell) {
+        for (var cx = 0; cx < w; cx += cell) {
+          g.fillStyle = ((cx / cell + cy / cell) % 2 === 0) ? "#f6f3ee" : "#161b1f";
+          g.fillRect(cx, cy, cell, cell);
+        }
+      }
+      if (label) {
+        g.fillStyle = "#161b1f";
+        g.fillRect(0, cell, w, h - cell * 2);
+        g.fillStyle = "#f6f3ee";
+        g.font = "bold " + Math.round((h - cell * 2) * 0.72) + "px Arial, sans-serif";
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillText(label, w / 2, h / 2 + 2);
+      }
+      var t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 4;
+      return t;
+    }
+    var strip = new THREE.Mesh(
+      new THREE.PlaneGeometry(roadW, 1.2),
+      new THREE.MeshStandardMaterial({ map: checkTexture(512, 64, 32), roughness: 0.7 })
     );
-    finish.position.set(0, 0.06, 132);
-    scene.add(finish);
+    strip.rotation.x = -Math.PI / 2;
+    strip.position.set(0, 0.045, FINISH_Z);
+    scene.add(strip);
+    var postMat = new THREE.MeshStandardMaterial({ color: 0xe9e4d8, roughness: 0.6 });
+    [-5.2, 5.2].forEach(function (px) {
+      var post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 6.6, 10), postMat);
+      post.position.set(px, 3.3, FINISH_Z);
+      post.castShadow = true;
+      scene.add(post);
+    });
+    var banner = new THREE.Mesh(
+      new THREE.PlaneGeometry(10.6, 1.6),
+      new THREE.MeshStandardMaterial({ map: checkTexture(768, 108, 27, "FINISH"), roughness: 0.8, side: THREE.DoubleSide })
+    );
+    banner.position.set(0, 5.8, FINISH_Z);
+    banner.rotation.y = Math.PI;
+    scene.add(banner);
 
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1012,11 +1175,11 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
 
-    return { scene: scene, camera: camera, roadLen: roadLen, startZ: -8, endZ: 128 };
+    return { scene: scene, camera: camera, roadLen: roadLen, startZ: -8, endZ: 136.2, finishZ: FINISH_Z };
   }
 
   function laneX(index, count) {
-    var span = 6.2;
+    var span = count >= 6 ? 7.6 : count === 5 ? 6.9 : 6.2;
     if (count === 1) return 0;
     // Index 0 (off-peak) on the left of the frame, matching the HUD order.
     return span / 2 - (span / (count - 1)) * index;
@@ -1037,6 +1200,8 @@
     var duration = 8;
     var state = null;
     var finished = false;
+    var settle = 0;
+    var settledFired = false;
 
     function layoutCars(nextState) {
       cars.forEach(function (c) {
@@ -1076,9 +1241,16 @@
         cars[i].group.rotation.y = 0;
         if (st) updateLevelSprite(cars[i].level, remainingPct(st.results[cars[i].id], progress));
       }
-      var midX = 0;
-      world.camera.position.set(-3.2, 5.6, z - 12.5);
-      world.camera.lookAt(midX, 0.45, z + 5.5);
+      // Chase camera while racing, then a smooth orbit to a composed finish shot.
+      var k = progress >= 1 ? easeInOut(settle) : 0;
+      var cx = -3.2 + (-4.6 + 3.2) * k;
+      var cy = 5.6 + (4.2 - 5.6) * k;
+      var cz = z - 12.5 + (-13.5 + 12.5) * k;
+      var lx = 0;
+      var ly = 0.45 + (2.2 - 0.45) * k;
+      var lz = z + 5.5 + (4.0 - 5.5) * k;
+      world.camera.position.set(cx, cy, cz);
+      world.camera.lookAt(lx, ly, lz);
       renderHud(section, st, progress, progress >= 1);
     }
 
@@ -1092,11 +1264,21 @@
         if (progress >= 1) {
           running = false;
           finished = true;
+          settle = 0;
+          settledFired = false;
           publicApi.finished = true;
           setStatus(section, finishSummary(state));
           var replay = qs(section, "[data-journey='replay']");
           if (replay) replay.disabled = false;
         }
+      } else if (finished && state && settle < 1) {
+        settle = Math.min(1, settle + dt / 2.2);
+        setProgress(1, state);
+      }
+      if (finished && settle >= 1 && !settledFired) {
+        settledFired = true;
+        publicApi.settled = true;
+        if (api.onFinal) api.onFinal();
       }
       renderer.render(world.scene, world.camera);
     }
@@ -1106,10 +1288,19 @@
     resize();
     raf = requestAnimationFrame(tick);
 
-    return {
+    var api = {
+      onFinal: null,
+      capture: function () {
+        renderer.render(world.scene, world.camera);
+        return canvas;
+      },
       getProgress: function () { return progress; },
       start: function (st) {
         state = st;
+        settle = 0;
+        settledFired = false;
+        publicApi.settled = false;
+        if (api.onStart) api.onStart();
         duration = durationFor(st.miles);
         layoutCars(st);
         hideStatic(section);
@@ -1131,6 +1322,7 @@
         state = st;
         layoutCars(st);
         if (wasFinished) {
+          settle = 1;
           setProgress(1, st);
           setStatus(section, finishSummary(st));
         } else if (!running) {
@@ -1152,6 +1344,341 @@
         if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
       },
     };
+    return api;
+  }
+
+
+  /* ---------------- Share the result ---------------- */
+
+  var SITE_URL = "evchargecalc.co.uk";
+
+  function shareHeadline(state) {
+    var pct = pctVs(state.results.rapid.cost, state.results.petrol.cost);
+    var n = Math.round(Math.abs(pct));
+    var trip = state.miles.toLocaleString("en-GB") + "-mile trip";
+    if (n === 0) return "Charging an EV at a rapid charger costs about the same per mile as petrol on a " + trip;
+    return "Charging an EV at a rapid charger costs " + n + "% " + (pct > 0 ? "more" : "less") + " per mile than petrol on a " + trip;
+  }
+
+  function shareText(state) {
+    return shareHeadline(state) + ", via " + SITE_URL;
+  }
+
+  function shareUrl() {
+    var base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname + location.search : "https://" + SITE_URL + "/";
+    return base + "#journey-comparison";
+  }
+
+  function wrapLines(ctx, text, maxW, maxLines) {
+    var words = String(text).split(" ");
+    var lines = [];
+    var cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? cur + " " + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && cur) {
+        lines.push(cur);
+        cur = words[i];
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    if (maxLines && lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+    }
+    return lines;
+  }
+
+  function composeShareImage(state, sceneCanvas) {
+    var W = 1200;
+    var H = 840;
+    var c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    var g = c.getContext("2d");
+    var FONT = "'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+    g.fillStyle = "#0f1f26";
+    g.fillRect(0, 0, W, H);
+
+    // Scene (final frame), cover-fitted into the top 400px.
+    var sceneH = 400;
+    if (sceneCanvas && sceneCanvas.width > 0 && sceneCanvas.height > 0) {
+      var sw = sceneCanvas.width;
+      var sh = sceneCanvas.height;
+      var scale = Math.max(W / sw, sceneH / sh);
+      var dw = sw * scale;
+      var dh = sh * scale;
+      g.save();
+      g.beginPath();
+      g.rect(0, 0, W, sceneH);
+      g.clip();
+      g.drawImage(sceneCanvas, (W - dw) / 2, (sceneH - dh) / 2, dw, dh);
+      g.restore();
+    } else {
+      var grad = g.createLinearGradient(0, 0, 0, sceneH);
+      grad.addColorStop(0, "#cfe3ea");
+      grad.addColorStop(0.55, "#9cc0cc");
+      grad.addColorStop(0.56, "#5d7a4c");
+      grad.addColorStop(1, "#3d434a");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, W, sceneH);
+    }
+    var band = g.createLinearGradient(0, 0, 0, 96);
+    band.addColorStop(0, "rgba(10,22,28,0.82)");
+    band.addColorStop(1, "rgba(10,22,28,0)");
+    g.fillStyle = band;
+    g.fillRect(0, 0, W, 96);
+    g.fillStyle = "#7ddfb0";
+    g.beginPath();
+    g.moveTo(52, 20);
+    g.lineTo(36, 46);
+    g.lineTo(48, 46);
+    g.lineTo(43, 66);
+    g.lineTo(62, 38);
+    g.lineTo(50, 38);
+    g.closePath();
+    g.fill();
+    g.fillStyle = "#ffffff";
+    g.font = "700 30px " + FONT;
+    g.textBaseline = "alphabetic";
+    g.textAlign = "left";
+    g.fillText("EV Charge Calc", 74, 55);
+    g.textAlign = "right";
+    g.font = "600 22px " + FONT;
+    g.fillText(SITE_URL, W - 36, 54);
+
+    // Headline
+    g.textAlign = "left";
+    g.fillStyle = "#f6f3ee";
+    g.font = "700 34px " + FONT;
+    g.fillText(state.miles.toLocaleString("en-GB") + "-mile trip: what it costs and how long it takes", 36, 454);
+    g.fillStyle = "#b7c4ca";
+    g.font = "400 18px " + FONT;
+    var carBit = state.car.id === "custom" ? "EV" : state.car.name;
+    g.fillText(carBit + " at " + state.miPerKwh + " mi/kWh with a 10% charging loss. Petrol " + state.petrolMpg + " mpg, diesel " + state.dieselMpg + " mpg.", 36, 484);
+
+    // Cards
+    var ids = state.raceIds;
+    var n = ids.length;
+    var gap = 12;
+    var left = 36;
+    var cw = (W - left * 2 - gap * (n - 1)) / n;
+    var top = 506;
+    var ch = 236;
+    var winner = winnerId(state);
+    for (var i = 0; i < n; i++) {
+      var id = ids[i];
+      var lane = LANE[id];
+      var row = state.results[id];
+      var x = left + i * (cw + gap);
+      g.fillStyle = "#17323c";
+      g.beginPath();
+      g.roundRect(x, top, cw, ch, 12);
+      g.fill();
+      g.fillStyle = lane.accent;
+      g.beginPath();
+      g.roundRect(x, top, cw, 7, [12, 12, 0, 0]);
+      g.fill();
+      g.fillStyle = "#b7c4ca";
+      g.font = "700 15px " + FONT;
+      var nameLines = wrapLines(g, lane.name.toUpperCase(), cw - 24, 3);
+      for (var l = 0; l < nameLines.length; l++) g.fillText(nameLines[l], x + 12, top + 32 + l * 19);
+      g.fillStyle = "#ffffff";
+      g.font = "700 40px " + FONT;
+      g.fillText(formatGBP(row.cost), x + 12, top + 112);
+      g.fillStyle = "#d7e3e8";
+      g.font = "400 17px " + FONT;
+      g.fillText(formatPence(row.ppm) + "/mile", x + 12, top + 140);
+      g.fillStyle = lane.accent;
+      g.font = "600 16px " + FONT;
+      var tl = wrapLines(g, "⏱ " + timeCard(id, row), cw - 24, 3);
+      for (var m = 0; m < tl.length; m++) g.fillText(tl[m], x + 12, top + 172 + m * 21);
+      if (id === winner) {
+        g.fillStyle = "#7ddfb0";
+        g.font = "700 14px " + FONT;
+        g.fillText("CHEAPEST", x + 12, top + ch - 12);
+      }
+    }
+
+    // Footer
+    g.fillStyle = "#f0b35a";
+    g.font = "700 22px " + FONT;
+    var hl = wrapLines(g, shareHeadline(state) + ".", W - 72, 1);
+    g.fillText(hl[0], 36, 780);
+    g.fillStyle = "#8fa3ac";
+    g.font = "400 15px " + FONT;
+    g.fillText("Unit rates only. Public rates: Zapmap Oct 2026. Pump prices: DESNZ, week commencing 30 Nov 2026. Charging times use session-average power.", 36, 806);
+    g.fillText("Calculate your own trip at " + SITE_URL, 36, 828);
+    return c;
+  }
+
+  function ensureShareUi(section) {
+    var btn = qs(section, "[data-journey='share']");
+    if (btn) return btn;
+    var actions = qs(section, ".journey-actions");
+    if (!actions) return null;
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-share";
+    btn.setAttribute("data-journey", "share");
+    btn.setAttribute("aria-expanded", "false");
+    btn.hidden = true;
+    btn.textContent = "Share result";
+    actions.appendChild(btn);
+    var panel = document.createElement("div");
+    panel.className = "journey-share";
+    panel.setAttribute("data-journey", "share-panel");
+    panel.hidden = true;
+    panel.innerHTML =
+      '<p class="journey-share-title">Share this result</p>' +
+      '<img class="journey-share-preview" alt="Preview of the shareable image: the finish of the race with each option’s cost and charging time." width="1200" height="840">' +
+      '<div class="journey-share-actions">' +
+      '<a class="btn-secondary" data-share="download" download="ev-journey-cost-comparison.png" href="#">Download image</a>' +
+      '<button type="button" class="btn-secondary" data-share="copy">Copy link</button>' +
+      '<a class="btn-secondary" data-share="x" target="_blank" rel="noopener noreferrer">Share on X</a>' +
+      '<a class="btn-secondary" data-share="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>' +
+      '<a class="btn-secondary" data-share="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>' +
+      '<a class="btn-secondary" data-share="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
+      "</div>" +
+      '<p class="journey-share-note" data-share="note" aria-live="polite"></p>';
+    var status = qs(section, "[data-journey='status']");
+    var anchor = status || actions;
+    anchor.insertAdjacentElement("afterend", panel);
+    return btn;
+  }
+
+  function isMobileShare() {
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    return Boolean(coarse || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || ""));
+  }
+
+  function bindShare(section, getState, getSceneCanvas) {
+    var btn = ensureShareUi(section);
+    if (!btn) return { setVisible: function () {}, prepare: function () {} };
+    var panel = qs(section, "[data-journey='share-panel']");
+    var img = panel.querySelector(".journey-share-preview");
+    var note = panel.querySelector("[data-share='note']");
+    var cache = { key: "", blob: null, url: "" };
+
+    function keyFor(st) {
+      return [st.miles, st.car.id, st.miPerKwh, st.petrolMpg, st.dieselMpg, st.homeKw, st.standardKw, st.rapidKw, st.raceIds.join("")].join("|");
+    }
+
+    function build(cb) {
+      var st = getState();
+      var key = keyFor(st);
+      if (cache.blob && cache.key === key) {
+        cb(cache.blob, st);
+        return;
+      }
+      var cv = composeShareImage(st, getSceneCanvas());
+      cv.toBlob(function (blob) {
+        if (!blob) {
+          cb(null, st);
+          return;
+        }
+        if (cache.url) URL.revokeObjectURL(cache.url);
+        cache = { key: key, blob: blob, url: URL.createObjectURL(blob) };
+        cb(blob, st);
+      }, "image/png");
+    }
+
+    function fillLinks(st) {
+      var text = shareText(st);
+      var url = shareUrl();
+      var links = {
+        x: "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url),
+        linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url),
+        facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url),
+        whatsapp: "https://wa.me/?text=" + encodeURIComponent(text + " " + url),
+      };
+      Object.keys(links).forEach(function (k) {
+        var a = panel.querySelector("[data-share='" + k + "']");
+        if (a) a.setAttribute("href", links[k]);
+      });
+      var dl = panel.querySelector("[data-share='download']");
+      if (dl) {
+        dl.setAttribute("href", cache.url);
+        dl.setAttribute("download", "ev-" + st.miles + "-mile-journey-cost.png");
+      }
+      if (img) img.src = cache.url;
+    }
+
+    function openPanel(st) {
+      fillLinks(st);
+      panel.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      note.textContent = "";
+    }
+
+    function copyLink() {
+      var url = shareUrl();
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        note.textContent = ok ? "Link copied." : "Copy this link: " + url;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { note.textContent = "Link copied."; }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    btn.addEventListener("click", function () {
+      if (!panel.hidden && !isMobileShare()) {
+        panel.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+        return;
+      }
+      build(function (blob, st) {
+        if (!blob) {
+          setStatus(section, "Sorry, the share image could not be created in this browser.");
+          return;
+        }
+        var file = null;
+        try {
+          file = new File([blob], "ev-" + st.miles + "-mile-journey-cost.png", { type: "image/png" });
+        } catch (e) {
+          file = null;
+        }
+        if (isMobileShare() && file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator
+            .share({ files: [file], title: "EV Charge Calc journey cost comparison", text: shareText(st), url: shareUrl() })
+            .catch(function (err) {
+              if (!err || err.name !== "AbortError") openPanel(st);
+            });
+          return;
+        }
+        openPanel(st);
+      });
+    });
+
+    panel.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.getAttribute && t.getAttribute("data-share") === "copy") copyLink();
+    });
+
+    return {
+      setVisible: function (on) {
+        btn.hidden = !on;
+        if (!on) {
+          panel.hidden = true;
+          btn.setAttribute("aria-expanded", "false");
+        }
+      },
+      prepare: function () {
+        build(function () {});
+      },
+    };
   }
 
   /* ---------------- Page boot ---------------- */
@@ -1162,6 +1689,11 @@
 
     var race = null;
     var loading = false;
+    var share = bindShare(
+      section,
+      function () { return readState(section); },
+      function () { return race ? race.capture() : null; }
+    );
 
     function current() {
       return readState(section);
@@ -1187,6 +1719,7 @@
       writeUrl(state);
       if (!use3D()) {
         showStatic(section, state);
+        share.setVisible(true);
         return;
       }
       if (race) {
@@ -1204,6 +1737,11 @@
           loading = false;
           hideStatic(section);
           race = createRace(THREE, section);
+          race.onStart = function () { share.setVisible(false); };
+          race.onFinal = function () {
+            share.setVisible(true);
+            share.prepare();
+          };
           publicApi.ready = true;
           publicApi.progress = function () { return race.getProgress(); };
           publicApi.finished = false;
@@ -1212,10 +1750,11 @@
         .catch(function () {
           loading = false;
           showStatic(section, current());
+      share.setVisible(true);
         });
     }
 
-    ["miles", "miles-number", "car", "include-cap", "petrol-mpg", "diesel-mpg", "mi-kwh", "usable-kwh"].forEach(function (key) {
+    ["miles", "miles-number", "car", "include-cap", "petrol-mpg", "diesel-mpg", "mi-kwh", "usable-kwh", "kw-home", "kw-standard", "kw-rapid"].forEach(function (key) {
       var el = qs(section, "[data-journey='" + key + "']");
       if (!el) return;
       var evName = el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input";
@@ -1242,6 +1781,7 @@
         if (race) race.replay();
         else if (use3D()) start3D();
         else showStatic(section, current());
+      share.setVisible(true);
       });
     }
 
@@ -1249,6 +1789,7 @@
 
     if (!use3D()) {
       showStatic(section, current());
+      share.setVisible(true);
       return;
     }
 
@@ -1271,6 +1812,7 @@
   var publicApi = {
     ready: false,
     finished: false,
+    settled: false,
     progress: function () { return 0; }
   };
 
