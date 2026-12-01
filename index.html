@@ -380,7 +380,7 @@
     <section id="journey-comparison" class="journey-section" aria-labelledby="journey-heading">
       <div class="wrap">
         <h2 id="journey-heading">How much does a journey actually cost?</h2>
-        <p class="journey-lead">Set the trip length and the car, then watch four vehicles cover the same road: an EV charged overnight at home, an EV charged on a public rapid, a petrol car and a diesel. Each has a charge or fuel gauge and a live cost counter. The question this answers is a simple one: how much difference does it make?</p>
+        <p class="journey-lead">Set the trip length and the car, then watch the vehicles cover the same road: an EV charged overnight at home, an EV on a public standard (7–22kW) charger, an EV on a public rapid (50kW+) charger, a petrol car and a diesel. Tick the box to add home at the price cap. Each has a charge or fuel gauge, a live cost counter and the time it takes to charge or fill. The question this answers is a simple one: how much do you pay, and how long do you wait?</p>
         <div class="journey-panel">
           <form class="journey-controls" id="journey-form" onsubmit="return false;">
             <div class="field-span">
@@ -425,24 +425,38 @@
                 <label for="journey-diesel-mpg">Diesel (mpg)</label>
                 <input data-journey="diesel-mpg" id="journey-diesel-mpg" type="number" step="1" min="10" max="120" value="55">
               </div>
+              <div>
+                <label for="journey-kw-home">Home charger (kW)</label>
+                <input data-journey="kw-home" id="journey-kw-home" type="number" step="0.1" min="1" max="22" value="7">
+              </div>
+              <div>
+                <label for="journey-kw-standard">Public standard post (kW)</label>
+                <input data-journey="kw-standard" id="journey-kw-standard" type="number" step="0.1" min="1" max="22" value="7">
+              </div>
+              <div>
+                <label for="journey-kw-rapid">Public rapid, session average (kW)</label>
+                <input data-journey="kw-rapid" id="journey-kw-rapid" type="number" step="1" min="20" max="350" value="55">
+              </div>
             </div>
-            <p>EV costs include a 10% AC charging loss, matching the <a href="rates-and-methodology.html">methodology</a>. Changing the car preset updates efficiency and pack size. Public session fees are not included.</p>
+            <p>EV costs include a 10% AC charging loss, matching the <a href="rates-and-methodology.html">methodology</a>. Changing the car preset updates efficiency and pack size. Public session fees are not included. Charging time is the energy bought divided by the average power you set. Defaults: 7kW at home and on a public standard post (many cars cannot take more than 7–11kW on AC, so 22kW posts are rarely faster), and 55kW for a rapid session, in line with Zapmap’s 2026 observed average of about 55kW across ultra-rapid sessions. Fuelling a petrol or diesel car is assumed to take 5 minutes. Time excludes queuing, detours and plugging in.</p>
           </details>
           <div class="table-wrap journey-table-wrap">
             <table>
-              <caption data-journey="caption">Cost of a 100-mile trip at this site’s default efficiency, including a 10% charging loss on the EV figures.</caption>
+              <caption data-journey="caption">Cost and time for a 100-mile trip at this site’s default efficiency, including a 10% charging loss on the EV figures.</caption>
               <thead>
                 <tr>
                   <th scope="col">How the trip is powered</th>
                   <th scope="col">Pence per mile</th>
                   <th scope="col">Trip cost</th>
+                  <th scope="col">Time to charge or fill</th>
                   <th scope="col">Versus off-peak</th>
                 </tr>
               </thead>
               <tbody data-journey="tbody"></tbody>
             </table>
           </div>
-          <p class="journey-sources">Petrol at 157.47p/litre and diesel at 190.02p/litre are the Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 30 November 2026, published 1 December 2026. Public charging rates are Zapmap UK averages for October 2026, unit rates only. The 7p/kWh off-peak figure is an illustrative preset, not a live supplier tariff.</p>
+          <p class="journey-tradeoff" data-journey="tradeoff"></p>
+          <p class="journey-sources">Petrol at 157.47p/litre and diesel at 190.02p/litre are the Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 30 November 2026, published 1 December 2026. Public charging rates are Zapmap UK averages for October 2026, unit rates only. Charging speeds: Zapmap and Green Finance Institute utilisation report (11 May 2026) for the roughly 55kW average delivered by ultra-rapid sessions; Zapmap and RAC Drive for standard (3–7kW) and 22kW post speeds and typical 10–80% rapid times. The 7p/kWh off-peak figure is an illustrative preset, not a live supplier tariff.</p>
         </div>
       </div>
     </section>

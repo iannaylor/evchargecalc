@@ -1370,12 +1370,18 @@ caption {
   background: #102028;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 40rem) {
   .journey-hud {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
-  .journey-hud.is-five {
+}
+
+@media (min-width: 64rem) {
+  .journey-hud {
     grid-template-columns: repeat(5, 1fr);
+  }
+  .journey-hud.is-six {
+    grid-template-columns: repeat(6, 1fr);
   }
 }
 
@@ -1400,12 +1406,12 @@ caption {
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #b7c4ca;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   display: flex;
-  align-items: center;
-  gap: 0.35rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 0.35rem;
+  min-height: 2.4em;
+  line-height: 1.2;
 }
 
 .hud-name-text,
@@ -1413,7 +1419,12 @@ caption {
   min-width: 0;
 }
 
+.hud-name-text {
+  flex: 1 1 0;
+}
+
 .hud-flag {
+  flex-basis: 100%;
   color: #7ddfb0;
   font-weight: 700;
   text-transform: none;
@@ -1571,4 +1582,83 @@ caption {
   margin: 0;
   font-size: 0.85rem;
   color: var(--text-muted, inherit);
+}
+
+/* Journey: charging time line, share button and panel */
+.hud-time {
+  margin: 0.3rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--hud-accent, #7ddfb0);
+  line-height: 1.3;
+}
+
+.journey-tradeoff {
+  margin: 0;
+  padding: 0 1.1rem 0.8rem;
+  font-size: 0.92rem;
+}
+
+.btn-share {
+  appearance: none;
+  border: 1px solid var(--brand-2);
+  background: #fff;
+  color: var(--brand-2);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn-share:hover {
+  background: var(--brand-2);
+  color: #fff;
+}
+
+.btn-share[hidden],
+.journey-share[hidden] {
+  display: none;
+}
+
+.journey-share {
+  margin: 0.4rem 1.1rem 0.9rem;
+  padding: 0.8rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.journey-share-title {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.journey-share-preview {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.journey-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.journey-share-actions .btn-secondary {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.journey-share-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  min-height: 1.2em;
 }

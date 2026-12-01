@@ -87,7 +87,7 @@
             "name": "How much does a 100-mile journey cost in an EV compared with petrol?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "At 3.5 mi/kWh with a 10% charging loss, a 100-mile trip costs £2.22 at the 7p/kWh off-peak preset (2.22p per mile) and £8.36 at the Q4 2026 Ofgem cap average of 26.32p/kWh (8.36p per mile). Public rapid charging at the October 2026 Zapmap average of 82p/kWh costs £26.03. A 45 mpg petrol car costs £15.91 and a 55 mpg diesel costs £15.71, using DESNZ UK average pump prices for the week commencing 30 November 2026 (157.47p and 190.02p a litre)."
+              "text": "At 3.5 mi/kWh with a 10% charging loss, a 100-mile trip costs £2.22 at the 7p/kWh off-peak preset (2.22p per mile) and £8.36 at the Q4 2026 Ofgem cap average of 26.32p/kWh (8.36p per mile). Public standard charging (7–22kW) at the October 2026 Zapmap average of 54p/kWh costs £17.14 and takes about 4 h 32 min on a 7kW post. Public rapid charging (50kW+) at the October 2026 Zapmap average of 82p/kWh costs £26.03 and takes about 35 min at a 55kW session average. A 45 mpg petrol car costs £15.91 and a 55 mpg diesel costs £15.71, using DESNZ UK average pump prices for the week commencing 30 November 2026 (157.47p and 190.02p a litre)."
             }
           },
           {
@@ -103,7 +103,7 @@
             "name": "Why can public rapid charging cost more than petrol?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "At the October 2026 Zapmap rapid average of 82p/kWh, a 3.5 mi/kWh car with a 10% loss costs 26.03p per mile. A 45 mpg petrol car at 157.47p/litre costs 15.91p per mile, so rapid charging is about 64% dearer per mile at these defaults. Ignoring charging loss entirely it is 23.43p, still about 47% dearer. Home charging is the other way round: even at the 26.32p cap it is 8.36p per mile, and 2.22p off-peak."
+              "text": "At the October 2026 Zapmap rapid average of 82p/kWh, a 3.5 mi/kWh car with a 10% loss costs 26.03p per mile. A 45 mpg petrol car at 157.47p/litre costs 15.91p per mile, so rapid charging is about 64% dearer per mile at these defaults. Ignoring charging loss entirely it is 23.43p, still about 47% dearer. Public standard charging (7–22kW) at 54p/kWh is 17.14p per mile, about 8% dearer than petrol at these defaults but much slower. Home charging is the other way round: even at the 26.32p cap it is 8.36p per mile, and 2.22p off-peak."
             }
           },
           {
@@ -179,19 +179,19 @@
       </nav>
       <h1>How much does an EV journey cost compared with petrol?</h1>
       <p class="last-updated">Last updated 1 December 2026 (Europe/London).</p>
-      <p class="lede">A visual, shareable comparison of one trip — home off-peak, home at the price cap, public charging, petrol and diesel — using the same formulae as the calculator and the latest official UK pump prices.</p>
+      <p class="lede">A visual, shareable comparison of one trip, showing cost and charging time for home off-peak, home at the price cap, public standard, public rapid, petrol and diesel, using the same formulae as the calculator and the latest official UK pump prices.</p>
       <figure class="article-hero">
         <img src="images/uk-ev-journey-cost-comparison.webp" width="1400" height="933" alt="Two cars travelling in neighbouring lanes on a British A-road through countryside at golden hour." loading="eager" fetchpriority="high">
       </figure>
       <h2>How much does a 100-mile journey cost in an EV compared with petrol?</h2>
       <div class="direct-answer">
-        <p>At 3.5 mi/kWh with a 10% charging loss, 100 miles costs £2.22 at the 7p/kWh off-peak preset (2.22p per mile) and £8.36 at the Q4 2026 Ofgem cap average of 26.32p/kWh (8.36p per mile). Public rapid charging at 82p/kWh costs £26.03. A 45 mpg petrol car costs £15.91 and a 55 mpg diesel costs £15.71, using DESNZ pump prices for the week commencing 30 November 2026.</p>
+        <p>At 3.5 mi/kWh with a 10% charging loss, 100 miles costs £2.22 at the 7p/kWh off-peak preset (2.22p per mile) and £8.36 at the Q4 2026 Ofgem cap average of 26.32p/kWh (8.36p per mile). Public standard charging (7–22kW) at 54p/kWh costs £17.14, about 8% more than petrol, and takes about 4 h 32 min on a 7kW post. Public rapid charging (50kW+) at 82p/kWh costs £26.03 but takes only about 35 min at a 55kW session average. A 45 mpg petrol car costs £15.91 and a 55 mpg diesel costs £15.71, each with about a 5 minute fill, using DESNZ pump prices for the week commencing 30 November 2026.</p>
       </div>
     </article>
     <section id="journey-comparison" class="journey-section" aria-labelledby="journey-heading">
       <div class="wrap">
         <h2 id="journey-heading">How much does a journey actually cost?</h2>
-        <p class="journey-lead">Set the trip length and the car, then watch four vehicles cover the same road: an EV charged overnight at home, an EV charged on a public rapid, a petrol car and a diesel. Each has a charge or fuel gauge and a live cost counter. The question this answers is a simple one: how much difference does it make?</p>
+        <p class="journey-lead">Set the trip length and the car, then watch the vehicles cover the same road: an EV charged overnight at home, an EV on a public standard (7–22kW) charger, an EV on a public rapid (50kW+) charger, a petrol car and a diesel. Tick the box to add home at the price cap. Each has a charge or fuel gauge, a live cost counter and the time it takes to charge or fill. The question this answers is a simple one: how much do you pay, and how long do you wait?</p>
         <div class="journey-panel">
           <form class="journey-controls" id="journey-form" onsubmit="return false;">
             <div class="field-span">
@@ -236,24 +236,38 @@
                 <label for="journey-diesel-mpg">Diesel (mpg)</label>
                 <input data-journey="diesel-mpg" id="journey-diesel-mpg" type="number" step="1" min="10" max="120" value="55">
               </div>
+              <div>
+                <label for="journey-kw-home">Home charger (kW)</label>
+                <input data-journey="kw-home" id="journey-kw-home" type="number" step="0.1" min="1" max="22" value="7">
+              </div>
+              <div>
+                <label for="journey-kw-standard">Public standard post (kW)</label>
+                <input data-journey="kw-standard" id="journey-kw-standard" type="number" step="0.1" min="1" max="22" value="7">
+              </div>
+              <div>
+                <label for="journey-kw-rapid">Public rapid, session average (kW)</label>
+                <input data-journey="kw-rapid" id="journey-kw-rapid" type="number" step="1" min="20" max="350" value="55">
+              </div>
             </div>
-            <p>EV costs include a 10% AC charging loss, matching the <a href="rates-and-methodology.html">methodology</a>. Changing the car preset updates efficiency and pack size. Public session fees are not included.</p>
+            <p>EV costs include a 10% AC charging loss, matching the <a href="rates-and-methodology.html">methodology</a>. Changing the car preset updates efficiency and pack size. Public session fees are not included. Charging time is the energy bought divided by the average power you set. Defaults: 7kW at home and on a public standard post (many cars cannot take more than 7–11kW on AC, so 22kW posts are rarely faster), and 55kW for a rapid session, in line with Zapmap’s 2026 observed average of about 55kW across ultra-rapid sessions. Fuelling a petrol or diesel car is assumed to take 5 minutes. Time excludes queuing, detours and plugging in.</p>
           </details>
           <div class="table-wrap journey-table-wrap">
             <table>
-              <caption data-journey="caption">Cost of a 100-mile trip at this site’s default efficiency, including a 10% charging loss on the EV figures.</caption>
+              <caption data-journey="caption">Cost and time for a 100-mile trip at this site’s default efficiency, including a 10% charging loss on the EV figures.</caption>
               <thead>
                 <tr>
                   <th scope="col">How the trip is powered</th>
                   <th scope="col">Pence per mile</th>
                   <th scope="col">Trip cost</th>
+                  <th scope="col">Time to charge or fill</th>
                   <th scope="col">Versus off-peak</th>
                 </tr>
               </thead>
               <tbody data-journey="tbody"></tbody>
             </table>
           </div>
-          <p class="journey-sources">Petrol at 157.47p/litre and diesel at 190.02p/litre are the Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 30 November 2026, published 1 December 2026. Public charging rates are Zapmap UK averages for October 2026, unit rates only. The 7p/kWh off-peak figure is an illustrative preset, not a live supplier tariff.</p>
+          <p class="journey-tradeoff" data-journey="tradeoff"></p>
+          <p class="journey-sources">Petrol at 157.47p/litre and diesel at 190.02p/litre are the Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 30 November 2026, published 1 December 2026. Public charging rates are Zapmap UK averages for October 2026, unit rates only. Charging speeds: Zapmap and Green Finance Institute utilisation report (11 May 2026) for the roughly 55kW average delivered by ultra-rapid sessions; Zapmap and RAC Drive for standard (3–7kW) and 22kW post speeds and typical 10–80% rapid times. The 7p/kWh off-peak figure is an illustrative preset, not a live supplier tariff.</p>
         </div>
       </div>
     </section>
@@ -263,13 +277,13 @@
       <div class="direct-answer">
         <p>For the EV, pence per mile is (1 ÷ miles per kWh) ÷ (1 − 0.10) × the unit rate. Trip cost is that figure times miles, then rounded to the nearest penny. For petrol and diesel, pence per mile is (price in pence per litre × 4.546) ÷ mpg. Those are the same formulae as the <a href="rates-and-methodology.html">rates and methodology</a> page.</p>
       </div>
-      <p>The 3D scene is only a visual. The cars travel together so the story is the cost, not the speed. If WebGL is unavailable, or you prefer reduced motion, the same finish figures appear on a static illustration and in the table underneath, which is the accessible version of the result.</p>
+      <p>The 3D scene is only a visual. The cars travel together so the story is the cost, not the speed; the time at the charger or pump is shown on each card and in the table. When the race ends, a Share result button appears so you can download or share a picture of the finish with each option’s cost and charging time. If WebGL is unavailable, or you prefer reduced motion, the same finish figures appear on a static illustration and in the table underneath, which is the accessible version of the result.</p>
       <p>Share a setup with <code>?miles=100&amp;car=modely-rwd</code> on this page. On the homepage the trip length uses <code>?trip=</code> so it does not overwrite the calculator’s annual mileage.</p>
       <section class="faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Common questions</h2>
         <details>
           <summary>Why can public rapid charging cost more than petrol?</summary>
-          <p>At the October 2026 Zapmap rapid average of 82p/kWh, a 3.5 mi/kWh car with a 10% loss costs 26.03p per mile. A 45 mpg petrol car at 157.47p/litre costs 15.91p per mile, so rapid charging is about 64% dearer per mile at these defaults. Ignoring charging loss entirely it is 23.43p, still about 47% dearer. Home charging is the other way round: 8.36p at the cap and 2.22p off-peak.</p>
+          <p>At the October 2026 Zapmap rapid average of 82p/kWh, a 3.5 mi/kWh car with a 10% loss costs 26.03p per mile. A 45 mpg petrol car at 157.47p/litre costs 15.91p per mile, so rapid charging is about 64% dearer per mile at these defaults. Ignoring charging loss entirely it is 23.43p, still about 47% dearer. Public standard charging (7–22kW) at 54p/kWh is 17.14p per mile, about 8% dearer than petrol at these defaults but much slower. Home charging is the other way round: 8.36p at the cap and 2.22p off-peak.</p>
         </details>
         <details>
           <summary>What pump prices does this page use?</summary>
