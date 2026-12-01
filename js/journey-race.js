@@ -29,12 +29,12 @@
     fastP: 54,
     rapidP: 82,
     lossPct: 10,
-    petrolPPerLitre: 161.96,
-    dieselPPerLitre: 193.29,
+    petrolPPerLitre: 157.47,
+    dieselPPerLitre: 190.02,
     petrolMpg: 45,
     dieselMpg: 55,
     tankLitres: 55,
-    fuelWeekLabel: "week commencing 23 November 2026",
+    fuelWeekLabel: "week commencing 30 November 2026",
     fuelSource: "DESNZ weekly road fuel prices",
   };
 
@@ -403,8 +403,8 @@
       cap: "Home standard variable (Ofgem cap 26.32p/kWh)",
       fast: "Public slow / fast (Zapmap 54p/kWh)",
       rapid: "Public rapid / ultra-rapid (Zapmap 82p/kWh)",
-      petrol: "Petrol, " + state.petrolMpg + " mpg at 161.96p/litre",
-      diesel: "Diesel, " + state.dieselMpg + " mpg at 193.29p/litre",
+      petrol: "Petrol, " + state.petrolMpg + " mpg at 157.47p/litre",
+      diesel: "Diesel, " + state.dieselMpg + " mpg at 190.02p/litre",
     };
     var off = state.results.offpeak.cost;
     var html = "";
