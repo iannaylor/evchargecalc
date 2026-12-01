@@ -37,6 +37,8 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 - Charging losses explained: https://evchargecalc.co.uk/charging-losses-explained.html
 - UK off-peak EV tariffs explained: https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html
 - Rates and methodology: https://evchargecalc.co.uk/rates-and-methodology.html
+- Press page and data note (quotable figures, methodology, CSV, contact): https://evchargecalc.co.uk/press.html
+- Pence-per-mile index as CSV: https://evchargecalc.co.uk/downloads/uk-ev-pence-per-mile-index.csv
 - Guides index: https://evchargecalc.co.uk/blog/
 
 ## Guides
@@ -44,6 +46,7 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 - How much home EV charging costs per month: https://evchargecalc.co.uk/blog/how-much-does-home-ev-charging-cost-per-month.html
 - Cost to charge popular UK EVs at home: https://evchargecalc.co.uk/blog/cost-to-charge-popular-uk-evs.html
 - Granny charger versus wallbox: https://evchargecalc.co.uk/blog/granny-charger-vs-wallbox.html
+- Rapid-charging an EV costs 64% more per mile than petrol (news analysis, 1 December 2026): https://evchargecalc.co.uk/blog/rapid-ev-charging-costs-more-than-petrol.html
 - Home versus public charging cost: https://evchargecalc.co.uk/blog/home-vs-public-ev-charging-cost.html
 - Winter EV charging cost: https://evchargecalc.co.uk/blog/winter-ev-charging-cost.html
 - Miles per kWh explained: https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html

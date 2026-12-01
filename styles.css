@@ -1547,3 +1547,28 @@ caption {
 .assumptions .field-grid {
   margin-top: 0.7rem;
 }
+
+/* ---------- Press-ready key figures box ---------- */
+.key-figures {
+  margin: 1.2rem 0 1.4rem;
+}
+
+.key-figures .key-figures-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.key-figures ul {
+  margin: 0 0 0.6rem;
+  padding-left: 1.2rem;
+}
+
+.key-figures li {
+  margin: 0 0 0.35rem;
+}
+
+.key-figures .key-figures-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted, inherit);
+}

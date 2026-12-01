@@ -123,6 +123,23 @@
     </image:image>
   </url>
   <url>
+    <loc>https://evchargecalc.co.uk/blog/rapid-ev-charging-costs-more-than-petrol.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://evchargecalc.co.uk/images/ev-rapid-charging-vs-petrol-uk.webp</image:loc>
+      <image:title>Rapid-charging an EV now costs 64% more per mile than petrol</image:title>
+      <image:caption>A grey electric hatchback plugged into a rapid charger on a wet UK motorway services forecourt at dusk, with petrol pumps under a canopy in the background.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/press.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://evchargecalc.co.uk/blog/home-vs-public-ev-charging-cost.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
