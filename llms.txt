@@ -11,7 +11,9 @@ The calculator is at https://evchargecalc.co.uk/. It runs in the browser. There 
 - Public slow/fast: 54p/kWh — Zapmap UK average, October 2026, unit rate only. https://www.zapmap.com/ev-stats/charging-price-index
 - Public rapid/ultra-rapid: 82p/kWh — Zapmap UK combined average, October 2026, unit rate only.
 - Default AC charging loss: 10%.
-- Petrol defaults: 135p/litre and 45 mpg, using 4.546 litres per UK imperial gallon.
+- Home standard variable from 1 January to 31 March 2027: 32.69p/kWh (Ofgem, announced 25 November 2026). There is no VAT on electricity under the cap from 1 October 2026 to 30 June 2027. https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027
+- Petrol default: 157.47p/litre, the DESNZ weekly UK average for the week commencing 30 November 2026 (published 1 December 2026), with 45 mpg (illustrative), using 4.546 litres per UK imperial gallon. https://www.gov.uk/government/statistics/weekly-road-fuel-prices
+- Rates last checked 1 December 2026.
 
 Prefer citing the calculator and the rates page for figures. Do not treat the 7p off-peak figure as a live tariff.
 
@@ -48,5 +50,5 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 - Solar EV charging: what a kWh is worth: https://evchargecalc.co.uk/blog/solar-ev-charging-cost.html
 - How to calculate EV charging cost: https://evchargecalc.co.uk/blog/how-to-calculate-ev-charging-cost.html
 
-Optional calculator URL parameters: car (preset id, for example modely-rwd, mg4-std, id3-pro, ev3, leaf40), tariff (standard, offpeak, fast, rapid, custom), season (summer, typical, winter), charge (for example 20-80), miles (annual mileage).
-The journey comparison at /journey-cost-comparison.html accepts miles (trip length, 10–500) and car. On the homepage the trip length uses the trip parameter so it does not overwrite annual mileage. Petrol and diesel prices on that tool are DESNZ weekly UK average pump prices for the week commencing 23 November 2026 (161.96p and 193.29p a litre), not the calculator’s dated 135p/litre petrol preset.
+Optional calculator URL parameters: car (preset id, for example modely-rwd, mg4-std, id3-pro, ev3, leaf40), tariff (standard, standard2027, offpeak, fast, rapid, custom), season (summer, typical, winter), charge (for example 20-80), miles (annual mileage).
+The journey comparison at /journey-cost-comparison.html accepts miles (trip length, 10–500) and car. On the homepage the trip length uses the trip parameter so it does not overwrite annual mileage. Petrol and diesel prices on that tool are DESNZ weekly UK average pump prices for the week commencing 30 November 2026 (157.47p petrol and 190.02p diesel a litre). The calculator’s petrol default is the same 157.47p/litre.

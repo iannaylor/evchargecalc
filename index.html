@@ -76,7 +76,7 @@
             "name": "What is the 26.32p/kWh rate?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is the Ofgem energy price cap average unit rate for a typical household on a standard variable tariff, covering 1 October to 31 December 2026. Ofgem notes that VAT was removed from electricity bills from 1 October 2026 to 31 March 2027. Your own unit rate may differ."
+              "text": "It is the Ofgem energy price cap average unit rate for a typical household on a standard variable tariff, covering 1 October to 31 December 2026. From 1 January to 31 March 2027 Ofgem’s cap average rises to 32.69p/kWh. Ofgem notes that there is no VAT on electricity from 1 October 2026 to 30 June 2027, so the cap average excludes it. Your own unit rate may differ."
             }
           },
           {
@@ -149,8 +149,9 @@
       <h1>UK EV home charging cost calculator</h1>
       <p>Work out what a charge costs at home or at a public charger, and what that means in pence per mile. Every input is editable. The presets use dated Q4 2026 UK rates.</p>
       <ul class="meta-pills">
-        <li>Ofgem cap average 26.32p/kWh (1 Oct–31 Dec 2026)</li>
+        <li>Ofgem cap average 26.32p/kWh (1 Oct–31 Dec 2026); 32.69p/kWh from 1 Jan 2027</li>
         <li>Zapmap public averages, Oct 2026</li>
+        <li>DESNZ petrol average 157.47p/litre (week commencing 30 Nov 2026)</li>
         <li>Independent · no adverts</li>
       </ul>
       </div>
@@ -239,7 +240,8 @@
                 <div>
                   <label for="tariff">Tariff preset</label>
                   <select id="tariff">
-                    <option value="standard" selected>Standard cap — 26.32p/kWh</option>
+                    <option value="standard" selected>Standard cap to 31 Dec 2026 — 26.32p/kWh</option>
+                    <option value="standard2027">Standard cap from 1 Jan 2027 — 32.69p/kWh</option>
                     <option value="offpeak">Off-peak EV — 7p/kWh</option>
                     <option value="fast">Public slow/fast — 54p/kWh</option>
                     <option value="rapid">Public rapid — 82p/kWh</option>
@@ -259,7 +261,7 @@
                   <span class="slider-value" id="loss-pct-display">10%</span>
                 </div>
                 <input id="loss-pct" type="range" min="0" max="20" step="1" value="10">
-                <span class="hint">Default 10%. This is why a 36 kWh top-up typically draws 40 kWh from the meter. See <a href="charging-losses-explained.html">charging losses explained</a>.</span>
+                <span class="hint">Default 10%. This is why a 36 kWh top-up typically draws 40 kWh from the meter. For public rapid chargers that bill the energy delivered to the car, a lower figure (or 0%) is fairer. See <a href="charging-losses-explained.html">charging losses explained</a>.</span>
               </div>
             </div>
 
@@ -301,10 +303,10 @@
                 </div>
                 <div>
                   <label for="petrol-price">Fuel price (p/litre)</label>
-                  <input id="petrol-price" type="number" inputmode="decimal" min="0" max="500" step="0.1" value="135">
+                  <input id="petrol-price" type="number" inputmode="decimal" min="0" max="500" step="0.01" value="157.47">
                 </div>
               </div>
-              <span class="hint">Defaults are illustrative UK figures: 135p/litre, 45 mpg, 8,000 miles a year, and 4.546 litres per UK imperial gallon. Edit them to match your car.</span>
+              <span class="hint">Defaults: 157.47p/litre (DESNZ UK average petrol price, week commencing 30 November 2026), 45 mpg (illustrative), 8,000 miles a year, and 4.546 litres per UK imperial gallon. Edit them to match your car.</span>
             </div>
           </form>
 
@@ -341,15 +343,15 @@
               </div>
               <div class="stat">
                 <p class="label">Annual petrol cost</p>
-                <p class="value" id="out-annual-petrol">£1,091.04</p>
+                <p class="value" id="out-annual-petrol">£1,272.64</p>
               </div>
               <div class="stat">
                 <p class="label">Annual saving vs petrol</p>
-                <p class="value accent" id="out-annual-saving">£422.60</p>
+                <p class="value accent" id="out-annual-saving">£604.20</p>
               </div>
               <div class="stat">
                 <p class="label">Off-peak vs standard cap, annual</p>
-                <p class="value accent" id="out-offpeak-saving">£490.67</p>
+                <p class="value accent" id="out-offpeak-saving">£490.66</p>
               </div>
             </div>
             <p class="results-note" id="out-mix-note" hidden></p>
@@ -365,9 +367,10 @@
         <div class="footnotes">
           <p>Sources for the preset rates:</p>
           <ol>
-            <li>Home standard variable rate of 26.32p/kWh is the Ofgem energy price cap average unit rate, 1 October to 31 December 2026. Ofgem notes that VAT was removed from electricity bills from 1 October 2026 to 31 March 2027.</li>
+            <li>Home standard variable rate of 26.32p/kWh is the Ofgem energy price cap average unit rate, 1 October to 31 December 2026. Ofgem notes that there is no VAT on electricity from 1 October 2026 to 30 June 2027, so the cap average excludes it.</li>
             <li>Home off-peak EV rate of 7p/kWh is an illustrative, editable preset, not a live quote from any supplier.</li>
-            <li>Public slow/fast charging of 54p/kWh and public rapid/ultra-rapid charging of 82p/kWh are Zapmap UK averages for October 2026. They are unit rates only and do not include session fees.</li>
+            <li>Public slow/fast charging of 54p/kWh and public rapid/ultra-rapid charging of 82p/kWh are Zapmap UK pay-as-you-go averages for October 2026 (index updated 25 November 2026). They are unit rates only and do not include session fees.</li>
+            <li>Petrol at 157.47p/litre is the DESNZ weekly UK average for the week commencing 30 November 2026, published 1 December 2026. The 45 mpg figure is illustrative.</li>
             <li>The 10% default AC charging loss is a typical UK home-charging figure and can be changed. Full notes are on the <a href="rates-and-methodology.html">rates and methodology</a> page.</li>
           </ol>
         </div>
@@ -439,7 +442,7 @@
               <tbody data-journey="tbody"></tbody>
             </table>
           </div>
-          <p class="journey-sources">Petrol at 161.96p/litre and diesel at 193.29p/litre are the Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 23 November 2026, published 24 November 2026. Public charging rates are Zapmap UK averages for October 2026, unit rates only. The 7p/kWh off-peak figure is an illustrative preset, not a live supplier tariff.</p>
+          <p class="journey-sources">Petrol at 157.47p/litre and diesel at 190.02p/litre are the Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 30 November 2026, published 1 December 2026. Public charging rates are Zapmap UK averages for October 2026, unit rates only. The 7p/kWh off-peak figure is an illustrative preset, not a live supplier tariff.</p>
         </div>
       </div>
     </section>
@@ -522,7 +525,7 @@
     <section class="wrap page-section faq" aria-labelledby="faq-heading" style="padding-top:0;">
       <div class="wrap-article" style="width:100%;max-width:44rem;margin:0;">
         <h2 id="faq-heading">Common questions</h2>
-        <p class="last-updated">Last updated 30 November 2026 (Europe/London).</p>
+        <p class="last-updated">Last updated 1 December 2026 (Europe/London).</p>
         <details>
           <summary>How is cost per mile calculated?</summary>
           <p>Grid energy per mile is (1 ÷ miles per kWh) ÷ (1 − charging loss). That figure is multiplied by your electricity rate in pence per kWh. With 3.5 mi/kWh, 10% loss and 26.32p/kWh, the result is 8.36p per mile.</p>
@@ -533,7 +536,7 @@
         </details>
         <details>
           <summary>What is the 26.32p/kWh rate?</summary>
-          <p>It is the Ofgem energy price cap average unit rate for a typical household on a standard variable tariff, covering 1 October to 31 December 2026. Ofgem notes that VAT was removed from electricity bills from 1 October 2026 to 31 March 2027. Your own unit rate may be different.</p>
+          <p>It is the Ofgem energy price cap average unit rate for a typical household on a standard variable tariff, covering 1 October to 31 December 2026. From 1 January to 31 March 2027 Ofgem’s cap average rises to 32.69p/kWh. Ofgem notes that there is no VAT on electricity from 1 October 2026 to 30 June 2027, so the cap average excludes it. Your own unit rate may be different.</p>
         </details>
         <details>
           <summary>Is the 7p/kWh off-peak figure a live supplier tariff?</summary>
@@ -644,7 +647,7 @@
       </div>
     </div>
     <div class="wrap fineprint">
-      <p>No adverts. A lightweight analytics script is used to count visits. Updated 30 November 2026.</p>
+      <p>No adverts. A lightweight analytics script is used to count visits. Updated 1 December 2026.</p>
     </div>
   </footer>
   <script src="calculator.js"></script>

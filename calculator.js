@@ -15,21 +15,23 @@
 
   var RATES = {
     standardP: 26.32,
+    standardJan2027P: 32.69,
     offPeakP: 7,
     publicFastP: 54,
     publicRapidP: 82,
     defaultLoss: 0.1,
-    petrolPPerLitre: 135,
+    petrolPPerLitre: 157.47,
     petrolMpg: 45,
     annualMiles: 8000,
     litresPerUkGallon: LITRES_PER_UK_GALLON,
   };
 
   var RATE_LABELS = {
-    standard: "Home standard variable (Ofgem Q4 2026 cap average)",
+    standard: "Home standard variable (Ofgem cap average, 1 Oct to 31 Dec 2026)",
+    standard2027: "Home standard variable (Ofgem cap average, 1 Jan to 31 Mar 2027)",
     offpeak: "Home off-peak EV tariff (illustrative preset)",
-    fast: "Public slow / fast (Zapmap Oct 2026 average)",
-    rapid: "Public rapid / ultra-rapid (Zapmap Oct 2026 average)",
+    fast: "Public slow / fast (Zapmap Oct 2026 average, updated 25 Nov 2026)",
+    rapid: "Public rapid / ultra-rapid (Zapmap Oct 2026 average, updated 25 Nov 2026)",
     custom: "Custom rate",
   };
 
@@ -205,7 +207,7 @@
     var annualEvSelected = (annualMiles * evPpm) / 100;
     var annualOffPeak = (annualMiles * pencePerMile(miPerKwh, lossPct, RATES.offPeakP)) / 100;
     var annualStandard = (annualMiles * pencePerMile(miPerKwh, lossPct, RATES.standardP)) / 100;
-    var offPeakSaving = annualStandard - annualOffPeak;
+    var offPeakSaving = round2(annualStandard) - round2(annualOffPeak);
 
     var blendP = useMix ? blendedRateP(mix, RATES) : rateP;
     var evPpmBlend = pencePerMile(miPerKwh, lossPct, blendP);
@@ -213,7 +215,8 @@
 
     var petrolPpm = petrolPencePerMile(petrolP, mpg);
     var annualPetrol = (annualMiles * petrolPpm) / 100;
-    var annualSavingVsPetrol = annualPetrol - annualEv;
+    // Savings are the difference between the rounded annual costs shown, so the sums check by hand.
+    var annualSavingVsPetrol = round2(annualPetrol) - round2(annualEv);
 
     return {
       usableKwh: usableKwh,
@@ -400,9 +403,9 @@
       "<p>Petrol comparison uses " +
         formatNumber(r.petrolMpg, 1) +
         " mpg and " +
-        formatNumber(r.petrolPPerLitre, 1) +
+        formatNumber(r.petrolPPerLitre, 2) +
         "p/litre, with 4.546 litres per UK gallon. Petrol cost per mile: (" +
-        formatNumber(r.petrolPPerLitre, 1) +
+        formatNumber(r.petrolPPerLitre, 2) +
         " × 4.546) ÷ " +
         formatNumber(r.petrolMpg, 1) +
         " = <strong>" +
@@ -441,6 +444,7 @@
 
   function tariffRate(id, customP) {
     if (id === "offpeak") return RATES.offPeakP;
+    if (id === "standard2027") return RATES.standardJan2027P;
     if (id === "fast") return RATES.publicFastP;
     if (id === "rapid") return RATES.publicRapidP;
     if (id === "custom") return Number(customP) || 0;
@@ -673,7 +677,7 @@
     }
     var tariffId = params.get("tariff");
     var tariff = qs("tariff");
-    var allowedTariff = { standard: 1, offpeak: 1, fast: 1, rapid: 1, custom: 1 };
+    var allowedTariff = { standard: 1, standard2027: 1, offpeak: 1, fast: 1, rapid: 1, custom: 1 };
     if (tariffId && tariff && allowedTariff[tariffId]) {
       tariff.value = tariffId;
     }
