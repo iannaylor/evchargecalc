@@ -675,6 +675,19 @@
       car.value = carId;
       applyCarPreset();
     }
+    var kwhParam = Number(params.get("kwh"));
+    var miParam = Number(params.get("mikwh"));
+    var kwhEl = qs("usable-kwh");
+    var miEl = qs("mi-kwh");
+    if (params.get("kwh") && isFinite(kwhParam) && kwhParam >= 5 && kwhParam <= 200 && kwhEl) {
+      kwhEl.value = String(kwhParam);
+    }
+    if (params.get("mikwh") && isFinite(miParam) && miParam >= 1 && miParam <= 10 && miEl) {
+      miEl.value = String(miParam);
+    }
+    if ((kwhEl && params.get("kwh")) || (miEl && params.get("mikwh"))) {
+      onCarFieldsEdited();
+    }
     var tariffId = params.get("tariff");
     var tariff = qs("tariff");
     var allowedTariff = { standard: 1, standard2027: 1, offpeak: 1, fast: 1, rapid: 1, custom: 1 };

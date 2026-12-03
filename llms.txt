@@ -41,17 +41,35 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 - Pence-per-mile index as CSV: https://evchargecalc.co.uk/downloads/uk-ev-pence-per-mile-index.csv
 - Guides index: https://evchargecalc.co.uk/blog/
 
+## Cost to charge by car
+
+- Hub, eight popular UK EVs (full charge and pence per mile at home, standard public and rapid rates): https://evchargecalc.co.uk/cost-to-charge/
+- Cost to charge a Tesla Model Y: https://evchargecalc.co.uk/cost-to-charge/tesla-model-y.html
+- Cost to charge a Tesla Model 3: https://evchargecalc.co.uk/cost-to-charge/tesla-model-3.html
+- Cost to charge a MG4: https://evchargecalc.co.uk/cost-to-charge/mg4.html
+- Cost to charge a Kia EV3: https://evchargecalc.co.uk/cost-to-charge/kia-ev3.html
+- Cost to charge a Volkswagen ID.3: https://evchargecalc.co.uk/cost-to-charge/vw-id3.html
+- Cost to charge a Nissan Leaf: https://evchargecalc.co.uk/cost-to-charge/nissan-leaf.html
+- Cost to charge a BYD Atto 3: https://evchargecalc.co.uk/cost-to-charge/byd-atto-3.html
+- Cost to charge a Škoda Elroq: https://evchargecalc.co.uk/cost-to-charge/skoda-elroq.html
+
+## Other pages
+
+- Embed the calculator (copy-paste code, credit link requested): https://evchargecalc.co.uk/embed-calculator.html
+- Privacy policy: https://evchargecalc.co.uk/privacy.html
+
 ## Guides
 
 - How much home EV charging costs per month: https://evchargecalc.co.uk/blog/how-much-does-home-ev-charging-cost-per-month.html
 - Cost to charge popular UK EVs at home: https://evchargecalc.co.uk/blog/cost-to-charge-popular-uk-evs.html
 - Granny charger versus wallbox: https://evchargecalc.co.uk/blog/granny-charger-vs-wallbox.html
 - Rapid-charging an EV costs 64% more per mile than petrol (news analysis, 1 December 2026): https://evchargecalc.co.uk/blog/rapid-ev-charging-costs-more-than-petrol.html
+- The EV driveway divide (8.36p a mile at home against 17.14p standard public and 26.03p rapid, 3 December 2026): https://evchargecalc.co.uk/blog/ev-driveway-divide.html
 - Home versus public charging cost: https://evchargecalc.co.uk/blog/home-vs-public-ev-charging-cost.html
 - Winter EV charging cost: https://evchargecalc.co.uk/blog/winter-ev-charging-cost.html
 - Miles per kWh explained: https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html
 - Solar EV charging: what a kWh is worth: https://evchargecalc.co.uk/blog/solar-ev-charging-cost.html
 - How to calculate EV charging cost: https://evchargecalc.co.uk/blog/how-to-calculate-ev-charging-cost.html
 
-Optional calculator URL parameters: car (preset id, for example modely-rwd, mg4-std, id3-pro, ev3, leaf40), tariff (standard, standard2027, offpeak, fast, rapid, custom), season (summer, typical, winter), charge (for example 20-80), miles (annual mileage).
+Optional calculator URL parameters: kwh (usable battery, 5–200) and mikwh (miles per kWh, 1–10) to prefill a custom car; car (preset id, for example modely-rwd, mg4-std, id3-pro, ev3, leaf40), tariff (standard, standard2027, offpeak, fast, rapid, custom), season (summer, typical, winter), charge (for example 20-80), miles (annual mileage).
 The journey comparison at /journey-cost-comparison.html accepts miles (trip length, 10–500) and car. On the homepage the trip length uses the trip parameter so it does not overwrite annual mileage. Petrol and diesel prices on that tool are DESNZ weekly UK average pump prices for the week commencing 30 November 2026 (157.47p petrol and 190.02p diesel a litre). The calculator’s petrol default is the same 157.47p/litre.

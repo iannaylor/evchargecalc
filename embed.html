@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EV charging cost calculator (embed) | EV Charge Calc</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://evchargecalc.co.uk/embed-calculator.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 10px; font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #12303a; background: #fff; }
+    .box { max-width: 460px; margin: 0 auto; border: 1px solid #cfe0e4; border-radius: 12px; padding: 14px; }
+    h1 { font-size: 1.1rem; margin: 0 0 6px; color: #1A5566; }
+    label { display: block; font-size: .85rem; font-weight: 600; margin: 8px 0 3px; }
+    select, input { width: 100%; font: inherit; padding: 8px; border: 1px solid #9db8bf; border-radius: 8px; background: #fff; color: inherit; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .out { margin-top: 12px; padding: 12px; background: #eef7f3; border-radius: 10px; }
+    .cost { font-size: 1.9rem; font-weight: 700; color: #1A5566; line-height: 1.1; }
+    .sub { font-size: .9rem; margin: 4px 0 0; }
+    .credit { margin: 10px 0 0; font-size: .85rem; text-align: center; }
+    .credit a { color: #1A5566; }
+    p { margin: 4px 0 0; }
+    .note { font-size: .78rem; color: #4b6a73; margin-top: 8px; }
+    @media (max-width: 380px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>What does it cost to charge?</h1>
+    <label for="e-car">Car</label>
+    <select id="e-car"></select>
+    <div class="row">
+      <div><label for="e-kwh">Usable battery (kWh)</label><input id="e-kwh" type="number" inputmode="decimal" min="5" max="200" step="0.1" value="60"></div>
+      <div><label for="e-mi">Miles per kWh</label><input id="e-mi" type="number" inputmode="decimal" min="1" max="10" step="0.01" value="3.5"></div>
+    </div>
+    <label for="e-tariff">Where you charge</label>
+    <select id="e-tariff">
+      <option value="offpeak">Home, off-peak (7p/kWh, illustrative)</option>
+      <option value="standard" selected>Home, Ofgem cap (26.32p/kWh)</option>
+      <option value="standard2027">Home from 1 Jan 2027 (32.69p/kWh)</option>
+      <option value="fast">Public standard (54p/kWh)</option>
+      <option value="rapid">Public rapid (82p/kWh)</option>
+    </select>
+    <label for="e-range">Charge</label>
+    <select id="e-range">
+      <option value="0-100">0–100%</option>
+      <option value="20-80" selected>20–80%</option>
+      <option value="10-80">10–80%</option>
+    </select>
+    <div class="out" aria-live="polite">
+      <div class="cost" id="o-cost">£0.00</div>
+      <div class="sub" id="o-kwh"></div>
+      <p><strong id="o-ppm"></strong> <span id="o-diff"></span></p>
+      <p class="sub" id="o-petrol"></p>
+    </div>
+    <p class="note">Includes a 10% charging loss. Unit rates only, checked 1 December 2026 (Ofgem, Zapmap, DESNZ).</p>
+    <p class="credit">Calculator by <a href="https://evchargecalc.co.uk/" target="_blank" rel="noopener">EV Charge Calc</a></p>
+  </div>
+  <script>window.EV_EMBED_CARS = [{"id":"model-y","name":"Tesla Model Y","kwh":60,"mi":3.92},{"id":"model-3","name":"Tesla Model 3","kwh":60,"mi":4.59},{"id":"mg4","name":"MG4","kwh":50.8,"mi":3.64},{"id":"ev3","name":"Kia EV3","kwh":78,"mi":3.58},{"id":"id3","name":"Volkswagen ID.3","kwh":59,"mi":3.82},{"id":"leaf","name":"Nissan Leaf","kwh":52.9,"mi":3.77},{"id":"atto3","name":"BYD Atto 3","kwh":60.5,"mi":3.47},{"id":"elroq","name":"Škoda Elroq","kwh":58,"mi":3.62}];</script>
+  <script src="calculator.js"></script>
+  <script src="js/embed.js"></script>
+</body>
+</html>

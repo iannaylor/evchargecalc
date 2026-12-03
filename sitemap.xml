@@ -194,4 +194,86 @@
       <image:caption>A kitchen table in a UK home with a notebook and tea, and an electric car charging on the driveway beyond the patio doors.</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/blog/ev-driveway-divide.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://evchargecalc.co.uk/images/ev-driveway-divide-uk.webp</image:loc>
+      <image:title>The EV driveway divide: 8.36p a mile at home, 17.14p at a public charger</image:title>
+      <image:caption>A grey electric hatchback charging from a lamp-post charger on a wet British terraced street at dusk, with a detached house with a driveway and wallbox across the road.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/cost-to-charge/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://evchargecalc.co.uk/images/popular-uk-electric-cars-home-charging.webp</image:loc>
+      <image:title>Cost to charge popular electric cars in the UK</image:title>
+      <image:caption>Three unbranded electric cars of different sizes parked on a British residential driveway, one plugged into a wallbox.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/cost-to-charge/tesla-model-y.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/cost-to-charge/tesla-model-3.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/cost-to-charge/mg4.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/cost-to-charge/kia-ev3.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/cost-to-charge/vw-id3.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/cost-to-charge/nissan-leaf.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/cost-to-charge/byd-atto-3.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/cost-to-charge/skoda-elroq.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/embed-calculator.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://evchargecalc.co.uk/privacy.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
