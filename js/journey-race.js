@@ -27,7 +27,7 @@
     offPeakP: 7,
     capP: 26.32,
     fastP: 54,
-    rapidP: 82,
+    rapidP: 83,
     lossPct: 10,
     petrolPPerLitre: 157.47,
     dieselPPerLitre: 190.02,
@@ -466,7 +466,7 @@
       offpeak: "Home off-peak EV (7p/kWh preset)",
       cap: "Home standard variable (Ofgem cap 26.32p/kWh)",
       standard: "Public standard (7–22kW, Zapmap 54p/kWh)",
-      rapid: "Public rapid (50kW+, Zapmap 82p/kWh)",
+      rapid: "Public rapid (50kW+, Zapmap 83p/kWh)",
       petrol: "Petrol, " + state.petrolMpg + " mpg at 157.47p/litre",
       diesel: "Diesel, " + state.dieselMpg + " mpg at 190.02p/litre",
     };
@@ -1507,7 +1507,7 @@
     g.fillText(hl[0], 36, 780);
     g.fillStyle = "#8fa3ac";
     g.font = "400 15px " + FONT;
-    g.fillText("Unit rates only. Public rates: Zapmap Oct 2026. Pump prices: DESNZ, week commencing 30 Nov 2026. Charging times use session-average power.", 36, 806);
+    g.fillText("Unit rates only. Public rates: Zapmap Nov 2026. Pump prices: DESNZ, week commencing 30 Nov 2026. Charging times use session-average power.", 36, 806);
     g.fillText("Calculate your own trip at " + SITE_URL, 36, 828);
     return c;
   }
