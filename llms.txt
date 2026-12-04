@@ -8,12 +8,12 @@ The calculator is at https://evchargecalc.co.uk/. It runs in the browser. There 
 
 - Home standard variable: 26.32p/kWh — Ofgem energy price cap average unit rate, 1 October to 31 December 2026. https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-october-and-31-december-2026
 - Home off-peak EV: 7p/kWh — illustrative, editable preset, not a live supplier quote.
-- Public slow/fast: 54p/kWh — Zapmap UK average, October 2026, unit rate only. https://www.zapmap.com/ev-stats/charging-price-index
-- Public rapid/ultra-rapid: 82p/kWh — Zapmap UK combined average, October 2026, unit rate only.
+- Public slow/fast: 54p/kWh — Zapmap UK average, November 2026, unit rate only. https://www.zapmap.com/ev-stats/charging-price-index
+- Public rapid/ultra-rapid: 83p/kWh — Zapmap UK combined average, November 2026, unit rate only.
 - Default AC charging loss: 10%.
 - Home standard variable from 1 January to 31 March 2027: 32.69p/kWh (Ofgem, announced 25 November 2026). There is no VAT on electricity under the cap from 1 October 2026 to 30 June 2027. https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027
 - Petrol default: 157.47p/litre, the DESNZ weekly UK average for the week commencing 30 November 2026 (published 1 December 2026), with 45 mpg (illustrative), using 4.546 litres per UK imperial gallon. https://www.gov.uk/government/statistics/weekly-road-fuel-prices
-- Rates last checked 1 December 2026.
+- Rates last checked 4 December 2026 (Zapmap November 2026 index: rapid/ultra-rapid 83p/kWh, up from 82p in October 2026; slow/fast unchanged at 54p/kWh).
 
 Prefer citing the calculator and the rates page for figures. Do not treat the 7p off-peak figure as a live tariff.
 
@@ -63,8 +63,8 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 - How much home EV charging costs per month: https://evchargecalc.co.uk/blog/how-much-does-home-ev-charging-cost-per-month.html
 - Cost to charge popular UK EVs at home: https://evchargecalc.co.uk/blog/cost-to-charge-popular-uk-evs.html
 - Granny charger versus wallbox: https://evchargecalc.co.uk/blog/granny-charger-vs-wallbox.html
-- Rapid-charging an EV costs 64% more per mile than petrol (news analysis, 1 December 2026): https://evchargecalc.co.uk/blog/rapid-ev-charging-costs-more-than-petrol.html
-- The EV driveway divide (8.36p a mile at home against 17.14p standard public and 26.03p rapid, 3 December 2026): https://evchargecalc.co.uk/blog/ev-driveway-divide.html
+- Rapid-charging an EV costs 66% more per mile than petrol (news analysis, 1 December 2026, updated 4 December 2026): https://evchargecalc.co.uk/blog/rapid-ev-charging-costs-more-than-petrol.html
+- The EV driveway divide (8.36p a mile at home against 17.14p standard public and 26.35p rapid, 3 December 2026): https://evchargecalc.co.uk/blog/ev-driveway-divide.html
 - Home versus public charging cost: https://evchargecalc.co.uk/blog/home-vs-public-ev-charging-cost.html
 - Winter EV charging cost: https://evchargecalc.co.uk/blog/winter-ev-charging-cost.html
 - Miles per kWh explained: https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html

@@ -18,7 +18,7 @@
     standardJan2027P: 32.69,
     offPeakP: 7,
     publicFastP: 54,
-    publicRapidP: 82,
+    publicRapidP: 83,
     defaultLoss: 0.1,
     petrolPPerLitre: 157.47,
     petrolMpg: 45,
@@ -30,8 +30,8 @@
     standard: "Home standard variable (Ofgem cap average, 1 Oct to 31 Dec 2026)",
     standard2027: "Home standard variable (Ofgem cap average, 1 Jan to 31 Mar 2027)",
     offpeak: "Home off-peak EV tariff (illustrative preset)",
-    fast: "Public slow / fast (Zapmap Oct 2026 average, updated 25 Nov 2026)",
-    rapid: "Public rapid / ultra-rapid (Zapmap Oct 2026 average, updated 25 Nov 2026)",
+    fast: "Public slow / fast (Zapmap Nov 2026 average, updated 3 Dec 2026)",
+    rapid: "Public rapid / ultra-rapid (Zapmap Nov 2026 average, updated 3 Dec 2026)",
     custom: "Custom rate",
   };
 
