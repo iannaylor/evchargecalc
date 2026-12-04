@@ -1,52 +1,52 @@
 date_checked,option,rate,rate_unit,miles_per_kwh,charging_loss_pct,pence_per_mile,gbp_per_100_miles,gbp_per_250_miles,source
-2026-12-01,Home off-peak EV tariff,7,p/kWh,2.8,10,2.78,2.78,6.94,Illustrative preset (not a live tariff)
-2026-12-01,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,2.8,10,10.44,10.44,26.11,"Ofgem price cap average, 1 Oct-31 Dec 2026"
-2026-12-01,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,2.8,10,12.97,12.97,32.43,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
-2026-12-01,Public slow/fast,54,p/kWh,2.8,10,21.43,21.43,53.57,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Public rapid/ultra-rapid,82,p/kWh,2.8,10,32.54,32.54,81.35,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Home off-peak EV tariff,7,p/kWh,3.0,10,2.59,2.59,6.48,Illustrative preset (not a live tariff)
-2026-12-01,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,3.0,10,9.75,9.75,24.37,"Ofgem price cap average, 1 Oct-31 Dec 2026"
-2026-12-01,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,3.0,10,12.11,12.11,30.27,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
-2026-12-01,Public slow/fast,54,p/kWh,3.0,10,20.00,20.00,50.00,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Public rapid/ultra-rapid,82,p/kWh,3.0,10,30.37,30.37,75.93,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Home off-peak EV tariff,7,p/kWh,3.2,10,2.43,2.43,6.08,Illustrative preset (not a live tariff)
-2026-12-01,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,3.2,10,9.14,9.14,22.85,"Ofgem price cap average, 1 Oct-31 Dec 2026"
-2026-12-01,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,3.2,10,11.35,11.35,28.38,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
-2026-12-01,Public slow/fast,54,p/kWh,3.2,10,18.75,18.75,46.88,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Public rapid/ultra-rapid,82,p/kWh,3.2,10,28.47,28.47,71.18,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Home off-peak EV tariff,7,p/kWh,3.5,10,2.22,2.22,5.56,Illustrative preset (not a live tariff)
-2026-12-01,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,3.5,10,8.36,8.36,20.89,"Ofgem price cap average, 1 Oct-31 Dec 2026"
-2026-12-01,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,3.5,10,10.38,10.38,25.94,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
-2026-12-01,Public slow/fast,54,p/kWh,3.5,10,17.14,17.14,42.86,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Public rapid/ultra-rapid,82,p/kWh,3.5,10,26.03,26.03,65.08,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Home off-peak EV tariff,7,p/kWh,3.6,10,2.16,2.16,5.40,Illustrative preset (not a live tariff)
-2026-12-01,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,3.6,10,8.12,8.12,20.31,"Ofgem price cap average, 1 Oct-31 Dec 2026"
-2026-12-01,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,3.6,10,10.09,10.09,25.22,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
-2026-12-01,Public slow/fast,54,p/kWh,3.6,10,16.67,16.67,41.67,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Public rapid/ultra-rapid,82,p/kWh,3.6,10,25.31,25.31,63.27,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Home off-peak EV tariff,7,p/kWh,3.8,10,2.05,2.05,5.12,Illustrative preset (not a live tariff)
-2026-12-01,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,3.8,10,7.70,7.70,19.24,"Ofgem price cap average, 1 Oct-31 Dec 2026"
-2026-12-01,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,3.8,10,9.56,9.56,23.90,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
-2026-12-01,Public slow/fast,54,p/kWh,3.8,10,15.79,15.79,39.47,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Public rapid/ultra-rapid,82,p/kWh,3.8,10,23.98,23.98,59.94,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Home off-peak EV tariff,7,p/kWh,4.0,10,1.94,1.94,4.86,Illustrative preset (not a live tariff)
-2026-12-01,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,4.0,10,7.31,7.31,18.28,"Ofgem price cap average, 1 Oct-31 Dec 2026"
-2026-12-01,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,4.0,10,9.08,9.08,22.70,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
-2026-12-01,Public slow/fast,54,p/kWh,4.0,10,15.00,15.00,37.50,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Public rapid/ultra-rapid,82,p/kWh,4.0,10,22.78,22.78,56.94,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Home off-peak EV tariff,7,p/kWh,4.5,10,1.73,1.73,4.32,Illustrative preset (not a live tariff)
-2026-12-01,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,4.5,10,6.50,6.50,16.25,"Ofgem price cap average, 1 Oct-31 Dec 2026"
-2026-12-01,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,4.5,10,8.07,8.07,20.18,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
-2026-12-01,Public slow/fast,54,p/kWh,4.5,10,13.33,13.33,33.33,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Public rapid/ultra-rapid,82,p/kWh,4.5,10,20.25,20.25,50.62,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Home off-peak EV tariff,7,p/kWh,5.0,10,1.56,1.56,3.89,Illustrative preset (not a live tariff)
-2026-12-01,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,5.0,10,5.85,5.85,14.62,"Ofgem price cap average, 1 Oct-31 Dec 2026"
-2026-12-01,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,5.0,10,7.26,7.26,18.16,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
-2026-12-01,Public slow/fast,54,p/kWh,5.0,10,12.00,12.00,30.00,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,Public rapid/ultra-rapid,82,p/kWh,5.0,10,18.22,18.22,45.56,"Zapmap Price Index, Oct 2026 (updated 25 Nov 2026)"
-2026-12-01,"Public rapid/ultra-rapid, no charging loss",82,p/kWh,3.5,0,23.43,23.43,58.57,"Zapmap Price Index, Oct 2026; sensitivity case"
-2026-12-01,"Public rapid/ultra-rapid, no charging loss",82,p/kWh,4.0,0,20.50,20.50,51.25,"Zapmap Price Index, Oct 2026; sensitivity case"
-2026-12-01,Petrol 45 mpg,157.47,p/litre,,,15.91,15.91,39.77,"DESNZ weekly road fuel prices, w/c 30 Nov 2026"
-2026-12-01,Petrol 55 mpg,157.47,p/litre,,,13.02,13.02,32.54,"DESNZ weekly road fuel prices, w/c 30 Nov 2026"
-2026-12-01,Diesel 55 mpg,190.02,p/litre,,,15.71,15.71,39.27,"DESNZ weekly road fuel prices, w/c 30 Nov 2026"
-2026-12-01,Diesel 45 mpg,190.02,p/litre,,,19.20,19.20,47.99,"DESNZ weekly road fuel prices, w/c 30 Nov 2026"
+2026-12-04,Home off-peak EV tariff,7,p/kWh,2.8,10,2.78,2.78,6.94,Illustrative preset (not a live tariff)
+2026-12-04,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,2.8,10,10.44,10.44,26.11,"Ofgem price cap average, 1 Oct-31 Dec 2026"
+2026-12-04,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,2.8,10,12.97,12.97,32.43,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
+2026-12-04,Public slow/fast,54,p/kWh,2.8,10,21.43,21.43,53.57,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Public rapid/ultra-rapid,83,p/kWh,2.8,10,32.94,32.94,82.34,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Home off-peak EV tariff,7,p/kWh,3.0,10,2.59,2.59,6.48,Illustrative preset (not a live tariff)
+2026-12-04,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,3.0,10,9.75,9.75,24.37,"Ofgem price cap average, 1 Oct-31 Dec 2026"
+2026-12-04,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,3.0,10,12.11,12.11,30.27,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
+2026-12-04,Public slow/fast,54,p/kWh,3.0,10,20.00,20.00,50.00,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Public rapid/ultra-rapid,83,p/kWh,3.0,10,30.74,30.74,76.85,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Home off-peak EV tariff,7,p/kWh,3.2,10,2.43,2.43,6.08,Illustrative preset (not a live tariff)
+2026-12-04,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,3.2,10,9.14,9.14,22.85,"Ofgem price cap average, 1 Oct-31 Dec 2026"
+2026-12-04,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,3.2,10,11.35,11.35,28.38,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
+2026-12-04,Public slow/fast,54,p/kWh,3.2,10,18.75,18.75,46.88,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Public rapid/ultra-rapid,83,p/kWh,3.2,10,28.82,28.82,72.05,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Home off-peak EV tariff,7,p/kWh,3.5,10,2.22,2.22,5.56,Illustrative preset (not a live tariff)
+2026-12-04,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,3.5,10,8.36,8.36,20.89,"Ofgem price cap average, 1 Oct-31 Dec 2026"
+2026-12-04,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,3.5,10,10.38,10.38,25.94,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
+2026-12-04,Public slow/fast,54,p/kWh,3.5,10,17.14,17.14,42.86,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Public rapid/ultra-rapid,83,p/kWh,3.5,10,26.35,26.35,65.87,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Home off-peak EV tariff,7,p/kWh,3.6,10,2.16,2.16,5.40,Illustrative preset (not a live tariff)
+2026-12-04,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,3.6,10,8.12,8.12,20.31,"Ofgem price cap average, 1 Oct-31 Dec 2026"
+2026-12-04,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,3.6,10,10.09,10.09,25.22,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
+2026-12-04,Public slow/fast,54,p/kWh,3.6,10,16.67,16.67,41.67,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Public rapid/ultra-rapid,83,p/kWh,3.6,10,25.62,25.62,64.04,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Home off-peak EV tariff,7,p/kWh,3.8,10,2.05,2.05,5.12,Illustrative preset (not a live tariff)
+2026-12-04,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,3.8,10,7.70,7.70,19.24,"Ofgem price cap average, 1 Oct-31 Dec 2026"
+2026-12-04,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,3.8,10,9.56,9.56,23.90,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
+2026-12-04,Public slow/fast,54,p/kWh,3.8,10,15.79,15.79,39.47,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Public rapid/ultra-rapid,83,p/kWh,3.8,10,24.27,24.27,60.67,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Home off-peak EV tariff,7,p/kWh,4.0,10,1.94,1.94,4.86,Illustrative preset (not a live tariff)
+2026-12-04,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,4.0,10,7.31,7.31,18.28,"Ofgem price cap average, 1 Oct-31 Dec 2026"
+2026-12-04,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,4.0,10,9.08,9.08,22.70,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
+2026-12-04,Public slow/fast,54,p/kWh,4.0,10,15.00,15.00,37.50,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Public rapid/ultra-rapid,83,p/kWh,4.0,10,23.06,23.06,57.64,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Home off-peak EV tariff,7,p/kWh,4.5,10,1.73,1.73,4.32,Illustrative preset (not a live tariff)
+2026-12-04,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,4.5,10,6.50,6.50,16.25,"Ofgem price cap average, 1 Oct-31 Dec 2026"
+2026-12-04,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,4.5,10,8.07,8.07,20.18,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
+2026-12-04,Public slow/fast,54,p/kWh,4.5,10,13.33,13.33,33.33,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Public rapid/ultra-rapid,83,p/kWh,4.5,10,20.49,20.49,51.23,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Home off-peak EV tariff,7,p/kWh,5.0,10,1.56,1.56,3.89,Illustrative preset (not a live tariff)
+2026-12-04,Home standard variable (Ofgem cap to 31 Dec 2026),26.32,p/kWh,5.0,10,5.85,5.85,14.62,"Ofgem price cap average, 1 Oct-31 Dec 2026"
+2026-12-04,Home standard variable (Ofgem cap from 1 Jan 2027),32.69,p/kWh,5.0,10,7.26,7.26,18.16,"Ofgem price cap average, 1 Jan-31 Mar 2027 (announced 25 Nov 2026)"
+2026-12-04,Public slow/fast,54,p/kWh,5.0,10,12.00,12.00,30.00,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,Public rapid/ultra-rapid,83,p/kWh,5.0,10,18.44,18.44,46.11,"Zapmap Price Index, Nov 2026 (updated 3 Dec 2026)"
+2026-12-04,"Public rapid/ultra-rapid, no charging loss",83,p/kWh,3.5,0,23.71,23.71,59.29,"Zapmap Price Index, Nov 2026; sensitivity case"
+2026-12-04,"Public rapid/ultra-rapid, no charging loss",83,p/kWh,4.0,0,20.75,20.75,51.88,"Zapmap Price Index, Nov 2026; sensitivity case"
+2026-12-04,Petrol 45 mpg,157.47,p/litre,,,15.91,15.91,39.77,"DESNZ weekly road fuel prices, w/c 30 Nov 2026"
+2026-12-04,Petrol 55 mpg,157.47,p/litre,,,13.02,13.02,32.54,"DESNZ weekly road fuel prices, w/c 30 Nov 2026"
+2026-12-04,Diesel 55 mpg,190.02,p/litre,,,15.71,15.71,39.27,"DESNZ weekly road fuel prices, w/c 30 Nov 2026"
+2026-12-04,Diesel 45 mpg,190.02,p/litre,,,19.20,19.20,47.99,"DESNZ weekly road fuel prices, w/c 30 Nov 2026"
