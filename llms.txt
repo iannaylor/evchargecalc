@@ -41,6 +41,10 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 - Pence-per-mile index as CSV: https://evchargecalc.co.uk/downloads/uk-ev-pence-per-mile-index.csv
 - Guides index: https://evchargecalc.co.uk/blog/
 
+## Public charging networks
+
+- Tesla Supercharger cost (Zapmap November 2026 averages: 54p/kWh Tesla drivers, 77p/kWh open to all; cost per mile, 10–80% top-up for Model 3 and Model Y, petrol comparison): https://evchargecalc.co.uk/tesla-supercharger-cost.html
+
 ## Cost to charge by car
 
 - Hub, eight popular UK EVs (full charge and pence per mile at home, standard public and rapid rates): https://evchargecalc.co.uk/cost-to-charge/
