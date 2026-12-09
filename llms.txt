@@ -44,6 +44,7 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 ## Public charging networks
 
 - Tesla Supercharger cost (Zapmap November 2026 averages: 54p/kWh Tesla drivers, 77p/kWh open to all; cost per mile, 10–80% top-up for Model 3 and Model Y, petrol comparison): https://evchargecalc.co.uk/tesla-supercharger-cost.html
+- IONITY charging cost (IONITY’s published UK prices, checked 9 December 2026: 83p/kWh pay at the charger, 79p/kWh in the app, Motion 59p/kWh + £5.49 a month, Power 47p/kWh + £10.50 a month; cost per mile for eight cars, 10–80% top-ups, subscription pay-back and petrol comparison): https://evchargecalc.co.uk/ionity-charging-cost.html
 
 ## Cost to charge by car
 
