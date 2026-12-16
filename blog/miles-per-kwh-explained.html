@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Miles per kWh Explained (UK EVs) | EV Charge Calc</title>
-  <meta name="description" content="What miles per kWh means for a UK EV, how to convert it into pence per mile with a 10% charging loss, and what that costs at Q4 2026 rates.">
+  <title>Electric Car Miles per kWh and kWh per Mile (UK) | EV Charge Calc</title>
+  <meta name="description" content="What is a good miles per kWh for an electric car? Convert mi/kWh to kWh per mile, see miles per charge for 8 UK EVs, and the cost per mile at Q4 2026 rates.">
   <link rel="canonical" href="https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:site_name" content="EV Charge Calc">
-  <meta property="og:title" content="Miles per kWh Explained (UK EVs)">
-  <meta property="og:description" content="What miles per kWh means for a UK EV, how to convert it into pence per mile with a 10% charging loss, and what that costs at Q4 2026 rates.">
+  <meta property="og:title" content="Electric Car Miles per kWh and kWh per Mile (UK)">
+  <meta property="og:description" content="What is a good miles per kWh for an electric car? Convert mi/kWh to kWh per mile, see miles per charge for 8 UK EVs, and the cost per mile at Q4 2026 rates.">
   <meta property="og:url" content="https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
@@ -21,8 +21,8 @@
   <meta name="twitter:image" content="https://evchargecalc.co.uk/images/ev-miles-per-kwh-uk-road-og.jpg">
   <meta name="twitter:image:alt" content="An electric car travelling along a quiet British A-road between hedges and fields.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Miles per kWh Explained (UK EVs)">
-  <meta name="twitter:description" content="What miles per kWh means for a UK EV, how to convert it into pence per mile with a 10% charging loss, and what that costs at Q4 2026 rates.">
+  <meta name="twitter:title" content="Electric Car Miles per kWh and kWh per Mile (UK)">
+  <meta name="twitter:description" content="What is a good miles per kWh for an electric car? Convert mi/kWh to kWh per mile, see miles per charge for 8 UK EVs, and the cost per mile at Q4 2026 rates.">
   <link rel="stylesheet" href="../styles.css">
   <script type="application/ld+json">
   {
@@ -30,16 +30,16 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Miles per kWh Explained (UK EVs)",
-        "description": "What miles per kWh means for a UK EV, how to convert it into pence per mile with a 10% charging loss, and what that costs at Q4 2026 rates.",
+        "headline": "Electric Car Miles per kWh and kWh per Mile (UK)",
+        "description": "What is a good miles per kWh for an electric car? Convert mi/kWh to kWh per mile, see miles per charge for 8 UK EVs, and the cost per mile at Q4 2026 rates.",
         "url": "https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html",
         "mainEntityOfPage": {
           "@type": "WebPage",
-          "id": "https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html"
+          "@id": "https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html"
         },
         "inLanguage": "en-GB",
         "datePublished": "2026-11-30",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-15",
         "image": {
           "@type": "ImageObject",
           "url": "https://evchargecalc.co.uk/images/ev-miles-per-kwh-uk-road.webp",
@@ -90,10 +90,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is a good miles per kWh figure for a UK EV?",
+            "name": "What is a good miles per kWh for an electric car?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A typical mixed UK figure on this site is 3.5 mi/kWh. Around 4.0 mi/kWh is efficient for a mid-size car; 2.8 to 3.2 mi/kWh is common for larger or less efficient models, or for winter driving. Use the figure from your trip computer when you can, not the official WLTP range divided by battery size."
+              "text": "A typical mixed UK figure on this site is 3.5 mi/kWh, and around 4.0 mi/kWh is efficient for a mid-size car. Of the eight cars we price from EV Database figures, real-world efficiency runs from 3.47 mi/kWh (BYD Atto 3) to 4.59 mi/kWh (Tesla Model 3)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many kWh per mile does an electric car use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At 3.5 mi/kWh an electric car uses 0.286 kWh per mile from the battery, or 28.57 kWh per 100 miles. With a 10% charging loss, the meter supplies 0.317 kWh per mile (31.75 kWh per 100 miles)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert miles per kWh to kWh per mile?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide 1 by miles per kWh for kWh per mile, or 100 by it for kWh per 100 miles (3.5 mi/kWh is 28.57 kWh per 100 miles). To go back, divide 100 by the kWh per 100 miles: 28 kWh per 100 miles is 3.57 mi/kWh."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many miles per charge does an electric car get?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Miles per charge is usable battery (kWh) × miles per kWh, so a 60 kWh usable battery at 3.5 mi/kWh gives 210 miles from 0–100%, or 126 miles on a 20–80% charge. EV Database real-world ranges for the eight cars we price run from 185 miles (MG4) to 280 miles (Kia EV3)."
             }
           },
           {
@@ -101,7 +125,15 @@
             "name": "How do I convert miles per kWh into pence per mile?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cost per mile is (1 ÷ miles per kWh) ÷ (1 − charging loss) × rate in p/kWh. At 3.5 mi/kWh, 10% loss and 26.32p/kWh that is 8.36p. At 4.0 mi/kWh it is 7.31p; at 2.8 mi/kWh it is 10.44p."
+              "text": "Cost per mile is (1 ÷ miles per kWh) ÷ (1 − charging loss) × rate in p/kWh. At 3.5 mi/kWh, 10% loss and 26.32p/kWh that is 8.36p; at 4.0 mi/kWh it is 7.31p, and at 2.8 mi/kWh 10.44p."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert miles per kWh to mpg?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in a useful way, because a kWh and a gallon cost different amounts. Compare pence per mile instead: at 3.5 mi/kWh an EV costs 8.36p a mile on the 26.32p cap, against 15.91p for a 45 mpg petrol car at 157.47p a litre."
             }
           },
           {
@@ -109,7 +141,7 @@
             "name": "Is miles per kWh the same as WLTP range?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. WLTP is a laboratory test used for official range. Real-world miles per kWh is usually lower, especially on motorways and in winter. This calculator’s presets are typical mixed UK figures, and they are editable."
+              "text": "No: WLTP is a laboratory test used for official range, and real-world miles per kWh is usually lower, especially on motorways and in winter. This calculator’s presets are typical mixed UK figures, and they are editable."
             }
           },
           {
@@ -117,7 +149,7 @@
             "name": "Should I include charging losses when I convert kWh to miles?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, if you want a cost per mile that matches your electricity bill. The trip computer reports miles per kWh from the battery. The meter records more than that. This site divides by 0.90 as a default 10% AC loss."
+              "text": "Yes, if you want a cost per mile that matches your electricity bill, because the meter records more than the battery-side figure on the trip computer. This site divides by 0.90 as a default 10% AC loss."
             }
           }
         ]
@@ -168,21 +200,92 @@
         <li><span aria-current="page">Miles per kWh explained</span></li>
         </ol>
       </nav>
-      <h1>What is miles per kWh, and how does it change charging cost?</h1>
-      <p class="last-updated">Last updated 4 December 2026 (Europe/London).</p>
-      <p class="lede">A plain conversion from the efficiency figure on your trip computer into pence per mile and an annual bill, using this site’s dated Q4 2026 rates and a 10% loss.</p>
+      <h1>Electric car miles per kWh and kWh per mile, explained</h1>
+      <p class="last-updated">Last updated 15 December 2026 (Europe/London). Rates checked 4 December 2026.</p>
+      <p class="lede">Miles per kWh is how far an electric car goes on one kilowatt-hour from its battery. A typical UK figure on this site is 3.5 mi/kWh, which is 0.286 kWh per mile.</p>
+      <p>This guide converts it into kWh per mile, miles per charge and pence per mile. It uses dated Q4 2026 rates and a 10% charging loss.</p>
       <figure class="article-hero">
         <img src="../images/ev-miles-per-kwh-uk-road.webp" width="1400" height="933" alt="An electric car travelling along a quiet British A-road between hedges and fields." loading="eager" fetchpriority="high">
       </figure>
       <h2>What do miles per kWh mean for an electric car?</h2>
       <div class="direct-answer">
-        <p>Miles per kWh is the EV equivalent of miles per gallon: how far the car goes on one kilowatt-hour from the battery. A typical mixed UK figure on this site is 3.5 mi/kWh; higher is better. To turn that into a cost you need your electricity rate and a charging-loss factor, because the meter draws more than the battery stores.</p>
+        <p>Miles per kWh is the EV equivalent of miles per gallon: how far the car goes on one kilowatt-hour from the battery. Higher is better.</p>
       </div>
-      <p>If your car reports 3.5 mi/kWh, each mile uses 1 ÷ 3.5 = 0.286 kWh from the pack. With a 10% AC charging loss, the grid supplies 0.286 ÷ 0.90 = 0.317 kWh per mile. Multiply by your unit rate to get pence per mile. At the Q4 2026 Ofgem cap average of 26.32p/kWh that is 8.36p; at the illustrative 7p off-peak preset it is 2.22p.</p>
+      <p>To turn it into a cost you need your electricity rate and a charging-loss factor. The meter draws more than the battery stores.</p>
+      <p>At 3.5 mi/kWh, each mile uses 1 ÷ 3.5 = 0.286 kWh from the pack. With a 10% AC charging loss, the grid supplies 0.286 ÷ 0.90 = 0.317 kWh per mile.</p>
+      <p>Multiply by your unit rate to get pence per mile. At the Q4 2026 Ofgem cap average of 26.32p/kWh that is 8.36p; at the illustrative 7p off-peak preset it is 2.22p.</p>
+      <h2>What is a good miles per kWh for an electric car?</h2>
+      <div class="direct-answer">
+        <p>On this site 3.5 mi/kWh is the typical mixed UK figure, and around 4.0 mi/kWh is efficient for a mid-size car. Larger or less efficient models, and winter driving, often sit at 2.8 to 3.2 mi/kWh.</p>
+      </div>
+      <p>Of the eight cars we price from EV Database real-world figures, the Tesla Model 3 is the most efficient at 4.59 mi/kWh. The BYD Atto 3 is the least efficient at 3.47 mi/kWh.</p>
+      <h2>How do I convert miles per kWh to kWh per mile?</h2>
+      <div class="direct-answer">
+        <p>kWh per mile = 1 ÷ miles per kWh, and kWh per 100 miles = 100 ÷ miles per kWh. Wh per mile is kWh per mile × 1,000.</p>
+      </div>
+      <p>Some cars show kWh per 100 miles or Wh per mile instead of miles per kWh. The table converts between them and adds the energy drawn from the meter at a 10% loss.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Miles per kWh converted to kWh per mile, kWh per 100 miles and Wh per mile (battery side), plus kWh per 100 miles from the meter at a 10% charging loss. Pure arithmetic, rounded for display.</caption>
+          <thead>
+            <tr>
+              <th scope="col">mi/kWh</th>
+              <th scope="col">kWh per mile</th>
+              <th scope="col">kWh per 100 miles</th>
+              <th scope="col">Wh per mile</th>
+              <th scope="col">kWh per 100 miles from the meter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">2.8</th><td>0.357</td><td>35.71</td><td>357</td><td>39.68</td></tr>
+            <tr><th scope="row">3.0</th><td>0.333</td><td>33.33</td><td>333</td><td>37.04</td></tr>
+            <tr><th scope="row">3.2</th><td>0.313</td><td>31.25</td><td>313</td><td>34.72</td></tr>
+            <tr><th scope="row">3.5</th><td class="highlight">0.286</td><td>28.57</td><td>286</td><td>31.75</td></tr>
+            <tr><th scope="row">3.6</th><td>0.278</td><td>27.78</td><td>278</td><td>30.86</td></tr>
+            <tr><th scope="row">3.8</th><td>0.263</td><td>26.32</td><td>263</td><td>29.24</td></tr>
+            <tr><th scope="row">4.0</th><td>0.250</td><td>25.00</td><td>250</td><td>27.78</td></tr>
+            <tr><th scope="row">4.5</th><td>0.222</td><td>22.22</td><td>222</td><td>24.69</td></tr>
+            <tr><th scope="row">5.0</th><td>0.200</td><td>20.00</td><td>200</td><td>22.22</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>To go the other way, divide 100 by the kWh per 100 miles: 28 kWh per 100 miles is 3.57 mi/kWh. From Wh per mile, divide 1,000 by it: 300 Wh per mile is 3.33 mi/kWh.</p>
+      <h2>How many miles per charge does an electric car get?</h2>
+      <div class="direct-answer">
+        <p>Miles per charge = usable battery in kWh × miles per kWh. A 60 kWh usable battery at 3.5 mi/kWh gives 210 miles from 0–100%, or 126 miles on a 20–80% charge.</p>
+      </div>
+      <p>A full-charge range estimate is not the same as efficiency. Range also depends on how much of the battery you actually use.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Real-world efficiency and range for the eight cars on our per-car pages. Usable battery, consumption and range are EV Database figures (checked 3 December 2026); mi/kWh is 1,000 ÷ Wh per mile.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Car</th>
+              <th scope="col">Usable battery (kWh)</th>
+              <th scope="col">Wh per mile</th>
+              <th scope="col">mi/kWh</th>
+              <th scope="col">kWh per 100 miles</th>
+              <th scope="col">Real-world range (miles)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="../cost-to-charge/tesla-model-3.html">Tesla Model 3</a></th><td>60.0</td><td>218</td><td>4.59</td><td>21.8</td><td>275</td></tr>
+            <tr><th scope="row"><a href="../cost-to-charge/tesla-model-y.html">Tesla Model Y</a></th><td>60.0</td><td>255</td><td>3.92</td><td>25.5</td><td>235</td></tr>
+            <tr><th scope="row"><a href="../cost-to-charge/vw-id3.html">Volkswagen ID.3</a></th><td>59.0</td><td>262</td><td>3.82</td><td>26.2</td><td>225</td></tr>
+            <tr><th scope="row"><a href="../cost-to-charge/nissan-leaf.html">Nissan Leaf</a></th><td>52.9</td><td>265</td><td>3.77</td><td>26.5</td><td>200</td></tr>
+            <tr><th scope="row"><a href="../cost-to-charge/mg4.html">MG4</a></th><td>50.8</td><td>275</td><td>3.64</td><td>27.5</td><td>185</td></tr>
+            <tr><th scope="row"><a href="../cost-to-charge/skoda-elroq.html">Škoda Elroq</a></th><td>58.0</td><td>276</td><td>3.62</td><td>27.6</td><td>210</td></tr>
+            <tr><th scope="row"><a href="../cost-to-charge/kia-ev3.html">Kia EV3</a></th><td>78.0</td><td>279</td><td>3.58</td><td>27.9</td><td>280</td></tr>
+            <tr><th scope="row"><a href="../cost-to-charge/byd-atto-3.html">BYD Atto 3</a></th><td>60.5</td><td>288</td><td>3.47</td><td>28.8</td><td>210</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These are EV Database figures, so they differ slightly from the calculator’s rounder, editable presets. Each car name links to its cost-to-charge page.</p>
       <h2>How do I convert miles per kWh into pence per mile?</h2>
       <div class="direct-answer">
-        <p>Use pence per mile = (1 ÷ mi/kWh) ÷ (1 − loss) × rate in p/kWh. Keep the loss at 10% unless you have a better figure. The table below does that sum at this site’s four Q4 2026 preset rates so you can read off a cost from the efficiency your car actually records.</p>
+        <p>Use pence per mile = (1 ÷ mi/kWh) ÷ (1 − loss) × rate in p/kWh. Keep the loss at 10% unless you have a better figure.</p>
       </div>
+      <p>The table below does that sum at this site’s four Q4 2026 preset rates. Read off a cost from the efficiency your car actually records.</p>
       <div class="table-wrap">
         <table>
           <caption>Pence per mile at a 10% charging loss. Annual cost is 10,000 miles at the 26.32p cap, worked from the exact (unrounded) pence-per-mile value.</caption>
@@ -209,13 +312,14 @@
           </tbody>
         </table>
       </div>
-      <p>The jump from 3.5 to 2.8 mi/kWh — this calculator’s winter toggle on a typical car — adds about £209 a year at 10,000 miles on the cap. The jump from 3.5 to 4.0 mi/kWh, closer to the Tesla Model 3 RWD preset, saves about £104 a year at the same mileage. Efficiency moves the bill, but the tariff usually moves it more: the same 3.5 mi/kWh car costs £222.22 off-peak and £2,634.92 if every mile is public rapid charging.</p>
+      <p>Dropping from 3.5 to 2.8 mi/kWh, which is this calculator’s winter toggle on a typical car, adds about £209 a year at 10,000 miles on the cap. Rising from 3.5 to 4.0 mi/kWh, closer to the Tesla Model 3 RWD preset, saves about £104 a year at the same mileage.</p>
+      <p>Efficiency moves the bill, but the tariff usually moves it more. The same 3.5 mi/kWh car costs £222.22 a year off-peak and £2,634.92 if every mile is public rapid charging.</p>
       <h2>Where should I read miles per kWh from?</h2>
       <div class="direct-answer">
-        <p>Use the car’s trip computer or app over a representative week, not a single short journey and not a brochure WLTP range. WLTP is useful for comparing cars, but it is usually optimistic for UK roads, motorways and winter. This site’s presets are typical mixed real-world values and are clearly labelled as editable.</p>
+        <p>Use the car’s trip computer or app over a representative week, not a single short journey and not a brochure WLTP range. WLTP is useful for comparing cars, but it is usually optimistic for UK roads, motorways and winter.</p>
       </div>
-      <p>The <a href="cost-to-charge-popular-uk-evs.html">popular UK EV charging-cost table</a> shows those presets side by side. A Model 3 RWD is set at 4.0 mi/kWh, a Model Y RWD, MG4 Long Range, ID.3 Pro and EV3 Long Range at 3.6, a Leaf and Niro at 3.5, and an ID.4 Pro at 3.2. If your own average is different, type it into the calculator and ignore the preset.</p>
-      <p>Two common mix-ups are worth avoiding. First, some displays show kWh per 100 miles, or Wh/mile, rather than miles per kWh. To convert kWh/100 miles to mi/kWh, divide 100 by that figure: 28 kWh/100 miles is 3.57 mi/kWh. Second, a full-charge range estimate is not the same as efficiency. Range also depends on how much of the battery you actually use.</p>
+      <p>The <a href="cost-to-charge-popular-uk-evs.html">popular UK EV charging-cost table</a> shows the calculator presets side by side. A Model 3 RWD is set at 4.0 mi/kWh, and a Model Y RWD, MG4 Long Range, ID.3 Pro and EV3 Long Range at 3.6.</p>
+      <p>A Leaf and Niro are set at 3.5, and an ID.4 Pro at 3.2. If your own average is different, type it into the calculator and ignore the preset.</p>
       <p>Once you have a stable miles-per-kWh figure, the <a href="../cost-per-mile-table.html">UK EV Pence-per-Mile Index</a> is the dated reference for what that means at current cap and public rates.</p>
       <div class="callout">
         <p>Open the <a href="../index.html">UK EV charging cost calculator</a>, enter the miles per kWh from your trip computer, and you will get a live pence-per-mile figure at any of the Q4 2026 tariff presets.</p>
@@ -224,20 +328,36 @@
       <section class="faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Common questions</h2>
         <details>
-          <summary>What is a good miles per kWh figure for a UK EV?</summary>
-          <p>A typical mixed UK figure on this site is 3.5 mi/kWh. Around 4.0 mi/kWh is efficient for a mid-size car; 2.8 to 3.2 mi/kWh is common for larger or less efficient models, or for winter driving. Use the figure from your trip computer when you can, not the official WLTP range divided by battery size.</p>
+          <summary>What is a good miles per kWh for an electric car?</summary>
+          <p>A typical mixed UK figure on this site is 3.5 mi/kWh, and around 4.0 mi/kWh is efficient for a mid-size car. Of the eight cars we price from EV Database figures, real-world efficiency runs from 3.47 mi/kWh (BYD Atto 3) to 4.59 mi/kWh (Tesla Model 3).</p>
+        </details>
+        <details>
+          <summary>How many kWh per mile does an electric car use?</summary>
+          <p>At 3.5 mi/kWh an electric car uses 0.286 kWh per mile from the battery, or 28.57 kWh per 100 miles. With a 10% charging loss, the meter supplies 0.317 kWh per mile (31.75 kWh per 100 miles).</p>
+        </details>
+        <details>
+          <summary>How do I convert miles per kWh to kWh per mile?</summary>
+          <p>Divide 1 by miles per kWh for kWh per mile, or 100 by it for kWh per 100 miles (3.5 mi/kWh is 28.57 kWh per 100 miles). To go back, divide 100 by the kWh per 100 miles: 28 kWh per 100 miles is 3.57 mi/kWh.</p>
+        </details>
+        <details>
+          <summary>How many miles per charge does an electric car get?</summary>
+          <p>Miles per charge is usable battery (kWh) × miles per kWh, so a 60 kWh usable battery at 3.5 mi/kWh gives 210 miles from 0–100%, or 126 miles on a 20–80% charge. EV Database real-world ranges for the eight cars we price run from 185 miles (MG4) to 280 miles (Kia EV3).</p>
         </details>
         <details>
           <summary>How do I convert miles per kWh into pence per mile?</summary>
-          <p>Cost per mile is (1 ÷ miles per kWh) ÷ (1 − charging loss) × rate in p/kWh. At 3.5 mi/kWh, 10% loss and 26.32p/kWh that is 8.36p. At 4.0 mi/kWh it is 7.31p; at 2.8 mi/kWh it is 10.44p.</p>
+          <p>Cost per mile is (1 ÷ miles per kWh) ÷ (1 − charging loss) × rate in p/kWh. At 3.5 mi/kWh, 10% loss and 26.32p/kWh that is 8.36p; at 4.0 mi/kWh it is 7.31p, and at 2.8 mi/kWh 10.44p.</p>
+        </details>
+        <details>
+          <summary>Can I convert miles per kWh to mpg?</summary>
+          <p>Not in a useful way, because a kWh and a gallon cost different amounts. Compare pence per mile instead: at 3.5 mi/kWh an EV costs 8.36p a mile on the 26.32p cap, against 15.91p for a 45 mpg petrol car at 157.47p a litre.</p>
         </details>
         <details>
           <summary>Is miles per kWh the same as WLTP range?</summary>
-          <p>No. WLTP is a laboratory test used for official range. Real-world miles per kWh is usually lower, especially on motorways and in winter. This calculator’s presets are typical mixed UK figures, and they are editable.</p>
+          <p>No: WLTP is a laboratory test used for official range, and real-world miles per kWh is usually lower, especially on motorways and in winter. This calculator’s presets are typical mixed UK figures, and they are editable.</p>
         </details>
         <details>
           <summary>Should I include charging losses when I convert kWh to miles?</summary>
-          <p>Yes, if you want a cost per mile that matches your electricity bill. The trip computer reports miles per kWh from the battery. The meter records more than that. This site divides by 0.90 as a default 10% AC loss.</p>
+          <p>Yes, if you want a cost per mile that matches your electricity bill, because the meter records more than the battery-side figure on the trip computer. This site divides by 0.90 as a default 10% AC loss.</p>
         </details>
       </section>
 
@@ -246,6 +366,7 @@
         <ol>
         <li><a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-october-and-31-december-2026">Ofgem, changes to the energy price cap, 1 October to 31 December 2026</a>.</li>
         <li><a href="https://www.zapmap.com/ev-stats/charging-price-index">Zapmap UK EV Charging Price Index</a> (November 2026 averages, updated 3 December 2026).</li>
+        <li>EV Database UK car pages for usable battery, real-world consumption and range (checked 3 December 2026), as listed on each <a href="../cost-to-charge/">cost-to-charge page</a>.</li>
         <li>Formulas, the 10% default loss and rounding are on the <a href="../rates-and-methodology.html">rates and methodology</a> page.</li>
         </ol>
       </section>
@@ -327,7 +448,7 @@
       </div>
     </div>
     <div class="wrap fineprint">
-      <p>No adverts. A lightweight analytics script is used to count visits (see the <a href="../privacy.html">privacy policy</a>). Updated 4 December 2026.</p>
+      <p>No adverts. A lightweight analytics script is used to count visits (see the <a href="../privacy.html">privacy policy</a>). Updated 15 December 2026.</p>
     </div>
   </footer>
 </body>
