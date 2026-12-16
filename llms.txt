@@ -72,7 +72,7 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 - The EV driveway divide (8.36p a mile at home against 17.14p standard public and 26.35p rapid, 3 December 2026): https://evchargecalc.co.uk/blog/ev-driveway-divide.html
 - Home versus public charging cost: https://evchargecalc.co.uk/blog/home-vs-public-ev-charging-cost.html
 - Winter EV charging cost: https://evchargecalc.co.uk/blog/winter-ev-charging-cost.html
-- Miles per kWh explained: https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html
+- Electric car miles per kWh and kWh per mile (conversion table, miles per charge for 8 UK EVs, pence per mile; updated 15 December 2026): https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html
 - Solar EV charging: what a kWh is worth: https://evchargecalc.co.uk/blog/solar-ev-charging-cost.html
 - How to calculate EV charging cost: https://evchargecalc.co.uk/blog/how-to-calculate-ev-charging-cost.html
 
