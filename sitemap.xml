@@ -212,6 +212,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://evchargecalc.co.uk/rapid-charging-networks.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://evchargecalc.co.uk/images/ev-rapid-charging-vs-petrol-uk.webp</image:loc>
+      <image:title>Which UK rapid EV charging network is cheapest?</image:title>
+      <image:caption>A grey electric hatchback plugged into a rapid charger on a wet UK motorway services forecourt at dusk, with petrol pumps under a canopy in the background.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://evchargecalc.co.uk/gridserve-charging-cost.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
