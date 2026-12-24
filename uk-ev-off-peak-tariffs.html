@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UK Off-Peak EV Tariffs Explained | EV Charge Calc</title>
-  <meta name="description" content="How overnight UK EV electricity tariffs work, and how to compare an off-peak unit rate with the Q4 2026 Ofgem cap. No live supplier quotes.">
+  <title>UK EV Charging Tariffs & Off-Peak Rates Explained (2026/27) | EV Charge Calc</title>
+  <meta name="description" content="How UK electric car charging tariffs work, pence per mile from 5p to 12p/kWh, overnight window maths, and annual savings vs the 26.32p and 32.69p Ofgem caps.">
   <link rel="canonical" href="https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:site_name" content="EV Charge Calc">
-  <meta property="og:title" content="UK Off-Peak EV Tariffs Explained">
-  <meta property="og:description" content="How overnight UK EV electricity tariffs work, and how to compare an off-peak unit rate with the Q4 2026 Ofgem cap. No live supplier quotes.">
+  <meta property="og:title" content="UK EV Charging Tariffs & Off-Peak Rates Explained (2026/27)">
+  <meta property="og:description" content="How UK electric car charging tariffs work, pence per mile from 5p to 12p/kWh, overnight window maths, and annual savings vs the 26.32p and 32.69p Ofgem caps.">
   <meta property="og:url" content="https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_GB">
@@ -21,103 +21,135 @@
   <meta name="twitter:image" content="https://evchargecalc.co.uk/images/off-peak-ev-charging-night-uk-og.jpg">
   <meta name="twitter:image:alt" content="An electric car quietly charging from a wallbox on a suburban UK driveway late at night.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="UK Off-Peak EV Tariffs Explained">
-  <meta name="twitter:description" content="How overnight UK EV electricity tariffs work, and how to compare an off-peak unit rate with the Q4 2026 Ofgem cap. No live supplier quotes.">
+  <meta name="twitter:title" content="UK EV Charging Tariffs & Off-Peak Rates Explained (2026/27)">
+  <meta name="twitter:description" content="How UK electric car charging tariffs work, pence per mile from 5p to 12p/kWh, overnight window maths, and annual savings vs the 26.32p and 32.69p Ofgem caps.">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "UK Off-Peak EV Tariffs Explained",
-        "description": "How overnight UK EV electricity tariffs work, and how to compare an off-peak unit rate with the Q4 2026 Ofgem cap. No live supplier quotes.",
-        "url": "https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "id": "https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html"
-        },
-        "inLanguage": "en-GB",
-        "datePublished": "2026-11-30",
-        "dateModified": "2026-12-04",
-        "image": {
-          "@type": "ImageObject",
-          "url": "https://evchargecalc.co.uk/images/off-peak-ev-charging-night-uk.webp",
-          "width": 1400,
-          "height": 933,
-          "caption": "An electric car quietly charging from a wallbox on a suburban UK driveway late at night."
-        },
-        "author": {
-          "@type": "Organization",
-          "name": "EV Charge Calc",
-          "url": "https://evchargecalc.co.uk/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "EV Charge Calc",
-          "url": "https://evchargecalc.co.uk/"
-        },
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "EV Charge Calc",
-          "url": "https://evchargecalc.co.uk/"
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "UK EV Charging Tariffs & Off-Peak Rates Explained (2026/27)",
+      "description": "How UK electric car charging tariffs work, pence per mile from 5p to 12p/kWh, overnight window maths, and annual savings vs the 26.32p and 32.69p Ofgem caps.",
+      "url": "https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "id": "https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html"
       },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://evchargecalc.co.uk/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "UK off-peak EV tariffs explained"
-          }
-        ]
+      "inLanguage": "en-GB",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-12-24",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://evchargecalc.co.uk/images/off-peak-ev-charging-night-uk.webp",
+        "width": 1400,
+        "height": 933,
+        "caption": "An electric car quietly charging from a wallbox on a suburban UK driveway late at night."
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is a UK off-peak EV electricity tariff?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It is a time-of-use tariff with a cheaper unit rate in a set overnight window, often around five to seven hours, and a higher rate at other times. This site uses 7p/kWh as an illustrative, editable preset for that cheap rate. It is not a live quote from any supplier."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How much can an off-peak rate save against the cap?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "At 3.5 mi/kWh and 10% loss, the 26.32p cap is 8.36p per mile, or £668.44 for 8,000 miles. The 7p preset is 2.22p per mile, or £177.78. The difference is £490.66 a year if every one of those miles is charged at the off-peak rate."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if only some charging is off-peak?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use the calculator’s charging mix. A mix of 70% off-peak, 20% standard and 10% public rapid has a blended rate of 18.46p/kWh. At 8,000 miles and 3.5 mi/kWh that costs £468.93 a year, which is still £199.51 less than charging everything at 26.32p."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does this page list live Octopus or other supplier rates?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Those rates change by region, meter type and date, and a copied table would go stale quickly. Enter the unit rate from your own bill or tariff document. Compare the whole tariff, including any higher daytime rate and the standing charge."
-            }
-          }
-        ]
+      "author": {
+        "@type": "Organization",
+        "name": "EV Charge Calc",
+        "url": "https://evchargecalc.co.uk/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "EV Charge Calc",
+        "url": "https://evchargecalc.co.uk/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "EV Charge Calc",
+        "url": "https://evchargecalc.co.uk/"
       }
-    ]
-  }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://evchargecalc.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "UK EV charging tariffs explained"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a UK EV charging tariff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A UK EV charging tariff is a time-of-use electricity tariff with a cheap unit rate during a set overnight window, typically four to seven hours, and a higher rate at other times. This site uses 7p/kWh as an illustrative, editable preset for that overnight rate rather than a live supplier quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much can an off-peak EV tariff save against the Ofgem cap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 3.5 mi/kWh and 10% loss, the Q4 2026 Ofgem cap (26.32p/kWh) costs 8.36p per mile, or £668.44 for 8,000 miles. At the 7p preset, the same mileage costs 2.22p per mile, or £177.78 — saving £490.66 a year. From 1 January 2027, when the cap rises to 32.69p/kWh (£830.22 for 8,000 miles), the same 7p off-peak rate saves £652.44 a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the 1 January 2027 Ofgem price cap affect EV charging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ofgem’s electricity price cap average rises from 26.32p/kWh (Q4 2026) to 32.69p/kWh from 1 January to 31 March 2027. At 3.5 mi/kWh and 10% loss, standard home charging rises from 8.36p to 10.38p per mile, adding £161.78 over 8,000 miles and widening the gap with an off-peak EV tariff."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many miles can you add in an overnight off-peak window?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On a 7.4 kW home wallbox with 10% charging loss and 3.5 mi/kWh efficiency, a 4-hour window adds about 93 miles, a 6-hour window adds about 140 miles, and a 7-hour window adds about 163 miles. On a 2.3 kW granny charger, a 6-hour window adds about 43 miles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if only some of my charging is off-peak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the calculator’s charging mix. A mix of 70% off-peak (7p), 20% standard cap (26.32p) and 10% public rapid (83p) gives a blended rate of 18.46p/kWh. At 8,000 miles and 3.5 mi/kWh that costs £468.93 a year — £199.51 less than the Q4 2026 cap and £361.29 less than the Q1 2027 cap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a fixed EV tariff better than a standard variable tariff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your daytime electricity use and standing charge as well as your EV mileage. Compare the full annual bill: take your EV saving from the off-peak unit rate, then subtract any extra cost from a higher daytime unit rate or standing charge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a smart meter and wallbox for an EV tariff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most UK EV tariffs require a working smart meter that sends half-hourly readings so the supplier can bill overnight usage separately. You do not always need a wallbox to qualify, though a 7.4 kW wallbox lets you fit far more energy into a short cheap window than a 2.3 kW 3-pin lead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this page list live Octopus, OVO or EDF tariff rates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Live supplier EV tariffs vary by region, meter type, compatible charger and sign-up date, so a static table would go stale quickly. Enter the exact overnight unit rate from your own tariff sheet into the calculator to compare it against the 26.32p and 32.69p Ofgem caps."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
   <script src="https://saastoolkit.ai/saas-analytics-loader.js" data-tracking-id="bee1c9c260fea658fc0f1424d5efa121"></script>
 </head>
@@ -158,72 +190,206 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
         <li><a href="https://evchargecalc.co.uk/">Home</a></li>
-        <li><span aria-current="page">UK off-peak EV tariffs explained</span></li>
+        <li><span aria-current="page">UK EV charging tariffs explained</span></li>
         </ol>
       </nav>
-      <h1>How do UK off-peak EV tariffs work?</h1>
-      <p class="last-updated">Last updated 4 December 2026 (Europe/London).</p>
-      <p class="lede">An overnight EV tariff charges a much lower unit rate during a set window, usually while the car is plugged in at home. This page explains the maths. It does not quote live supplier prices.</p>
+      <h1>UK EV charging tariffs: how off-peak rates work and what they save</h1>
+      <p class="last-updated">Last updated 24 December 2026 (Europe/London).</p>
+      <p class="lede">An overnight UK EV charging tariff gives you a lower electricity unit rate for a set window while your car is plugged in at home. This guide shows the exact pence-per-mile and annual maths across unit rates, window lengths and popular UK EVs, including the 1 January 2027 Ofgem price cap rise to 32.69p/kWh.</p>
       <figure class="article-hero">
         <img src="images/off-peak-ev-charging-night-uk.webp" width="1400" height="933" alt="An electric car quietly charging from a wallbox on a suburban UK driveway late at night." loading="eager" fetchpriority="high">
       </figure>
-      <h2>How does a UK off-peak EV tariff work?</h2>
+
+      <h2>How does a UK EV charging tariff work?</h2>
       <div class="direct-answer">
-        <p>A typical EV tariff has a cheap unit rate in a fixed night-time window, often five to seven hours, and a higher rate at other times. If you can put most charging inside that window, cost per mile falls sharply. The 7p/kWh figure used on this site is an illustrative, editable preset, not a live supplier quote.</p>
+        <p>A typical UK EV electricity tariff offers a cheap overnight unit rate for four to seven hours and a higher daytime rate outside that window. If most of your home charging happens inside those cheap hours, your cost per mile drops sharply. The 7p/kWh figure used across this site is an illustrative, editable preset — not a live quote from any supplier.</p>
       </div>
       <div class="callout amber">
-        <p>Use the overnight unit rate on your own bill or tariff document. UK off-peak EV tariffs change by supplier, region and season. This page explains the maths; it does not recommend a switch.</p>
+        <p>Always enter the exact overnight unit rate from your own bill or tariff sheet. UK EV tariffs vary by supplier, region, meter type and sign-up date. This page explains the maths rather than recommending a switch.</p>
       </div>
-      <p>Some tariffs also change the standing charge, or add a higher daytime unit rate than the standard cap. Those extras matter, and this calculator does not model standing charges. Compare the whole tariff, not just the off-peak unit rate. The <a href="blog/solar-ev-charging-cost.html">solar charging guide</a> covers a related trap: a generous export rate can beat a cheap overnight rate, and a high day rate can undo the saving.</p>
-      <h2>What is the breakeven against the standard cap?</h2>
+      <p>Time-of-use EV tariffs usually need a working smart meter that sends half-hourly readings. Some smart tariffs add extra cheap slots outside the core night window when grid electricity is plentiful, while fixed two-rate tariffs stick to the same hours every night.</p>
+
+      <h2>Off-peak EV tariff rates vs the Ofgem price cap (2026 and 2027)</h2>
       <div class="direct-answer">
-        <p>The Q4 2026 Ofgem cap average used here is 26.32p/kWh. At 3.5 mi/kWh and 10% loss that is 8.36p per mile, or £668.44 for 8,000 miles. At the 7p preset the same mileage costs 2.22p per mile, or £177.78. The difference is £490.66 a year if every mile is charged at the off-peak rate.</p>
+        <p>At 3.5 mi/kWh and 10% charging loss, the Q4 2026 Ofgem cap average (26.32p/kWh) costs 8.36p per mile, or £668.44 for 8,000 miles. At the 7p off-peak preset, the same mileage costs 2.22p per mile, or £177.78 — saving £490.66 a year. From 1 January 2027, when Ofgem’s cap average rises to 32.69p/kWh (£830.22 for 8,000 miles), a 7p off-peak rate saves £652.44 a year.</p>
       </div>
-      <p>If only part of your charging falls inside the cheap window, use the optional charging mix on the calculator. A mix of 70% off-peak, 20% standard and 10% public rapid has a blended rate of 18.46p/kWh. At 8,000 miles and 3.5 mi/kWh that blended rate costs £468.93 a year, which is still £199.51 less than charging everything at the 26.32p cap average.</p>
-      <h2>How should you judge a tariff with this calculator?</h2>
+      <p>For comparison, a 45 mpg petrol car at 157.47p/litre costs 15.91p per mile, or £1,272.64 over 8,000 miles. The table below compares illustrative off-peak unit rates from 5p to 12p/kWh against both Ofgem caps and a realistic mixed-charging scenario.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>UK EV charging tariff cost per mile and 8,000-mile annual cost at 3.5 mi/kWh and 10% charging loss. Savings compare each row against the Q4 2026 cap (26.32p/kWh) and the Q1 2027 cap (32.69p/kWh, effective 1 January 2027).</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tariff or rate</th>
+              <th scope="col" class="num">Unit rate</th>
+              <th scope="col" class="num">Pence / mile</th>
+              <th scope="col" class="num">8,000 miles / yr</th>
+              <th scope="col" class="num">Saving vs 26.32p</th>
+              <th scope="col" class="num">Saving vs 32.69p</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Illustrative low off-peak</th><td class="num">5p/kWh</td><td class="num">1.59p</td><td class="num">£126.98</td><td class="num">£541.46</td><td class="num">£703.24</td></tr>
+            <tr><th scope="row">Illustrative off-peak preset (this site)</th><td class="num">7p/kWh</td><td class="num">2.22p</td><td class="num">£177.78</td><td class="num">£490.66</td><td class="num">£652.44</td></tr>
+            <tr><th scope="row">Mid off-peak EV rate</th><td class="num">8.5p/kWh</td><td class="num">2.70p</td><td class="num">£215.87</td><td class="num">£452.57</td><td class="num">£614.35</td></tr>
+            <tr><th scope="row">Higher off-peak EV rate</th><td class="num">10p/kWh</td><td class="num">3.17p</td><td class="num">£253.97</td><td class="num">£414.47</td><td class="num">£576.25</td></tr>
+            <tr><th scope="row">Upper off-peak EV rate</th><td class="num">12p/kWh</td><td class="num">3.81p</td><td class="num">£304.76</td><td class="num">£363.68</td><td class="num">£525.46</td></tr>
+            <tr><th scope="row">70/20/10 blended mix (off-peak / cap / rapid)</th><td class="num">18.46p/kWh</td><td class="num">5.86p</td><td class="num">£468.93</td><td class="num">£199.51</td><td class="num">£361.29</td></tr>
+            <tr><th scope="row">Ofgem cap average (1 Oct–31 Dec 2026)</th><td class="num">26.32p/kWh</td><td class="num">8.36p</td><td class="num">£668.44</td><td class="num">—</td><td class="num">£161.78</td></tr>
+            <tr><th scope="row">Ofgem cap average (1 Jan–31 Mar 2027)</th><td class="num">32.69p/kWh</td><td class="num">10.38p</td><td class="num">£830.22</td><td class="num">−£161.78</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If only part of your charging falls inside the cheap window, use the calculator’s charging mix. A 70% off-peak, 20% standard cap and 10% public rapid (83p/kWh) mix has a blended rate of 18.46p/kWh, costing £468.93 over 8,000 miles — still £199.51 less than charging everything at the 26.32p cap, and £361.29 less than the 1 January 2027 cap.</p>
+
+      <h2>How much range fits into an overnight off-peak window?</h2>
       <div class="direct-answer">
-        <p>Take the off-peak unit rate from the tariff, enter it as a custom rate, and compare the annual cost with the 26.32p standard cap preset. Then be honest about how much charging you can actually do overnight. If you often need a mid-afternoon top-up, a smaller share of your miles will get the cheap rate.</p>
+        <p>The length of the cheap window sets how many miles you can add in one night. On a 7.4 kW wallbox, a 6-hour off-peak window delivers 44.40 kWh from the grid — about 140 miles at 3.5 mi/kWh after 10% loss. On a 2.3 kW granny charger, the same 6 hours adds about 43 miles.</p>
       </div>
-      <p>Public rapid charging at the November 2026 Zapmap average of 83p/kWh is 26.35p per mile at 3.5 mi/kWh. Even a modest share of rapid charging lifts the annual average. A <a href="blog/granny-charger-vs-wallbox.html">granny charger versus wallbox</a> comparison shows when a slower lead cannot fit a large top-up into a short cheap window.</p>
-      <h2>Will this page list live supplier deals?</h2>
+      <p>A longer off-peak window helps most if you drive long distances on consecutive days or share one wallbox between two EVs. If you plug in most nights for typical UK commutes, even a 4-hour wallbox window adds roughly 93 miles overnight.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Energy drawn from the meter and approximate miles added in one overnight window at 3.5 mi/kWh and 10% charging loss, assuming the battery has room to take the full charge.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Off-peak window</th>
+              <th scope="col" class="num">7.4 kW wallbox (grid)</th>
+              <th scope="col" class="num">Wallbox miles</th>
+              <th scope="col" class="num">2.3 kW granny (grid)</th>
+              <th scope="col" class="num">Granny miles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">4 hours</th><td class="num">29.60 kWh</td><td class="num">93 miles</td><td class="num">9.20 kWh</td><td class="num">29 miles</td></tr>
+            <tr><th scope="row">5 hours</th><td class="num">37.00 kWh</td><td class="num">117 miles</td><td class="num">11.50 kWh</td><td class="num">36 miles</td></tr>
+            <tr><th scope="row">6 hours</th><td class="num">44.40 kWh</td><td class="num">140 miles</td><td class="num">13.80 kWh</td><td class="num">43 miles</td></tr>
+            <tr><th scope="row">7 hours</th><td class="num">51.80 kWh</td><td class="num">163 miles</td><td class="num">16.10 kWh</td><td class="num">51 miles</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>See our <a href="blog/granny-charger-vs-wallbox.html">granny charger versus wallbox</a> guide for 20–80% charge times and when a wallbox pays back on an off-peak tariff.</p>
+
+      <h2>Annual EV tariff savings by mileage</h2>
       <div class="direct-answer">
-        <p>No. It will not list current deals from Octopus, OVO, E.ON or anyone else. Those rates change by region, meter type and date, and a copied table would go stale quickly. Treat every pence-per-kWh figure on this site as a working number you can replace, not as an offer to switch.</p>
+        <p>Higher mileage multiplies the value of an off-peak EV tariff. At 15,000 miles a year and 3.5 mi/kWh, charging at 7p/kWh instead of the 1 January 2027 cap (32.69p/kWh) cuts annual electricity spend from £1,556.67 to £333.33 — a saving of £1,223.34.</p>
       </div>
-      <div class="callout">
-        <p>Open the <a href="index.html?tariff=offpeak">calculator on the 7p off-peak preset</a>, then replace 7p with the unit rate from your own tariff and, if you need to, turn on the charging mix.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Annual home charging cost by mileage at 3.5 mi/kWh and 10% charging loss across four rates: 7p off-peak preset, 70/20/10 blended mix (18.46p), Q4 2026 cap (26.32p) and Q1 2027 cap (32.69p).</caption>
+          <thead>
+            <tr>
+              <th scope="col">Annual mileage</th>
+              <th scope="col" class="num">7p off-peak</th>
+              <th scope="col" class="num">70/20/10 mix</th>
+              <th scope="col" class="num">26.32p cap</th>
+              <th scope="col" class="num">32.69p (Jan ’27)</th>
+              <th scope="col" class="num">7p saving vs Jan ’27</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">5,000 miles</th><td class="num">£111.11</td><td class="num">£293.08</td><td class="num">£417.78</td><td class="num">£518.89</td><td class="num">£407.78</td></tr>
+            <tr><th scope="row">8,000 miles</th><td class="num">£177.78</td><td class="num">£468.93</td><td class="num">£668.44</td><td class="num">£830.22</td><td class="num">£652.44</td></tr>
+            <tr><th scope="row">10,000 miles</th><td class="num">£222.22</td><td class="num">£586.16</td><td class="num">£835.56</td><td class="num">£1,037.78</td><td class="num">£815.56</td></tr>
+            <tr><th scope="row">15,000 miles</th><td class="num">£333.33</td><td class="num">£879.24</td><td class="num">£1,253.33</td><td class="num">£1,556.67</td><td class="num">£1,223.34</td></tr>
+          </tbody>
+        </table>
       </div>
 
-      <p class="see-also"><strong>See also:</strong> <a href="blog/ev-driveway-divide.html">the EV driveway divide</a>, on what this means for households without off-street parking.</p>
+      <h2>Cost of a full overnight charge for 8 popular UK EVs</h2>
+      <div class="direct-answer">
+        <p>With 10% charging loss, a full 0–100% overnight charge on a 60 kWh usable battery draws 66.67 kWh from the meter, costing £4.67 at 7p/kWh compared with £17.55 on the Q4 2026 cap and £21.79 from 1 January 2027.</p>
+      </div>
+      <p>The table below prices a 0–100% home charge for each of the eight UK EVs on our <a href="cost-to-charge/">per-car charging cost hub</a>, using EV Database usable battery capacities and a 10% charging loss.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Full 0–100% home charge cost for eight popular UK EVs (EV Database usable capacities, 10% charging loss). Click any model for 20–80% costs, real-world range and public rapid figures.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Car</th>
+              <th scope="col" class="num">Usable pack</th>
+              <th scope="col" class="num">Grid kWh</th>
+              <th scope="col" class="num">At 7p/kWh</th>
+              <th scope="col" class="num">At 26.32p</th>
+              <th scope="col" class="num">At 32.69p</th>
+              <th scope="col" class="num">Saving vs 32.69p</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="cost-to-charge/tesla-model-y.html">Tesla Model Y</a></th><td class="num">60 kWh</td><td class="num">66.67 kWh</td><td class="num">£4.67</td><td class="num">£17.55</td><td class="num">£21.79</td><td class="num">£17.12</td></tr>
+            <tr><th scope="row"><a href="cost-to-charge/tesla-model-3.html">Tesla Model 3</a></th><td class="num">60 kWh</td><td class="num">66.67 kWh</td><td class="num">£4.67</td><td class="num">£17.55</td><td class="num">£21.79</td><td class="num">£17.12</td></tr>
+            <tr><th scope="row"><a href="cost-to-charge/mg4.html">MG4</a></th><td class="num">50.8 kWh</td><td class="num">56.44 kWh</td><td class="num">£3.95</td><td class="num">£14.86</td><td class="num">£18.45</td><td class="num">£14.50</td></tr>
+            <tr><th scope="row"><a href="cost-to-charge/kia-ev3.html">Kia EV3</a></th><td class="num">78 kWh</td><td class="num">86.67 kWh</td><td class="num">£6.07</td><td class="num">£22.81</td><td class="num">£28.33</td><td class="num">£22.26</td></tr>
+            <tr><th scope="row"><a href="cost-to-charge/vw-id3.html">Volkswagen ID.3</a></th><td class="num">59 kWh</td><td class="num">65.56 kWh</td><td class="num">£4.59</td><td class="num">£17.25</td><td class="num">£21.43</td><td class="num">£16.84</td></tr>
+            <tr><th scope="row"><a href="cost-to-charge/nissan-leaf.html">Nissan Leaf</a></th><td class="num">52.9 kWh</td><td class="num">58.78 kWh</td><td class="num">£4.11</td><td class="num">£15.47</td><td class="num">£19.21</td><td class="num">£15.10</td></tr>
+            <tr><th scope="row"><a href="cost-to-charge/byd-atto-3.html">BYD Atto 3</a></th><td class="num">60.5 kWh</td><td class="num">67.22 kWh</td><td class="num">£4.71</td><td class="num">£17.69</td><td class="num">£21.97</td><td class="num">£17.26</td></tr>
+            <tr><th scope="row"><a href="cost-to-charge/skoda-elroq.html">Škoda Elroq</a></th><td class="num">58 kWh</td><td class="num">64.44 kWh</td><td class="num">£4.51</td><td class="num">£16.96</td><td class="num">£21.07</td><td class="num">£16.56</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Daytime rates, standing charges and fixed EV tariffs: what to check</h2>
+      <div class="direct-answer">
+        <p>Never judge an EV tariff on its overnight rate alone. Some EV tariffs carry a higher daytime unit rate or daily standing charge than a standard tariff, which can eat into your car-charging saving if your household uses a lot of daytime electricity.</p>
+      </div>
+      <p>To check the whole bill, take your expected annual EV saving from the table above and subtract two extras: any extra daytime pence per kWh multiplied by your non-EV annual kWh, plus any extra daily standing charge multiplied by 365. This calculator models charging unit rates only and does not include standing charges.</p>
+      <p>If you have rooftop solar, read our <a href="blog/solar-ev-charging-cost.html">solar EV charging guide</a>: a high export tariff can beat diverting solar into the car when an overnight off-peak rate is cheap. If you also rely on public fast chargers on long trips, compare network prices on our <a href="rapid-charging-networks.html">UK rapid charging networks comparison</a>.</p>
+
+      <h2>Will this page list live supplier deals?</h2>
+      <div class="direct-answer">
+        <p>No. We do not publish live price tables for Octopus, OVO, EDF, E.ON or British Gas. Supplier EV tariffs change frequently by region, meter type and sign-up date, and a copied table quickly becomes inaccurate. Treat every unit rate on this site as an editable starting point.</p>
+      </div>
+      <div class="callout">
+        <p>Open the <a href="index.html?tariff=offpeak">calculator on the 7p off-peak preset</a>, type in the overnight unit rate from your own tariff, and switch on the charging mix if some of your charging happens at daytime or public rapid rates.</p>
+      </div>
+
+      <p class="see-also"><strong>See also:</strong> <a href="blog/ev-driveway-divide.html">the EV driveway divide</a>, on how the gap between off-peak home charging and public rapid rates affects households without off-street parking.</p>
+
       <section class="faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Common questions</h2>
         <details>
-          <summary>What is a UK off-peak EV electricity tariff?</summary>
-          <p>It is a time-of-use tariff with a cheaper unit rate in a set overnight window, often around five to seven hours, and a higher rate at other times. This site uses 7p/kWh as an illustrative, editable preset for that cheap rate. It is not a live quote from any supplier.</p>
+          <summary>What is a UK EV charging tariff?</summary>
+          <p>A UK EV charging tariff is a time-of-use electricity tariff with a cheap unit rate during a set overnight window, typically four to seven hours, and a higher rate at other times. This site uses 7p/kWh as an illustrative, editable preset for that overnight rate rather than a live supplier quote.</p>
         </details>
         <details>
-          <summary>How much can an off-peak rate save against the cap?</summary>
-          <p>At 3.5 mi/kWh and 10% loss, the 26.32p cap is 8.36p per mile, or £668.44 for 8,000 miles. The 7p preset is 2.22p per mile, or £177.78. The difference is £490.66 a year if every one of those miles is charged at the off-peak rate.</p>
+          <summary>How much can an off-peak EV tariff save against the Ofgem cap?</summary>
+          <p>At 3.5 mi/kWh and 10% loss, the Q4 2026 Ofgem cap (26.32p/kWh) costs 8.36p per mile, or £668.44 for 8,000 miles. At the 7p preset, the same mileage costs 2.22p per mile, or £177.78 — saving £490.66 a year. From 1 January 2027, when the cap rises to 32.69p/kWh (£830.22 for 8,000 miles), the same 7p off-peak rate saves £652.44 a year.</p>
         </details>
         <details>
-          <summary>What if only some charging is off-peak?</summary>
-          <p>Use the calculator’s charging mix. A mix of 70% off-peak, 20% standard and 10% public rapid has a blended rate of 18.46p/kWh. At 8,000 miles and 3.5 mi/kWh that costs £468.93 a year, which is still £199.51 less than charging everything at 26.32p.</p>
+          <summary>How does the 1 January 2027 Ofgem price cap affect EV charging?</summary>
+          <p>Ofgem’s electricity price cap average rises from 26.32p/kWh (Q4 2026) to 32.69p/kWh from 1 January to 31 March 2027. At 3.5 mi/kWh and 10% loss, standard home charging rises from 8.36p to 10.38p per mile, adding £161.78 over 8,000 miles and widening the gap with an off-peak EV tariff.</p>
         </details>
         <details>
-          <summary>Does this page list live Octopus or other supplier rates?</summary>
-          <p>No. Those rates change by region, meter type and date, and a copied table would go stale quickly. Enter the unit rate from your own bill or tariff document. Compare the whole tariff, including any higher daytime rate and the standing charge.</p>
+          <summary>How many miles can you add in an overnight off-peak window?</summary>
+          <p>On a 7.4 kW home wallbox with 10% charging loss and 3.5 mi/kWh efficiency, a 4-hour window adds about 93 miles, a 6-hour window adds about 140 miles, and a 7-hour window adds about 163 miles. On a 2.3 kW granny charger, a 6-hour window adds about 43 miles.</p>
+        </details>
+        <details>
+          <summary>What if only some of my charging is off-peak?</summary>
+          <p>Use the calculator’s charging mix. A mix of 70% off-peak (7p), 20% standard cap (26.32p) and 10% public rapid (83p) gives a blended rate of 18.46p/kWh. At 8,000 miles and 3.5 mi/kWh that costs £468.93 a year — £199.51 less than the Q4 2026 cap and £361.29 less than the Q1 2027 cap.</p>
+        </details>
+        <details>
+          <summary>Is a fixed EV tariff better than a standard variable tariff?</summary>
+          <p>It depends on your daytime electricity use and standing charge as well as your EV mileage. Compare the full annual bill: take your EV saving from the off-peak unit rate, then subtract any extra cost from a higher daytime unit rate or standing charge.</p>
+        </details>
+        <details>
+          <summary>Do I need a smart meter and wallbox for an EV tariff?</summary>
+          <p>Most UK EV tariffs require a working smart meter that sends half-hourly readings so the supplier can bill overnight usage separately. You do not always need a wallbox to qualify, though a 7.4 kW wallbox lets you fit far more energy into a short cheap window than a 2.3 kW 3-pin lead.</p>
+        </details>
+        <details>
+          <summary>Does this page list live Octopus, OVO or EDF tariff rates?</summary>
+          <p>No. Live supplier EV tariffs vary by region, meter type, compatible charger and sign-up date, so a static table would go stale quickly. Enter the exact overnight unit rate from your own tariff sheet into the calculator to compare it against the 26.32p and 32.69p Ofgem caps.</p>
         </details>
       </section>
 
       <section class="sources" aria-labelledby="sources-heading">
         <h2 id="sources-heading">Sources</h2>
         <ol>
-        <li><a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-october-and-31-december-2026">Ofgem, changes to the energy price cap, 1 October to 31 December 2026</a>.</li>
-        <li><a href="https://www.zapmap.com/ev-stats/charging-price-index">Zapmap UK EV Charging Price Index</a> (November 2026 averages, updated 3 December 2026).</li>
-        <li>Formulas, the 10% default loss and rounding are on the <a href="rates-and-methodology.html">rates and methodology</a> page. The 7p/kWh off-peak figure is an illustrative preset, not a live quote.</li>
+        <li><a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-october-and-31-december-2026">Ofgem, changes to the energy price cap, 1 October to 31 December 2026</a> (26.32p/kWh electricity average).</li>
+        <li><a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027">Ofgem, changes to the energy price cap, 1 January to 31 March 2027</a> (published 25 November 2026: 32.69p/kWh electricity average, no VAT on electricity until 30 June 2027).</li>
+        <li><a href="https://www.zapmap.com/ev-stats/charging-price-index">Zapmap UK EV Charging Price Index</a> (November 2026 averages, updated 3 December 2026: 54p/kWh standard, 83p/kWh rapid).</li>
+        <li>Usable battery figures from EV Database (checked 3 December 2026; links on each <a href="cost-to-charge/">per-car page</a>). Formulas, 10% default loss and rounding are on the <a href="rates-and-methodology.html">rates and methodology</a> page.</li>
         </ol>
       </section>
 
-            <nav class="related" aria-label="Related guides">
+      <nav class="related" aria-label="Related guides">
         <h2>Related guides</h2>
         <div class="related-grid">
         <article class="guide-card">
@@ -233,7 +399,7 @@
             </figure>
             <div class="card-body">
               <h3 class="card-title">Calculator on the off-peak preset</h3>
-              <p></p>
+              <p>Pre-loaded at 7p/kWh — edit the rate to match your own overnight EV tariff and charging mix.</p>
             </div>
           </a>
         </article>
@@ -260,13 +426,13 @@
           </a>
         </article>
         <article class="guide-card">
-          <a href="blog/solar-ev-charging-cost.html">
+          <a href="rapid-charging-networks.html">
             <figure class="card-media">
-              <img src="images/solar-panels-ev-charging-uk-roof.webp" width="1400" height="933" alt="A UK house with solar panels on the roof and an electric car charging on the driveway below." loading="lazy">
+              <img src="images/ev-rapid-charging-vs-petrol-uk.webp" width="1400" height="933" alt="An electric car plugged into a UK rapid charger beside a motorway service station." loading="lazy">
             </figure>
             <div class="card-body">
-              <h3 class="card-title">Solar EV charging: what a kWh is worth</h3>
-              <p>A per-kWh rule for divert versus export, using the 26.32p cap and the 7p off-peak preset, not a live SEG table.</p>
+              <h3 class="card-title">UK rapid charging networks compared</h3>
+              <p>How Tesla Supercharger, IONITY, GRIDSERVE and Zapmap rapid averages compare when you charge away from home.</p>
             </div>
           </a>
         </article>
@@ -300,7 +466,7 @@
       </div>
     </div>
     <div class="wrap fineprint">
-      <p>No adverts. A lightweight analytics script is used to count visits (see the <a href="privacy.html">privacy policy</a>). Updated 4 December 2026.</p>
+      <p>No adverts. A lightweight analytics script is used to count visits (see the <a href="privacy.html">privacy policy</a>). Updated 24 December 2026.</p>
     </div>
   </footer>
 </body>

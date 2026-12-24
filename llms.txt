@@ -35,7 +35,7 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 - Journey cost comparison: https://evchargecalc.co.uk/journey-cost-comparison.html
 - EV home charging versus petrol: https://evchargecalc.co.uk/ev-vs-petrol-cost.html
 - Charging losses explained: https://evchargecalc.co.uk/charging-losses-explained.html
-- UK off-peak EV tariffs explained: https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html
+- UK EV charging tariffs & off-peak rates (5p–12p vs 26.32p Q4 2026 & 32.69p Q1 2027 Ofgem caps, overnight window miles, 8-car table): https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html
 - Rates and methodology: https://evchargecalc.co.uk/rates-and-methodology.html
 - Press page and data note (quotable figures, methodology, CSV, contact): https://evchargecalc.co.uk/press.html
 - Pence-per-mile index as CSV: https://evchargecalc.co.uk/downloads/uk-ev-pence-per-mile-index.csv
