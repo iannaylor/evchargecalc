@@ -35,6 +35,7 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 - Journey cost comparison: https://evchargecalc.co.uk/journey-cost-comparison.html
 - EV home charging versus petrol: https://evchargecalc.co.uk/ev-vs-petrol-cost.html
 - Charging losses explained: https://evchargecalc.co.uk/charging-losses-explained.html
+- Octopus Intelligent Go cost (Octopus Energy’s published rates, checked 27 December 2026: 9.9p/kWh off-peak on the variable tariff, 6.5p/kWh on Intelligent Octopus Go Max, 8.2p/kWh on the 12-month fix, 23:30–05:30 plus up to 6 hours of smart charging; day rates vary by region; full-charge cost and pence per mile for eight UK EVs, compared with the 26.32p and 32.69p Ofgem caps and public charging): https://evchargecalc.co.uk/octopus-intelligent-go-cost.html
 - UK EV charging tariffs & off-peak rates (5p–12p vs 26.32p Q4 2026 & 32.69p Q1 2027 Ofgem caps, overnight window miles, 8-car table): https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html
 - Rates and methodology: https://evchargecalc.co.uk/rates-and-methodology.html
 - Press page and data note (quotable figures, methodology, CSV, contact): https://evchargecalc.co.uk/press.html
