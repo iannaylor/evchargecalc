@@ -52,15 +52,15 @@ Full notes: https://evchargecalc.co.uk/rates-and-methodology.html
 
 ## Cost to charge by car
 
-- Hub, eight popular UK EVs (full charge and pence per mile at home, standard public and rapid rates): https://evchargecalc.co.uk/cost-to-charge/
-- Cost to charge a Tesla Model Y: https://evchargecalc.co.uk/cost-to-charge/tesla-model-y.html
-- Cost to charge a Tesla Model 3: https://evchargecalc.co.uk/cost-to-charge/tesla-model-3.html
-- Cost to charge a MG4: https://evchargecalc.co.uk/cost-to-charge/mg4.html
-- Cost to charge a Kia EV3: https://evchargecalc.co.uk/cost-to-charge/kia-ev3.html
-- Cost to charge a Volkswagen ID.3: https://evchargecalc.co.uk/cost-to-charge/vw-id3.html
-- Cost to charge a Nissan Leaf: https://evchargecalc.co.uk/cost-to-charge/nissan-leaf.html
-- Cost to charge a BYD Atto 3: https://evchargecalc.co.uk/cost-to-charge/byd-atto-3.html
-- Cost to charge a Škoda Elroq: https://evchargecalc.co.uk/cost-to-charge/skoda-elroq.html
+- Hub, eight popular UK EVs (full charge and pence per mile at home, standard public and rapid rates; links to the UK rapid network pages and home tariffs): https://evchargecalc.co.uk/cost-to-charge/
+- Cost to charge a Tesla Model Y (includes a 10–80% top-up cost on each rapid network and at home): https://evchargecalc.co.uk/cost-to-charge/tesla-model-y.html
+- Cost to charge a Tesla Model 3 (includes a 10–80% top-up cost on each rapid network and at home): https://evchargecalc.co.uk/cost-to-charge/tesla-model-3.html
+- Cost to charge a MG4 (includes a 10–80% top-up cost on each rapid network and at home): https://evchargecalc.co.uk/cost-to-charge/mg4.html
+- Cost to charge a Kia EV3 (includes a 10–80% top-up cost on each rapid network and at home): https://evchargecalc.co.uk/cost-to-charge/kia-ev3.html
+- Cost to charge a Volkswagen ID.3 (includes a 10–80% top-up cost on each rapid network and at home): https://evchargecalc.co.uk/cost-to-charge/vw-id3.html
+- Cost to charge a Nissan Leaf (includes a 10–80% top-up cost on each rapid network and at home): https://evchargecalc.co.uk/cost-to-charge/nissan-leaf.html
+- Cost to charge a BYD Atto 3 (includes a 10–80% top-up cost on each rapid network and at home): https://evchargecalc.co.uk/cost-to-charge/byd-atto-3.html
+- Cost to charge a Škoda Elroq (includes a 10–80% top-up cost on each rapid network and at home): https://evchargecalc.co.uk/cost-to-charge/skoda-elroq.html
 
 ## Other pages
 
