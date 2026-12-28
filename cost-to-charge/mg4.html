@@ -39,7 +39,7 @@
         },
         "inLanguage": "en-GB",
         "datePublished": "2026-12-03",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-28",
         "author": {
           "@type": "Organization",
           "name": "EV Charge Calc",
@@ -162,7 +162,7 @@
         </ol>
       </nav>
       <h1>How much does it cost to charge a MG4 in the UK?</h1>
-      <p class="last-updated">Published 3 December 2026, updated 4 December 2026 (Europe/London). Rates checked 4 December 2026. Car data from EV Database, checked 3 December 2026.</p>
+      <p class="last-updated">Published 3 December 2026, updated 28 December 2026 (Europe/London). Rates checked 4 December 2026. Car data from EV Database, checked 3 December 2026.</p>
       <div class="direct-answer">
         <p>A full charge of the MG4 (50.8 kWh usable) costs £14.86 at home on the Ofgem price cap, £30.48 at a standard public charger and £46.85 at a rapid charger. That is 8.03p, 16.48p and 25.34p a mile, against 15.91p for a 45 mpg petrol car.</p>
       </div>
@@ -229,6 +229,38 @@
       <h2>How long does a MG4 take to charge?</h2>
       <p>A full charge takes about 8 h 4 min at 7kW. Adding 100 miles takes about 4 h 22 min at 7kW, or 33 min at a 55kW rapid-charging session average (the average Zapmap and the Green Finance Institute found for ultra-rapid sessions). Filling a petrol car with 100 miles of fuel takes about 5 min.</p>
       <p>These are energy-over-power estimates. They ignore the charging curve, queuing and the car’s maximum charge rate, which can be lower than the charger’s, so use them as a guide.</p>
+      <!-- net28:start -->
+      <section class="network-costs" aria-labelledby="network-costs-heading">
+      <h2 id="network-costs-heading">What a rapid charge costs for the MG4 on each network</h2>
+      <p>A 10–80% stop adds 70% of the usable battery, which is 35.56 kWh for the MG4 (50.8 kWh usable). With the site’s 10% charging loss, the charger supplies 39.51 kWh, and the top-up adds about 129 miles.</p>
+      <div class="table-wrap">
+        <table class="network-costs-table">
+          <caption>Cost of a 10–80% top-up for the MG4 by network and tariff, unit rates only, before any subscription fee. 10% charging loss. Tesla: Zapmap November 2026 averages. IONITY: published UK minimum prices, checked 9 December 2026. GRIDSERVE: checked 21 December 2026. InstaVolt: checked 26 December 2026. Octopus Intelligent Go: checked 27 December 2026. Car data: EV Database, checked 3 December 2026.</caption>
+          <thead>
+            <tr><th scope="col">Where you charge</th><th scope="col">10–80% cost</th><th scope="col">Pence per mile</th><th scope="col">Details</th></tr>
+          </thead>
+          <tbody>
+            <tr data-rate="tesla-open"><th scope="row">Tesla Supercharger, open to all drivers (77p/kWh)</th><td>£30.42</td><td>23.50p</td><td><a href="../tesla-supercharger-cost.html">Tesla Supercharger cost, open to all drivers</a></td></tr>
+            <tr data-rate="ionity-direct"><th scope="row">IONITY Direct, pay at the charger (83p/kWh minimum)</th><td>£32.79</td><td>25.34p</td><td><a href="../ionity-charging-cost.html">IONITY Direct charging cost</a></td></tr>
+            <tr data-rate="ionity-power"><th scope="row">IONITY Power subscription (47p/kWh minimum, plus £10.50 a month)</th><td>£18.57</td><td>14.35p</td><td><a href="../ionity-charging-cost.html">IONITY Power subscription cost</a></td></tr>
+            <tr data-rate="gridserve-peak"><th scope="row">GRIDSERVE peak, from 85p/kWh (85p–92p by site)</th><td>£33.58</td><td>25.95p</td><td><a href="../gridserve-charging-cost.html">GRIDSERVE peak charging cost</a></td></tr>
+            <tr data-rate="gridserve-offpeak"><th scope="row">GRIDSERVE app off-peak, 22:00–06:00 (59p/kWh)</th><td>£23.31</td><td>18.01p</td><td><a href="../gridserve-charging-cost.html">GRIDSERVE app off-peak cost</a></td></tr>
+            <tr data-rate="instavolt-peak"><th scope="row">InstaVolt peak or contactless (92p/kWh)</th><td>£36.35</td><td>28.08p</td><td><a href="../instavolt-charging-cost.html">InstaVolt peak and contactless cost</a></td></tr>
+            <tr data-rate="instavolt-offpeak"><th scope="row">InstaVolt app/RFID off-peak, 20:00–07:00 (55p/kWh)</th><td>£21.73</td><td>16.79p</td><td><a href="../instavolt-charging-cost.html">InstaVolt app off-peak cost</a></td></tr>
+            <tr data-rate="rapid-avg"><th scope="row">UK rapid/ultra-rapid average, Zapmap November 2026 (83p/kWh)</th><td>£32.79</td><td>25.34p</td><td><a href="../rapid-charging-networks.html">UK rapid charging networks compared</a></td></tr>
+            <tr data-rate="cap"><th scope="row">Home, Ofgem price cap 1 Oct–31 Dec 2026 (26.32p/kWh)</th><td>£10.40</td><td>8.03p</td><td><a href="../uk-ev-off-peak-tariffs.html">UK EV off-peak tariffs and the price cap</a></td></tr>
+            <tr data-rate="cap2027"><th scope="row">Home, Ofgem price cap 1 Jan–31 Mar 2027 (32.69p/kWh)</th><td>£12.92</td><td>9.98p</td><td><a href="../blog/january-2027-ev-charging-price-cap-rise.html">Home charging from 1 January 2027</a></td></tr>
+            <tr data-rate="iog"><th scope="row">Home, Octopus Intelligent Go off-peak, 23:30–05:30 (9.9p/kWh)</th><td>£3.91</td><td>3.02p</td><td><a href="../octopus-intelligent-go-cost.html">Octopus Intelligent Go cost</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The dearest row for the MG4 is InstaVolt peak or contactless (92p/kWh), at £36.35. The cheapest rapid row is IONITY Power subscription (47p/kWh minimum, plus £10.50 a month), at £18.57 before its £10.50 monthly fee; without a subscription, the cheapest rapid row is InstaVolt app/RFID off-peak, 20:00–07:00 (55p/kWh), at £21.73.</p>
+      <p>With the smallest usable battery on the site (50.8 kWh), the MG4 pays the least of the eight cars in every row of this table. The trade-off is distance: the top-up adds only about 129 miles, from EV Database’s 185-mile real-world range for the whole battery.</p>
+      <p>The 54p/kWh Tesla-driver Supercharger rate is for Tesla vehicles, so the MG4 table shows only the 77p/kWh open-to-all average.</p>
+      <p>At home, the same 10–80% top-up costs £10.40 on the Q4 2026 price cap, £12.92 on the cap from 1 January 2027 and £3.91 on Octopus Intelligent Go off-peak. GRIDSERVE peak varies by site, from 85p to 92p/kWh, so the peak row uses the 85p starting rate.</p>
+      <p>For the full side-by-side, including subscriptions and monthly bills, see the <a href="../rapid-charging-networks.html">UK rapid charging networks comparison</a>.</p>
+      </section>
+      <!-- net28:end -->
       <h2>Try your own numbers</h2>
       <ul>
         <li><a href="../index.html?kwh=50.8&amp;mikwh=3.64&amp;tariff=standard&amp;charge=0-100">MG4: full charge at home on the Ofgem cap</a></li>
@@ -262,8 +294,28 @@
         <li><a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027">Ofgem, price cap 1 January to 31 March 2027</a>: 32.69p/kWh. The 26.32p/kWh rate is Ofgem’s cap for 1 October to 31 December 2026. The 7p/kWh overnight rate is an illustrative preset.</li>
         <li><a href="https://www.gov.uk/government/statistics/weekly-road-fuel-prices">DESNZ, Weekly road fuel prices</a>, week commencing 30 November 2026: petrol 157.47p/litre, diesel 190.02p/litre; 45 mpg petrol and 55 mpg diesel are illustrative.</li>
         <li>Formulas, the 10% default loss and rounding are on the <a href="../rates-and-methodology.html">rates and methodology</a> page.</li>
+        <li><a href="https://www.zapmap.com/ev-stats/charging-price-index">Zapmap UK EV Charging Price Index</a> (November 2026 averages, updated 3 December 2026): Tesla Superchargers 77p/kWh at sites open to all drivers and 54p/kWh for Tesla drivers.</li>
+        <li><a href="https://www.ionity.eu/subscriptions">IONITY, Subscriptions and prices</a> (United Kingdom selected, checked 9 December 2026): Direct 83p/kWh and Power 47p/kWh plus £10.50 a month; IONITY’s per-kWh prices are published minimums.</li>
+        <li><a href="https://www.gridserve.com/pricing-2/">GRIDSERVE pricing</a> (checked 21 December 2026): peak DC from 85p/kWh (85p–92p by site); app off-peak 59p/kWh, 22:00–06:00.</li>
+        <li><a href="https://instavolt.co.uk/pricing-terms-and-conditions/">InstaVolt pricing terms and conditions</a> (checked 26 December 2026): 92p/kWh peak and contactless; 55p/kWh app/RFID off-peak, 20:00–07:00.</li>
+        <li><a href="https://octopus.energy/smart/intelligent-octopus-go/">Octopus Energy, Intelligent Octopus Go</a> (checked 27 December 2026): 9.9p/kWh off-peak, 23:30–05:30.</li>
         </ol>
       </section>
+      <!-- cmp28:start -->
+      <nav class="compare-cars" aria-label="Compare other cars">
+        <h2>Compare other cars</h2>
+        <ul>
+          <li><a href="tesla-model-y.html">Cost to charge a Tesla Model Y</a> (60 kWh usable)</li>
+          <li><a href="tesla-model-3.html">Cost to charge a Tesla Model 3</a> (60 kWh usable)</li>
+          <li><a href="kia-ev3.html">Cost to charge a Kia EV3</a> (78 kWh usable)</li>
+          <li><a href="vw-id3.html">Cost to charge a Volkswagen ID.3</a> (59 kWh usable)</li>
+          <li><a href="nissan-leaf.html">Cost to charge a Nissan Leaf</a> (52.9 kWh usable)</li>
+          <li><a href="byd-atto-3.html">Cost to charge a BYD Atto 3</a> (60.5 kWh usable)</li>
+          <li><a href="skoda-elroq.html">Cost to charge a Škoda Elroq</a> (58 kWh usable)</li>
+          <li><a href="index.html">All eight cars compared: cost to charge by car</a></li>
+        </ul>
+      </nav>
+      <!-- cmp28:end -->
       <nav class="related" aria-label="Related guides">
         <h2>Related guides</h2>
         <div class="related-grid">
