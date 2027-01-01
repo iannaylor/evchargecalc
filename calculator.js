@@ -14,24 +14,26 @@
   var LITRES_PER_UK_GALLON = 4.546;
 
   var RATES = {
-    standardP: 26.32,
+    standardP: 32.69,
     standardJan2027P: 32.69,
+    standardPrevQ42026P: 26.32,
     offPeakP: 7,
     publicFastP: 54,
     publicRapidP: 83,
     defaultLoss: 0.1,
-    petrolPPerLitre: 157.47,
+    petrolPPerLitre: 148.3,
     petrolMpg: 45,
     annualMiles: 8000,
     litresPerUkGallon: LITRES_PER_UK_GALLON,
   };
 
   var RATE_LABELS = {
-    standard: "Home standard variable (Ofgem cap average, 1 Oct to 31 Dec 2026)",
-    standard2027: "Home standard variable (Ofgem cap average, 1 Jan to 31 Mar 2027)",
+    standard: "Home standard variable (current Ofgem cap average, 1 Jan to 31 Mar 2027)",
+    standard2027: "Home standard variable (current Ofgem cap average, 1 Jan to 31 Mar 2027)",
+    standard2026: "Home standard variable (previous Ofgem cap average, 1 Oct to 31 Dec 2026)",
     offpeak: "Home off-peak EV tariff (illustrative preset)",
-    fast: "Public slow / fast (Zapmap Nov 2026 average, updated 3 Dec 2026)",
-    rapid: "Public rapid / ultra-rapid (Zapmap Nov 2026 average, updated 3 Dec 2026)",
+    fast: "Public slow / fast (Zapmap Nov 2026 average, updated 31 Dec 2026)",
+    rapid: "Public rapid / ultra-rapid (Zapmap Nov 2026 average, updated 31 Dec 2026)",
     custom: "Custom rate",
   };
 
@@ -445,6 +447,7 @@
   function tariffRate(id, customP) {
     if (id === "offpeak") return RATES.offPeakP;
     if (id === "standard2027") return RATES.standardJan2027P;
+    if (id === "standard2026") return RATES.standardPrevQ42026P;
     if (id === "fast") return RATES.publicFastP;
     if (id === "rapid") return RATES.publicRapidP;
     if (id === "custom") return Number(customP) || 0;
@@ -690,7 +693,8 @@
     }
     var tariffId = params.get("tariff");
     var tariff = qs("tariff");
-    var allowedTariff = { standard: 1, standard2027: 1, offpeak: 1, fast: 1, rapid: 1, custom: 1 };
+    if (tariffId === "standard2027" && tariff && !tariff.querySelector('option[value="standard2027"]')) tariffId = "standard";
+    var allowedTariff = { standard: 1, standard2027: 1, standard2026: 1, offpeak: 1, fast: 1, rapid: 1, custom: 1 };
     if (tariffId && tariff && allowedTariff[tariffId]) {
       tariff.value = tariffId;
     }

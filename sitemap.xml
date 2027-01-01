@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://evchargecalc.co.uk/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/journey-cost-comparison.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -25,18 +25,18 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/cost-per-mile-table.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://evchargecalc.co.uk/images/uk-ev-pence-per-mile-index.webp</image:loc>
-      <image:title>UK EV Pence-per-Mile Index (Q4 2026)</image:title>
+      <image:title>UK EV Pence-per-Mile Index (January 2027)</image:title>
       <image:caption>Close-up of an electric car’s wheel on a wet British country road stretching into the distance.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/ev-vs-petrol-cost.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/charging-losses-explained.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -58,13 +58,13 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/octopus-intelligent-go-cost.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/uk-ev-off-peak-tariffs.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/rates-and-methodology.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -97,7 +97,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/how-much-does-home-ev-charging-cost-per-month.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -108,7 +108,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/cost-to-charge-popular-uk-evs.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -119,7 +119,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/granny-charger-vs-wallbox.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -130,24 +130,24 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/rapid-ev-charging-costs-more-than-petrol.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://evchargecalc.co.uk/images/ev-rapid-charging-vs-petrol-uk.webp</image:loc>
-      <image:title>Rapid-charging an EV now costs 66% more per mile than petrol</image:title>
+      <image:title>Rapid-charging an EV now costs 76% more per mile than petrol</image:title>
       <image:caption>A grey electric hatchback plugged into a rapid charger on a wet UK motorway services forecourt at dusk, with petrol pumps under a canopy in the background.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/press.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/home-vs-public-ev-charging-cost.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/winter-ev-charging-cost.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -169,7 +169,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/miles-per-kwh-explained.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -180,7 +180,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/solar-ev-charging-cost.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -191,7 +191,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/how-to-calculate-ev-charging-cost.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -202,24 +202,24 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/ev-driveway-divide.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://evchargecalc.co.uk/images/ev-driveway-divide-uk.webp</image:loc>
-      <image:title>The EV driveway divide: 8.36p a mile at home, 17.14p at a public charger</image:title>
+      <image:title>The EV driveway divide: 10.38p a mile at home, 17.14p at a public charger</image:title>
       <image:caption>A grey electric hatchback charging from a lamp-post charger on a wet British terraced street at dusk, with a detached house with a driveway and wallbox across the road.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/tesla-supercharger-cost.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/rapid-charging-networks.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -230,19 +230,19 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/instavolt-charging-cost.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/bp-pulse-charging-cost.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/gridserve-charging-cost.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -253,13 +253,13 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/ionity-charging-cost.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/cost-to-charge/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -270,55 +270,55 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/cost-to-charge/tesla-model-y.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/cost-to-charge/tesla-model-3.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/cost-to-charge/mg4.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/cost-to-charge/kia-ev3.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/cost-to-charge/vw-id3.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/cost-to-charge/nissan-leaf.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/cost-to-charge/byd-atto-3.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/cost-to-charge/skoda-elroq.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/embed-calculator.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -330,7 +330,7 @@
   </url>
   <url>
     <loc>https://evchargecalc.co.uk/blog/january-2027-ev-charging-price-cap-rise.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>

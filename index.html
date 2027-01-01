@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EV Charging Cost Calculator (UK) — Home, Public &amp; Pence per Mile | EV Charge Calc</title>
-  <meta name="description" content="Free UK EV charging cost calculator. Calculate the cost to charge an electric car at home (7p off-peak, 26.32p Q4 2026 cap, 32.69p from 1 Jan 2027) or in public, plus pence per mile vs petrol.">
+  <meta name="description" content="Free UK EV charging cost calculator. Calculate the cost to charge an electric car at home (7p off-peak, 32.69p current Q1 2027 cap, 26.32p previous Q4 2026 cap) or in public, plus pence per mile vs petrol.">
   <link rel="canonical" href="https://evchargecalc.co.uk/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:site_name" content="EV Charge Calc">
   <meta property="og:title" content="EV Charging Cost Calculator (UK) — Home, Public &amp; Pence per Mile">
-  <meta property="og:description" content="A free, independent UK calculator for home and public EV charging costs, pence per mile, and petrol comparison. Rates dated Q4 2026.">
+  <meta property="og:description" content="A free, independent UK calculator for home and public EV charging costs, pence per mile, and petrol comparison. Rates dated January 2027.">
   <meta property="og:url" content="https://evchargecalc.co.uk/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
@@ -22,7 +22,7 @@
   <meta name="twitter:image:alt" content="A compact electric car charging from a wallbox on the driveway of a red-brick UK house at dusk.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="EV Charging Cost Calculator (UK)">
-  <meta name="twitter:description" content="A free, independent UK calculator for home and public EV charging costs, pence per mile, and petrol comparison. Rates dated Q4 2026.">
+  <meta name="twitter:description" content="A free, independent UK calculator for home and public EV charging costs, pence per mile, and petrol comparison. Rates dated January 2027.">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
 {
@@ -32,7 +32,7 @@
       "@type": "WebApplication",
       "name": "EV Charge Calc",
       "url": "https://evchargecalc.co.uk/",
-      "description": "Independent UK EV charging cost calculator for home and public charging costs, pence per mile, and petrol comparison, using dated Q4 2026 and Q1 2027 UK rates.",
+      "description": "Independent UK EV charging cost calculator for home and public charging costs, pence per mile, and petrol comparison, using dated January 2027 UK rates.",
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
@@ -73,7 +73,7 @@
           "@type": "HowToStep",
           "position": 3,
           "name": "Pick your UK electricity or public charging rate",
-          "text": "Choose an off-peak EV tariff (e.g. 7p/kWh), the Q4 2026 Ofgem cap (26.32p/kWh), the 1 January 2027 cap (32.69p/kWh), Zapmap public averages (54p slow/fast, 83p rapid), or enter your own unit rate."
+          "text": "Choose an off-peak EV tariff (e.g. 7p/kWh), the current Q1 2027 Ofgem cap (1 January to 31 March 2027, 32.69p/kWh), the previous Q4 2026 Ofgem cap (1 October to 31 December 2026, 26.32p/kWh), Zapmap public averages (54p slow/fast, 83p rapid), or enter your own unit rate."
         },
         {
           "@type": "HowToStep",
@@ -91,7 +91,7 @@
           "name": "How much does it cost to charge an electric car in the UK?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On a typical 60 kWh usable battery with 10% AC charging loss, a 20–80% home charge costs £2.80 on an illustrative 7p/kWh off-peak tariff (2.22p/mile), £10.53 on the Q4 2026 Ofgem cap at 26.32p/kWh (8.36p/mile), or £13.08 from 1 January 2027 at 32.69p/kWh (10.38p/mile). Public rapid charging averages £33.20 (26.35p/mile at 83p/kWh)."
+            "text": "On a typical 60 kWh usable battery with 10% AC charging loss, a 20–80% home charge costs £2.80 on an illustrative 7p/kWh off-peak tariff (2.22p/mile), £10.53 on the previous Q4 2026 Ofgem cap at 26.32p/kWh (8.36p/mile), or £13.08 on the current Q1 2027 Ofgem cap at 32.69p/kWh (10.38p/mile). Public rapid charging averages £33.20 (26.35p/mile at 83p/kWh)."
           }
         },
         {
@@ -99,15 +99,15 @@
           "name": "How do you calculate EV charging cost per kWh and per mile?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Multiply the kWh added to the battery by 1 ÷ (1 − charging loss), then multiply by your electricity rate in pence per kWh and divide by 100 for pounds. For pence per mile, divide your unit rate by (miles per kWh × (1 − charging loss)). At 3.5 mi/kWh, 10% loss and 26.32p/kWh, that gives 8.36p per mile."
+            "text": "Multiply the kWh added to the battery by 1 ÷ (1 − charging loss), then multiply by your electricity rate in pence per kWh and divide by 100 for pounds. For pence per mile, divide your unit rate by (miles per kWh × (1 − charging loss)). At 3.5 mi/kWh, 10% loss and the current Q1 2027 cap of 32.69p/kWh, that gives 10.38p per mile."
           }
         },
         {
           "@type": "Question",
-          "name": "How much is EV home charging rising on 1 January 2027?",
+          "name": "How much did EV home charging rise on 1 January 2027?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ofgem's standard variable electricity price cap rises 24.2% on 1 January 2027, from 26.32p/kWh to 32.69p/kWh. At 3.5 mi/kWh and 10% loss, standard home charging rises from 8.36p to 10.38p a mile, adding £161.78 a year over 8,000 miles."
+            "text": "Ofgem's standard variable electricity price cap rose 24.2% on 1 January 2027, from 26.32p/kWh to 32.69p/kWh. At 3.5 mi/kWh and 10% loss, standard home charging rose from 8.36p to 10.38p a mile, adding £161.78 a year over 8,000 miles."
           }
         },
         {
@@ -115,7 +115,7 @@
           "name": "How is cost per mile calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Grid energy per mile is (1 ÷ miles per kWh) ÷ (1 − charging loss). That figure is then multiplied by your electricity rate in pence per kWh. With a typical 3.5 mi/kWh, 10% AC loss and the Q4 2026 Ofgem cap average of 26.32p/kWh, the result is 8.36p per mile."
+            "text": "Grid energy per mile is (1 ÷ miles per kWh) ÷ (1 − charging loss). That figure is then multiplied by your electricity rate in pence per kWh. With a typical 3.5 mi/kWh, 10% AC loss and the current Q1 2027 Ofgem cap average (1 January to 31 March 2027) of 32.69p/kWh, the result is 10.38p per mile."
           }
         },
         {
@@ -128,10 +128,10 @@
         },
         {
           "@type": "Question",
-          "name": "What is the 26.32p/kWh rate?",
+          "name": "What is the 32.69p/kWh rate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is the Ofgem energy price cap average unit rate for a typical household on a standard variable tariff, covering 1 October to 31 December 2026. From 1 January to 31 March 2027 Ofgem’s cap average rises to 32.69p/kWh. Ofgem notes that there is no VAT on electricity from 1 October 2026 to 30 June 2027, so the cap average excludes it. Your own unit rate may differ."
+            "text": "It is the current Ofgem energy price cap average unit rate for a typical household on a standard variable tariff, covering 1 January to 31 March 2027. In the previous quarter, 1 October to 31 December 2026, Ofgem’s cap average was 26.32p/kWh. Ofgem notes that there is no VAT on electricity from 1 October 2026 to 30 June 2027, so the cap average excludes it. Your own unit rate may differ."
           }
         },
         {
@@ -202,11 +202,11 @@
     <div class="wrap hero-intro">
       <div class="hero-copy">
       <h1>EV Charging Cost Calculator (UK)</h1>
-      <p>Work out what a charge costs at home or at a public charger, and what that means in pence per mile. Every input is editable. The presets use dated Q4 2026 UK rates.</p>
+      <p>Work out what a charge costs at home or at a public charger, and what that means in pence per mile. Every input is editable. The presets use dated January 2027 UK rates.</p>
       <ul class="meta-pills">
-        <li>Ofgem cap average 26.32p/kWh (1 Oct–31 Dec 2026); 32.69p/kWh from 1 Jan 2027</li>
+        <li>Current Ofgem cap average 32.69p/kWh (1 Jan–31 Mar 2027)</li>
         <li>Zapmap public averages, Nov 2026</li>
-        <li>DESNZ petrol average 157.47p/litre (week commencing 30 Nov 2026)</li>
+        <li>DESNZ petrol average 148.3p/litre (week commencing 21 Dec 2026)</li>
         <li>Independent · no adverts</li>
       </ul>
       </div>
@@ -295,8 +295,8 @@
                 <div>
                   <label for="tariff">Tariff preset</label>
                   <select id="tariff">
-                    <option value="standard" selected>Standard cap to 31 Dec 2026 — 26.32p/kWh</option>
-                    <option value="standard2027">Standard cap from 1 Jan 2027 — 32.69p/kWh</option>
+                    <option value="standard" selected>Current standard cap, 1 Jan–31 Mar 2027 — 32.69p/kWh</option>
+                    <option value="standard2026">Previous standard cap, 1 Oct–31 Dec 2026 — 26.32p/kWh</option>
                     <option value="offpeak">Off-peak EV — 7p/kWh</option>
                     <option value="fast">Public slow/fast — 54p/kWh</option>
                     <option value="rapid">Public rapid — 83p/kWh</option>
@@ -305,10 +305,10 @@
                 </div>
                 <div id="custom-rate-wrap" hidden>
                   <label for="custom-rate">Custom rate (p/kWh)</label>
-                  <input id="custom-rate" type="number" inputmode="decimal" min="0" max="200" step="0.01" value="26.32">
+                  <input id="custom-rate" type="number" inputmode="decimal" min="0" max="200" step="0.01" value="32.69">
                 </div>
               </div>
-              <p class="hint" style="margin-top:0.55rem;">Rate used for this charge: <strong id="out-rate-used">26.32p/kWh</strong>. The 7p off-peak figure is an illustrative preset — replace it with your own unit rate.</p>
+              <p class="hint" style="margin-top:0.55rem;">Rate used for this charge: <strong id="out-rate-used">32.69p/kWh</strong>. The 7p off-peak figure is an illustrative preset — replace it with your own unit rate.</p>
 
               <div class="slider-row" style="margin-top:0.9rem;">
                 <div class="slider-top">
@@ -341,7 +341,7 @@
                     <input id="mix-rapid" type="number" inputmode="numeric" min="0" max="100" step="1" value="10">
                   </div>
                 </div>
-                <p class="hint" style="margin-top:0.55rem;">Total: <strong class="mix-total" id="mix-total">100%</strong>. The three shares should add up to 100. Off-peak uses 7p, standard 26.32p, and public rapid 83p.</p>
+                <p class="hint" style="margin-top:0.55rem;">Total: <strong class="mix-total" id="mix-total">100%</strong>. The three shares should add up to 100. Off-peak uses 7p, standard 32.69p, and public rapid 83p.</p>
               </div>
             </div>
 
@@ -358,10 +358,10 @@
                 </div>
                 <div>
                   <label for="petrol-price">Fuel price (p/litre)</label>
-                  <input id="petrol-price" type="number" inputmode="decimal" min="0" max="500" step="0.01" value="157.47">
+                  <input id="petrol-price" type="number" inputmode="decimal" min="0" max="500" step="0.01" value="148.3">
                 </div>
               </div>
-              <span class="hint">Defaults: 157.47p/litre (DESNZ UK average petrol price, week commencing 30 November 2026), 45 mpg (illustrative), 8,000 miles a year, and 4.546 litres per UK imperial gallon. Edit them to match your car.</span>
+              <span class="hint">Defaults: 148.3p/litre (DESNZ UK average petrol price, week commencing 21 December 2026), 45 mpg (illustrative), 8,000 miles a year, and 4.546 litres per UK imperial gallon. Edit them to match your car.</span>
             </div>
           </form>
 
@@ -369,12 +369,12 @@
             <h2>Results</h2>
             <div class="hero-result">
               <p class="label">Cost of this charge</p>
-              <p class="value" id="out-this-charge">£10.53</p>
+              <p class="value" id="out-this-charge">£13.08</p>
             </div>
             <div class="stat-grid">
               <div class="stat">
                 <p class="label">Full 0–100% charge</p>
-                <p class="value" id="out-full-charge">£17.55</p>
+                <p class="value" id="out-full-charge">£21.79</p>
               </div>
               <div class="stat">
                 <p class="label">Range added</p>
@@ -390,23 +390,23 @@
               </div>
               <div class="stat stat-wide">
                 <p class="label">Cost per mile (selected tariff)</p>
-                <p class="value accent" id="out-ppm">8.36p</p>
+                <p class="value accent" id="out-ppm">10.38p</p>
               </div>
               <div class="stat">
                 <p class="label">Annual EV charging cost</p>
-                <p class="value" id="out-annual-ev">£668.44</p>
+                <p class="value" id="out-annual-ev">£830.22</p>
               </div>
               <div class="stat">
                 <p class="label">Annual petrol cost</p>
-                <p class="value" id="out-annual-petrol">£1,272.64</p>
+                <p class="value" id="out-annual-petrol">£1,198.53</p>
               </div>
               <div class="stat">
                 <p class="label">Annual saving vs petrol</p>
-                <p class="value accent" id="out-annual-saving">£604.20</p>
+                <p class="value accent" id="out-annual-saving">£368.31</p>
               </div>
               <div class="stat">
                 <p class="label">Off-peak vs standard cap, annual</p>
-                <p class="value accent" id="out-offpeak-saving">£490.66</p>
+                <p class="value accent" id="out-offpeak-saving">£652.44</p>
               </div>
             </div>
             <p class="results-note" id="out-mix-note" hidden></p>
@@ -422,10 +422,10 @@
         <div class="footnotes">
           <p>Sources for the preset rates:</p>
           <ol>
-            <li>Home standard variable rate of 26.32p/kWh is the Ofgem energy price cap average unit rate, 1 October to 31 December 2026. Ofgem notes that there is no VAT on electricity from 1 October 2026 to 30 June 2027, so the cap average excludes it.</li>
+            <li>Home standard variable rate of 32.69p/kWh is the current Ofgem energy price cap average unit rate, 1 January to 31 March 2027. Ofgem notes that there is no VAT on electricity from 1 October 2026 to 30 June 2027, so the cap average excludes it.</li>
             <li>Home off-peak EV rate of 7p/kWh is an illustrative, editable preset, not a live quote from any supplier.</li>
-            <li>Public slow/fast charging of 54p/kWh and public rapid/ultra-rapid charging of 83p/kWh are Zapmap UK pay-as-you-go averages for November 2026 (index updated 3 December 2026). They are unit rates only and do not include session fees.</li>
-            <li>Petrol at 157.47p/litre is the DESNZ weekly UK average for the week commencing 30 November 2026, published 1 December 2026. The 45 mpg figure is illustrative.</li>
+            <li>Public slow/fast charging of 54p/kWh and public rapid/ultra-rapid charging of 83p/kWh are Zapmap UK pay-as-you-go averages for November 2026 (index updated 31 December 2026). They are unit rates only and do not include session fees.</li>
+            <li>Petrol at 148.3p/litre is the DESNZ weekly UK average for the week commencing 21 December 2026, page updated 22 December 2026. The 45 mpg figure is illustrative.</li>
             <li>The 10% default AC charging loss is a typical UK home-charging figure and can be changed. Full notes are on the <a href="rates-and-methodology.html">rates and methodology</a> page.</li>
           </ol>
         </div>
@@ -434,11 +434,11 @@
 
         <section class="wrap" id="uk-ev-costs-at-a-glance" aria-labelledby="glance-heading" style="margin-top:1.5rem;">
       <div class="panel">
-        <h2 id="glance-heading">UK EV charging costs at a glance (Q4 2026 &amp; 1 Jan 2027)</h2>
+        <h2 id="glance-heading">UK EV charging costs at a glance (January 2027)</h2>
         <p>Typical costs for a 60 kWh electric car at 3.5 mi/kWh with 10% AC charging loss (40.00 kWh from the grid for 20–80%, 66.67 kWh for 0–100%). <a href="blog/january-2027-ev-charging-price-cap-rise.html">Read the 1 January 2027 price cap rise analysis →</a></p>
         <div class="table-wrap">
           <table>
-            <caption>Summary of UK home and public EV charging costs vs 45 mpg petrol (157.47p/litre).</caption>
+            <caption>Summary of UK home and public EV charging costs vs 45 mpg petrol (148.3p/litre).</caption>
             <thead>
               <tr>
                 <th scope="col">Charging tariff / rate</th>
@@ -457,14 +457,14 @@
                 <td>£177.78</td>
               </tr>
               <tr>
-                <th scope="row">Home standard cap Q4 2026 (26.32p/kWh)</th>
+                <th scope="row">Home standard cap, previous Q4 2026, 1 Oct–31 Dec (26.32p/kWh)</th>
                 <td><strong>8.36p</strong></td>
                 <td>£10.53</td>
                 <td>£17.55</td>
                 <td>£668.44</td>
               </tr>
               <tr>
-                <th scope="row"><a href="blog/january-2027-ev-charging-price-cap-rise.html">Home standard cap from 1 Jan 2027</a> (32.69p/kWh)</th>
+                <th scope="row"><a href="blog/january-2027-ev-charging-price-cap-rise.html">Home standard cap, current 1 Jan–31 Mar 2027</a> (32.69p/kWh)</th>
                 <td><strong>10.38p</strong></td>
                 <td>£13.08</td>
                 <td>£21.79</td>
@@ -485,11 +485,11 @@
                 <td>£2,107.94</td>
               </tr>
               <tr>
-                <th scope="row"><a href="ev-vs-petrol-cost.html">Petrol car</a> (45 mpg, 157.47p/litre)</th>
-                <td>15.91p</td>
+                <th scope="row"><a href="ev-vs-petrol-cost.html">Petrol car</a> (45 mpg, 148.3p/litre)</th>
+                <td>14.98p</td>
                 <td>—</td>
                 <td>—</td>
-                <td>£1,272.64</td>
+                <td>£1,198.53</td>
               </tr>
             </tbody>
           </table>
@@ -516,7 +516,7 @@
               <select data-journey="car" id="journey-car"></select>
             </div>
             <div class="journey-actions">
-              <label class="journey-check"><input type="checkbox" data-journey="include-cap"> Also race an EV at the 26.32p cap rate</label>
+              <label class="journey-check"><input type="checkbox" data-journey="include-cap"> Also race an EV at the 32.69p cap rate</label>
               <button type="button" class="btn-replay" data-journey="replay">Replay journey</button>
             </div>
           </form>
@@ -577,7 +577,7 @@
             </table>
           </div>
           <p class="journey-tradeoff" data-journey="tradeoff"></p>
-          <p class="journey-sources">Petrol at 157.47p/litre and diesel at 190.02p/litre are the Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 30 November 2026, published 1 December 2026. Public charging rates are Zapmap UK averages for November 2026, unit rates only. Charging speeds: Zapmap and Green Finance Institute utilisation report (11 May 2026) for the roughly 55kW average delivered by ultra-rapid sessions; Zapmap and RAC Drive for standard (3–7kW) and 22kW post speeds and typical 10–80% rapid times. The 7p/kWh off-peak figure is an illustrative preset, not a live supplier tariff.</p>
+          <p class="journey-sources">Petrol at 148.3p/litre and diesel at 181.7p/litre are the Department for Energy Security and Net Zero weekly UK average pump prices for the week commencing 21 December 2026, page updated 22 December 2026. Public charging rates are Zapmap UK averages for November 2026, unit rates only. Charging speeds: Zapmap and Green Finance Institute utilisation report (11 May 2026) for the roughly 55kW average delivered by ultra-rapid sessions; Zapmap and RAC Drive for standard (3–7kW) and 22kW post speeds and typical 10–80% rapid times. The 7p/kWh off-peak figure is an illustrative preset, not a live supplier tariff.</p>
         </div>
       </div>
     </section>
@@ -585,7 +585,7 @@
     <section class="guides-block" aria-labelledby="guides-heading">
       <div class="wrap">
         <h2 id="guides-heading">Guides</h2>
-        <p class="lede-lite">Short, sourced explainers that use the same Q4 2026 rates as the calculator.</p>
+        <p class="lede-lite">Short, sourced explainers that use the same January 2027 rates as the calculator.</p>
         <div class="guides-grid">
         <article class="guide-card">
           <a href="blog/january-2027-ev-charging-price-cap-rise.html">
@@ -593,8 +593,8 @@
               <img src="images/uk-home-ev-charging-driveway.webp" width="1400" height="933" alt="A compact electric car charging from a wallbox on the driveway of a red-brick UK house at dusk." loading="lazy">
             </figure>
             <div class="card-body">
-              <h3 class="card-title">EV home charging rises 24.2% on 1 Jan 2027</h3>
-              <p>Ofgem cap moves from 26.32p to 32.69p/kWh: 10.38p a mile and +£161.78 a year at 8,000 miles.</p>
+              <h3 class="card-title">EV home charging rose 24.2% on 1 Jan 2027</h3>
+              <p>On 1 January 2027 the Ofgem cap rose from 26.32p to 32.69p/kWh: 10.38p a mile and +£161.78 a year at 8,000 miles.</p>
             </div>
           </a>
         </article>
@@ -605,7 +605,7 @@
             </figure>
             <div class="card-body">
               <h3 class="card-title">Octopus Intelligent Go cost</h3>
-              <p>9.9p/kWh off-peak (23:30–05:30), or 6.5p on Max: £6.60 for a full 60 kWh charge and 3.14p a mile, against £17.55 at the Q4 2026 cap.</p>
+              <p>9.9p/kWh off-peak (23:30–05:30), or 6.5p on Max: £6.60 for a full 60 kWh charge and 3.14p a mile, against £21.79 at the current Q1 2027 cap (1 January to 31 March 2027).</p>
             </div>
           </a>
         </article>
@@ -615,8 +615,8 @@
               <img src="images/ev-rapid-charging-vs-petrol-uk.webp" width="1400" height="933" alt="A grey electric hatchback plugged into a rapid charger on a wet UK motorway services forecourt at dusk, with petrol pumps under a canopy in the background." loading="lazy">
             </figure>
             <div class="card-body">
-              <h3 class="card-title">Rapid-charging costs 66% more than petrol</h3>
-              <p>At 26.35p a mile against 15.91p for petrol: cost per 100 and 250 miles, by network.</p>
+              <h3 class="card-title">Rapid-charging costs 76% more than petrol</h3>
+              <p>At 26.35p a mile against 14.98p for petrol: cost per 100 and 250 miles, by network.</p>
             </div>
           </a>
         </article>
@@ -627,7 +627,7 @@
             </figure>
             <div class="card-body">
               <h3 class="card-title">The EV driveway divide</h3>
-              <p>8.36p a mile at home against 17.14p to 26.35p in public, and what it means for 9 million households without a driveway.</p>
+              <p>10.38p a mile at home against 17.14p to 26.35p in public, and what it means for 9 million households without a driveway.</p>
             </div>
           </a>
         </article>
@@ -727,8 +727,8 @@
               <img src="images/uk-ev-pence-per-mile-index.webp" width="1400" height="933" alt="Close-up of an electric car’s wheel on a wet British country road stretching into the distance." loading="lazy">
             </figure>
             <div class="card-body">
-              <h3 class="card-title">UK EV Pence-per-Mile Index (Q4 2026)</h3>
-              <p>The dated, citable UK EV pence-per-mile table at Q4 2026 rates.</p>
+              <h3 class="card-title">UK EV Pence-per-Mile Index (January 2027)</h3>
+              <p>The dated, citable UK EV pence-per-mile table at January 2027 rates.</p>
             </div>
           </a>
         </article>
@@ -739,7 +739,7 @@
             </figure>
             <div class="card-body">
               <h3 class="card-title">How much home charging costs per month</h3>
-              <p>Monthly and annual electricity-bill figures at 6,000, 10,000 and 15,000 miles, including the 10% charging loss and Q4 2026 rates.</p>
+              <p>Monthly and annual electricity-bill figures at 6,000, 10,000 and 15,000 miles, including the 10% charging loss and January 2027 rates.</p>
             </div>
           </a>
         </article>
@@ -783,30 +783,30 @@
     <section class="wrap page-section faq" aria-labelledby="faq-heading" style="padding-top:0;">
       <div class="wrap-article" style="width:100%;max-width:44rem;margin:0;">
         <h2 id="faq-heading">Common questions</h2>
-        <p class="last-updated">Last updated 25 December 2026 (Europe/London).</p>
+        <p class="last-updated">Last updated 1 January 2027 (Europe/London).</p>
         <details>
           <summary>How much does it cost to charge an electric car in the UK?</summary>
-          <p>On a typical 60 kWh usable battery with 10% AC charging loss, a 20–80% home charge costs £2.80 on an illustrative 7p/kWh off-peak tariff (2.22p/mile), £10.53 on the Q4 2026 Ofgem cap at 26.32p/kWh (8.36p/mile), or £13.08 from 1 January 2027 at 32.69p/kWh (10.38p/mile). Public rapid charging averages £33.20 (26.35p/mile at 83p/kWh).</p>
+          <p>On a typical 60 kWh usable battery with 10% AC charging loss, a 20–80% home charge costs £2.80 on an illustrative 7p/kWh off-peak tariff (2.22p/mile), £10.53 on the previous Q4 2026 Ofgem cap at 26.32p/kWh (8.36p/mile), or £13.08 on the current Q1 2027 Ofgem cap at 32.69p/kWh (10.38p/mile). Public rapid charging averages £33.20 (26.35p/mile at 83p/kWh).</p>
         </details>
         <details>
           <summary>How do you calculate EV charging cost per kWh and per mile?</summary>
-          <p>Multiply the kWh added to the battery by 1 ÷ (1 − charging loss), then multiply by your electricity rate in pence per kWh and divide by 100 for pounds. For pence per mile, divide your unit rate by (miles per kWh × (1 − charging loss)). At 3.5 mi/kWh, 10% loss and 26.32p/kWh, that gives 8.36p per mile.</p>
+          <p>Multiply the kWh added to the battery by 1 ÷ (1 − charging loss), then multiply by your electricity rate in pence per kWh and divide by 100 for pounds. For pence per mile, divide your unit rate by (miles per kWh × (1 − charging loss)). At 3.5 mi/kWh, 10% loss and the current Q1 2027 cap of 32.69p/kWh, that gives 10.38p per mile.</p>
         </details>
         <details>
-          <summary>How much is EV home charging rising on 1 January 2027?</summary>
-          <p>Ofgem's standard variable electricity price cap rises 24.2% on 1 January 2027, from 26.32p/kWh to 32.69p/kWh. At 3.5 mi/kWh and 10% loss, standard home charging rises from 8.36p to 10.38p a mile, adding £161.78 a year over 8,000 miles.</p>
+          <summary>How much did EV home charging rise on 1 January 2027?</summary>
+          <p>Ofgem's standard variable electricity price cap rose 24.2% on 1 January 2027, from 26.32p/kWh to 32.69p/kWh. At 3.5 mi/kWh and 10% loss, standard home charging rose from 8.36p to 10.38p a mile, adding £161.78 a year over 8,000 miles.</p>
         </details>
         <details>
           <summary>How is cost per mile calculated?</summary>
-          <p>Grid energy per mile is (1 ÷ miles per kWh) ÷ (1 − charging loss). That figure is then multiplied by your electricity rate in pence per kWh. With a typical 3.5 mi/kWh, 10% AC loss and the Q4 2026 Ofgem cap average of 26.32p/kWh, the result is 8.36p per mile.</p>
+          <p>Grid energy per mile is (1 ÷ miles per kWh) ÷ (1 − charging loss). That figure is then multiplied by your electricity rate in pence per kWh. With a typical 3.5 mi/kWh, 10% AC loss and the current Q1 2027 Ofgem cap average (1 January to 31 March 2027) of 32.69p/kWh, the result is 10.38p per mile.</p>
         </details>
         <details>
           <summary>Why is grid energy higher than battery energy?</summary>
           <p>Home charging on AC loses energy as heat in the cable, onboard charger and battery. A 10% default is a typical UK figure, which means 36 kWh into the battery draws 40 kWh from the grid. You can change the loss between 0% and 20%.</p>
         </details>
         <details>
-          <summary>What is the 26.32p/kWh rate?</summary>
-          <p>It is the Ofgem energy price cap average unit rate for a typical household on a standard variable tariff, covering 1 October to 31 December 2026. From 1 January to 31 March 2027 Ofgem’s cap average rises to 32.69p/kWh. Ofgem notes that there is no VAT on electricity from 1 October 2026 to 30 June 2027, so the cap average excludes it. Your own unit rate may differ.</p>
+          <summary>What is the 32.69p/kWh rate?</summary>
+          <p>It is the current Ofgem energy price cap average unit rate for a typical household on a standard variable tariff, covering 1 January to 31 March 2027. In the previous quarter, 1 October to 31 December 2026, Ofgem’s cap average was 26.32p/kWh. Ofgem notes that there is no VAT on electricity from 1 October 2026 to 30 June 2027, so the cap average excludes it. Your own unit rate may differ.</p>
         </details>
         <details>
           <summary>Is the 7p/kWh off-peak figure a live supplier tariff?</summary>
@@ -831,8 +831,8 @@
               <img src="images/uk-ev-pence-per-mile-index.webp" width="1400" height="933" alt="Close-up of an electric car’s wheel on a wet British country road stretching into the distance." loading="lazy">
             </figure>
             <div class="card-body">
-              <h3 class="card-title">UK EV Pence-per-Mile Index (Q4 2026)</h3>
-              <p>The dated, citable UK EV pence-per-mile table at Q4 2026 rates.</p>
+              <h3 class="card-title">UK EV Pence-per-Mile Index (January 2027)</h3>
+              <p>The dated, citable UK EV pence-per-mile table at January 2027 rates.</p>
             </div>
           </a>
         </article>
@@ -854,7 +854,7 @@
             </figure>
             <div class="card-body">
               <h3 class="card-title">How much home charging costs per month</h3>
-              <p>Monthly and annual electricity-bill figures at 6,000, 10,000 and 15,000 miles, including the 10% charging loss and Q4 2026 rates.</p>
+              <p>Monthly and annual electricity-bill figures at 6,000, 10,000 and 15,000 miles, including the 10% charging loss and January 2027 rates.</p>
             </div>
           </a>
         </article>
@@ -902,7 +902,7 @@
       <div>
         <h2>EV Charge Calc</h2>
         <p>An independent UK calculator for home and public EV charging costs. It is a personal project, not a government, supplier or motoring-body site, and it is not affiliated with Ofgem, Zapmap, GOV.UK or any energy company.</p>
-        <p>Preset rates are dated Q4 2026 and are clearly labelled. Enter your own unit rate wherever you can.</p>
+        <p>Preset rates are dated January 2027 and are clearly labelled. Enter your own unit rate wherever you can.</p>
       </div>
       <div>
         <h2>Pages</h2>
