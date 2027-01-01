@@ -25,12 +25,12 @@
 
   var JOURNEY_RATES = {
     offPeakP: 7,
-    capP: 26.32,
+    capP: 32.69,
     fastP: 54,
     rapidP: 83,
     lossPct: 10,
-    petrolPPerLitre: 157.47,
-    dieselPPerLitre: 190.02,
+    petrolPPerLitre: 148.3,
+    dieselPPerLitre: 181.7,
     petrolMpg: 45,
     dieselMpg: 55,
     tankLitres: 55,
@@ -38,7 +38,7 @@
     standardKw: 7,
     rapidKw: 55,
     fillMin: 5,
-    fuelWeekLabel: "week commencing 30 November 2026",
+    fuelWeekLabel: "week commencing 21 December 2026",
     fuelSource: "DESNZ weekly road fuel prices",
   };
 
@@ -464,11 +464,11 @@
     if (!tbody) return;
     var labels = {
       offpeak: "Home off-peak EV (7p/kWh preset)",
-      cap: "Home standard variable (Ofgem cap 26.32p/kWh)",
+      cap: "Home standard variable (current Ofgem cap 32.69p/kWh, 1 Jan–31 Mar 2027)",
       standard: "Public standard (7–22kW, Zapmap 54p/kWh)",
       rapid: "Public rapid (50kW+, Zapmap 83p/kWh)",
-      petrol: "Petrol, " + state.petrolMpg + " mpg at 157.47p/litre",
-      diesel: "Diesel, " + state.dieselMpg + " mpg at 190.02p/litre",
+      petrol: "Petrol, " + state.petrolMpg + " mpg at 148.3p/litre",
+      diesel: "Diesel, " + state.dieselMpg + " mpg at 181.7p/litre",
     };
     var off = state.results.offpeak.cost;
     var html = "";
@@ -1507,7 +1507,7 @@
     g.fillText(hl[0], 36, 780);
     g.fillStyle = "#8fa3ac";
     g.font = "400 15px " + FONT;
-    g.fillText("Unit rates only. Public rates: Zapmap Nov 2026. Pump prices: DESNZ, week commencing 30 Nov 2026. Charging times use session-average power.", 36, 806);
+    g.fillText("Unit rates only. Public rates: Zapmap Nov 2026. Pump prices: DESNZ, week commencing 21 Dec 2026. Charging times use session-average power.", 36, 806);
     g.fillText("Calculate your own trip at " + SITE_URL, 36, 828);
     return c;
   }

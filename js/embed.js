@@ -6,7 +6,7 @@
   if (!C) return;
   function $(id) { return document.getElementById(id); }
   var carSel = $("e-car"), kwh = $("e-kwh"), mi = $("e-mi"), tariff = $("e-tariff"), range = $("e-range");
-  var RATES = { offpeak: C.RATES.offPeakP, standard: C.RATES.standardP, standard2027: C.RATES.standardJan2027P, fast: C.RATES.publicFastP, rapid: C.RATES.publicRapidP };
+  var RATES = { offpeak: C.RATES.offPeakP, standard: C.RATES.standardP, standard2027: C.RATES.standardJan2027P, standard2026: C.RATES.standardPrevQ42026P, fast: C.RATES.publicFastP, rapid: C.RATES.publicRapidP };
   cars.forEach(function (c) {
     var o = document.createElement("option");
     o.value = c.id; o.textContent = c.name;
@@ -43,7 +43,10 @@
   tariff.addEventListener("change", update);
   range.addEventListener("change", update);
   var p = new URLSearchParams(location.search);
-  if (p.get("tariff") && RATES[p.get("tariff")]) tariff.value = p.get("tariff");
+  if (p.get("tariff") && RATES[p.get("tariff")]) {
+    var requested = p.get("tariff");
+    tariff.value = requested === "standard2027" ? "standard" : requested;
+  }
   if (p.get("charge") && range.querySelector('option[value="' + p.get("charge") + '"]')) range.value = p.get("charge");
   carSel.value = p.get("car") && find(p.get("car")) ? p.get("car") : (cars.length ? cars[0].id : "custom");
   applyCar();
